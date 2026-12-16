@@ -115,19 +115,31 @@
     display: block;
     transition: transform var(--dur-long) var(--ease-out);
   }
-  .btn-roll > span + span {
+  /* The rolling copy is generated content, so the label is in the page text once. "/ ''" gives it empty alt text,
+     so it adds nothing to the accessible name; the first declaration is the fallback for older engines. Touch
+     screens never hover, so they never draw it (mobile audit L1). */
+  .btn-roll::after {
+    content: attr(data-label);
+    content: attr(data-label) / "";
     position: absolute;
     inset: 0;
+    display: none;
     color: var(--btn-accent);
     transform: translateY(110%);
+    transition: transform var(--dur-long) var(--ease-out);
   }
-  [data-slot="button"]:hover .btn-roll > span:first-child,
-  [data-slot="button"]:focus-visible .btn-roll > span:first-child {
-    transform: translateY(-110%);
-  }
-  [data-slot="button"]:hover .btn-roll > span + span,
-  [data-slot="button"]:focus-visible .btn-roll > span + span {
-    transform: translateY(0);
+  @media (hover: hover) {
+    .btn-roll::after {
+      display: block;
+    }
+    [data-slot="button"]:hover .btn-roll > span,
+    [data-slot="button"]:focus-visible .btn-roll > span {
+      transform: translateY(-110%);
+    }
+    [data-slot="button"]:hover .btn-roll::after,
+    [data-slot="button"]:focus-visible .btn-roll::after {
+      transform: translateY(0);
+    }
   }
   /* Outline buttons on navy wash to deep-2, not paper-2. */
   .bg-deep {
@@ -209,14 +221,14 @@
     .group:has(:focus-visible) .case-arrow,
     [data-slot="button"]:hover .btn-arrow,
     [data-slot="button"]:focus-visible .btn-arrow,
-    [data-slot="button"]:hover .btn-roll > span:first-child,
-    [data-slot="button"]:focus-visible .btn-roll > span:first-child,
+    [data-slot="button"]:hover .btn-roll > span,
+    [data-slot="button"]:focus-visible .btn-roll > span,
     .foot-cta:hover .foot-cta__arrow,
     .foot-cta:focus-visible .foot-cta__arrow {
       transform: none;
     }
     /* No roll: the label stays put and the hover is the colour change alone. */
-    .btn-roll > span + span {
+    .btn-roll::after {
       display: none;
     }
   }

@@ -18,7 +18,7 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
       <p class="mt-5 text-base font-semibold text-ink-2">{featuredWork.industry}</p>
       <p class="mt-5 max-w-[40ch] text-[1.0625rem] leading-7">{featuredWork.summary}</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={hansens.href} class="text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
+        <a href={hansens.href} class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
           {featuredWork.linkLabel}
         </a>
         <ButtonLink href="/work" variant="outline">{featuredWork.allWorkLabel}</ButtonLink>

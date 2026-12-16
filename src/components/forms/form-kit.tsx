@@ -144,7 +144,12 @@ export function ErrorSummary<K extends string>({
   const ref = useRef<HTMLDivElement>(null);
   const keys = order.filter((k) => errors[k]);
   useEffect(() => {
-    if (focusKey > 0 && keys.length) ref.current?.focus();
+    if (focusKey > 0 && keys.length) {
+      // Safari can focus the summary without scrolling it into view (mobile audit M2), so scroll explicitly first.
+      // scroll-padding-top on <html> keeps it clear of the sticky header.
+      ref.current?.scrollIntoView({ block: "start" });
+      ref.current?.focus({ preventScroll: true });
+    }
     // Only a new submit attempt should move focus, not every keystroke that changes the error list.
   }, [focusKey]);
   if (!keys.length) return null;
@@ -360,7 +365,7 @@ export function SuccessPanel({
       </ol>
 
       <p className="mt-6">
-        <a href={link.href} className={linkClass}>
+        <a href={link.href} className={cn(linkClass, "inline-flex min-h-11 items-center")}>
           {link.label}
         </a>
       </p>

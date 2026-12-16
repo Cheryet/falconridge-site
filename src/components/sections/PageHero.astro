@@ -41,14 +41,14 @@ const route = hasObject
         <slot />
         {
           (primary || secondary) && (
-            <div class="mt-10 flex flex-wrap gap-3">
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {primary && (
-                <ButtonLink href={primary.href} size="lg">
+                <ButtonLink href={primary.href} size="lg" class="w-full sm:w-auto">
                   {primary.label}
                 </ButtonLink>
               )}
               {secondary && (
-                <ButtonLink href={secondary.href} size="lg" variant="outline">
+                <ButtonLink href={secondary.href} size="lg" variant="outline" class="w-full sm:w-auto">
                   {secondary.label}
                 </ButtonLink>
               )}

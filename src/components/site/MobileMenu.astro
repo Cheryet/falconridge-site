@@ -124,5 +124,11 @@ const showPhone = !isTBD(site.phone) && !isTBD(site.phoneHref);
     addEventListener("pageshow", (e) => {
       if (e.persisted && menu.open) menu.close();
     });
+    // Safari doesn't always return focus to the opener when a modal dialog closes (mobile audit L2): focus is left on
+    // an element inside the now-hidden menu and then drops to <body>. Only step in in those two cases.
+    menu.addEventListener("close", () => {
+      const a = document.activeElement;
+      if (!a || a === document.body || menu.contains(a)) document.querySelector<HTMLButtonElement>(".menu-btn")?.focus();
+    });
   }
 </script>

@@ -3,8 +3,9 @@
  * A link styled as a button (zero JS). Use for every CTA that navigates.
  * Variants come from the shadcn button so links and buttons match.
  * Primary links (default, or its alias highlight) are navy with a gold base line (gold on navy surfaces), carry an
- * arrow that slides 3px on hover, and roll their label on hover: the label renders twice, the second copy
- * aria-hidden (content.css, .btn-roll; still under reduced motion). Pass arrow={false} for a compact one, like the header's.
+ * arrow that slides 3px on hover, and roll their label on hover. The label is in the page once; the rolling copy is
+ * CSS generated content (data-label + ::after, with empty alt text), drawn only on devices that hover, so page text,
+ * reader mode and copy-paste see one label (content.css, .btn-roll). Pass arrow={false} for a compact one, like the header's.
  */
 import type { HTMLAttributes } from "astro/types";
 import { ArrowRight } from "lucide-react";
@@ -23,8 +24,15 @@ const { href, variant = "default", size = "default", arrow, class: className, ..
 const primary = variant === "default" || variant === "highlight";
 const showArrow = arrow ?? primary;
 const label = primary ? await Astro.slots.render("default") : "";
+// Plain text for the CSS copy: drop markup, then undo the entity escaping the slot render applied.
+const entities: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&#x27;": "'" };
+const labelText = label
+  .replace(/<[^>]*>/g, "")
+  .replace(/&(amp|lt|gt|quot|#39|#x27);/g, (m) => entities[m] ?? m)
+  .replace(/\s+/g, " ")
+  .trim();
 ---
 
 <a href={href} data-slot="button" class={cn(buttonVariants({ variant, size }), className)} {...rest}
-  >{primary ? <span class="btn-roll"><span set:html={label} /><span aria-hidden="true" set:html={label} /></span> : <slot />}{showArrow && <ArrowRight aria-hidden="true" data-icon="inline-end" className="btn-arrow size-[18px]" strokeWidth={2.25} />}</a
+  >{primary ? <span class="btn-roll" data-label={labelText}><span set:html={label} /></span> : <slot />}{showArrow && <ArrowRight aria-hidden="true" data-icon="inline-end" className="btn-arrow size-[18px]" strokeWidth={2.25} />}</a
 >

@@ -30,9 +30,9 @@ const crumbs: Crumb[] = [
   <PageHero title={p.hero.title} lead={p.hero.lead} breadcrumbs={crumbs} primary={primaryCta} secondary={p.hero.secondary}>
     <PlanStack slot="object" plans={[...buildPlans, ...monthlyPlans]} caption="The four website packages, each a “starting at” price in CAD." />
     <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-      <a href={`#${p.build.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.build.title}</a>
-      <a href={`#${p.monthly.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.monthly.title}</a>
-      <a href={`#${p.automations.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.automations.title}</a>
+      <a href={`#${p.build.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.build.title}</a>
+      <a href={`#${p.monthly.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.monthly.title}</a>
+      <a href={`#${p.automations.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.automations.title}</a>
     </nav>
   </PageHero>
 

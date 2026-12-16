@@ -1,5 +1,5 @@
 /**
- * Contact form island (/contact). Render with client:visible.
+ * Contact form island (/contact). Render with client:idle (hydrated before the visitor reaches it, so the site's own validation always runs).
  * Two quick steps (brainstorm option M2, chosen by Corbin): 1 "What do you need?" (service chips and an optional
  * message), 2 "How do we reach you?" (name, email or phone, optional business details, Send).
  * Progressive enhancement: the server render (and any visit without JavaScript) shows both steps at once as one

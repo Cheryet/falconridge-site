@@ -26,11 +26,11 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Open | **One fix for both sizes:** the form goes in the hero's right column from `lg`, and right after the hero sentence below `lg`. Removes the preview card and the contact map from these heroes. |
 | D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E (done first in the run) | Open | One change in BaseLayout |
 | M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Open | Desktop is unaffected; the collapse applies below `sm` only |
-| M-M1 | Medium | Stacked hero buttons have ragged widths | M-M1 | B | Open | Shared PageHero and HomeHero |
-| M-M2 | Medium | WebKit focuses the error summary off-screen | M-M2 | B | Open | form-kit, shared by both forms |
-| M-M3 | Medium | Hydration race shows the browser's own error bubble | M-M3, D (applies to desktop) | B | Open | `client:idle` |
-| M-M6 | Medium | Landscape: the sticky header takes 17% of the screen | M-M6 | B | Open | Height media query only |
-| M-M9 | Medium | Footer and inline links are under 44px | M-M9 | B | Open | `.foot-link` plus the inline link pattern; the success link becomes an outline button |
+| M-M1 | Medium | Stacked hero buttons have ragged widths | M-M1 | B | Fixed | `flex-col sm:flex-row` with `w-full sm:w-auto` in PageHero and HomeHero. Measured: 358 px and 358 px at 390 (home, web design, pricing); 257 px and 152 px side by side at 1440 (unchanged). |
+| M-M2 | Medium | WebKit focuses the error summary off-screen | M-M2 | B | Fixed | `scrollIntoView` then `focus({preventScroll})` in form-kit. Measured in WebKit: the summary sits at 96–270 px of 844, where it was −277 before. Same in Chromium. Real-iPhone check stays on the checklist. |
+| M-M3 | Medium | Hydration race shows the browser's own error bubble | M-M3, D | B | Fixed | `client:idle` on both forms. Re-ran the audit's test (submit 1 s after scrolling the form in, fresh load): 3 inline errors and no native bubble, in WebKit and Chromium. |
+| M-M6 | Medium | Landscape: the sticky header takes 17% of the screen | M-M6 | B | Fixed | Header is `static` when the viewport is 30 rem tall or less. At 844×390 it scrolls away (top −400 after scrolling 400). Portrait and desktop are unchanged (sticky). |
+| M-M9 | Medium | Footer and inline links are under 44 px | M-M9 | B | Fixed | `inline-flex min-h-11` on footer links, breadcrumbs, the pricing jump links, "More about", "Read the Hansen's case study" (home and services) and the success-panel link. Measured at 390 on 5 pages: 0 targets under 44 px. The footer is about 60 px taller (expected). |
 | D-M1 | Medium | Pricing card buttons inconsistent, and "Ask about…" loses the plan | D-M1 | C | Open | `/contact?plan=` pre-ticks the service chip |
 | D-M2 | Medium | No call to action on proof pages until the closing panel | D-M2 | C | Open | One text-link line on case study, work and about |
 | D-M3 | Medium | `/free-audit` closing panel's primary button leads away from the audit | D-M3 | C | Open | Swap the buttons |
@@ -39,8 +39,8 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | M-M8 | Medium | About: falcon-tile hero and duplicate logo | M-M8, D note | D | Open | The photo-frame part is handled in D-H3 |
 | D-M4 | Medium | Library stand-in photos on home; "used as stand-ins" credit in every footer | D-M4, M content notes | D | Needs input | Your call: drop the photos (recommended) or supply local ones |
 | D-M5 | Medium | One shared social preview image | D-M5, M-L4 | E | Open | Uses the existing `scripts/og.mjs`; no new dependency |
-| M-L1 | Low | Button label appears twice in the page text | M-L1, D note | B | Open | CSS-only roll, only on devices with hover |
-| M-L2 | Low | WebKit loses focus when the menu closes | M-L2 | B | Open | |
+| M-L1 | Low | Button label appears twice in the page text | M-L1, D | B | Fixed | The roll copy is now `::after` with `attr(data-label) / ""` (empty alt text), drawn only under `(hover: hover)`. Measured: textContent "Get a free website audit" once; the hover roll still runs at 1440; `::after` is `display: none` on touch. |
+| M-L2 | Low | WebKit loses focus when the menu closes | M-L2 | B | Fixed | A `close` listener focuses `.menu-btn` when focus is left in the closed menu or on body. Took two attempts: the first checked body only, but WebKit leaves focus on the menu's logo link. WebKit and Chromium now both put focus on the menu button after Escape. |
 | M-L3 | Low | Home LCP 2.1s on mobile (target under 2.0s) | M-L3 | E | Open | Add 480/720 image widths |
 | D-L1 | Low | Home title doesn't match the others | D-L1 | E | Open | |
 | — | Launch | No security headers file and no `www` redirect | D section 8 | E | Open | `public/_headers` and `_redirects` are host files; they work on Cloudflare Pages and have no effect elsewhere |
@@ -82,3 +82,31 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 - end-to-end success panel at 390 touch, 1440 mouse and 1440 keyboard, through the real handlers on a local mock server
 
 **Open question for Corbin:** the form's inbox answer was `hello@falconridgemedia.com`, but the business email is `.ca`. That's probably a typo. It only matters for the `FORM_TO_EMAIL` env var, which is set in Vercel, not in code.
+
+### Batch B: shared building blocks (commit `batch B`)
+**Files:**
+- `src/components/sections/PageHero.astro`
+- `src/components/home/HomeHero.astro`
+- `src/components/ButtonLink.astro`
+- `src/styles/content.css`
+- `src/components/site/{Footer,Header,MobileMenu}.astro`
+- `src/components/sections/Breadcrumbs.astro`
+- `src/components/services/ProblemSection.astro`
+- `src/components/home/FeaturedWork.astro`
+- `src/components/pricing/PlanCard.astro`
+- `src/pages/pricing.astro`
+- `src/components/forms/{form-kit,AuditForm,ContactForm}.tsx`
+- `src/pages/{free-audit,contact}.astro`
+
+**Evidence:**
+- build 0/0; lint clean
+- `screenshots/batch-B/` at 320, 390, 768, 1024 and 1440, diffed against `screenshots/baseline/`
+- **Height changes:**
+  - footer +56–64 px (44 px links)
+  - breadcrumbs +8 px
+  - About, case study and contact shorter (batch A's hidden rows)
+- **Looked at:**
+  - 390 home and web-design heroes (full-width buttons)
+  - 1440 footer (real phone and email, "Ask a question")
+  - 1440 About (letter centred, no empty frame)
+- No regressions found.

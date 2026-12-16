@@ -55,7 +55,7 @@ const featured = Boolean(plan.cta.primary);
     <ButtonLink href={plan.cta.href} variant={featured ? "default" : "outline"} size="lg" class="w-full sm:w-auto">
       {plan.cta.label}
     </ButtonLink>
-    <a href={plan.more.href} class="py-1 text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
+    <a href={plan.more.href} class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
       {plan.more.label}
     </a>
   </div>

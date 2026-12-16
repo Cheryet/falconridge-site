@@ -21,7 +21,7 @@ const left = nav.slice(0, 3);
 const right = nav.slice(3);
 ---
 
-<header class="site-header sticky top-0 z-(--z-sticky-nav) border-b border-rule bg-paper">
+<header class="site-header sticky top-0 z-(--z-sticky-nav) border-b border-rule bg-paper [@media(max-height:30rem)]:static">
   <nav
     aria-label="Main"
     class="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-6 lg:h-[4.5rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"

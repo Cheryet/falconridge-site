@@ -91,7 +91,7 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
       <div class="col-span-12 border-t border-ink pt-10 lg:col-span-7 lg:pt-12">
         <AuditForm
-          client:visible
+          client:idle
           endpoint={endpoint}
           turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined}
           submitLabel={auditForm.submitLabel}

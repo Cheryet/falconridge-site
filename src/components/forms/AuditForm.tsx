@@ -1,5 +1,5 @@
 /**
- * Free website audit form island (/free-audit). Render with client:visible.
+ * Free website audit form island (/free-audit). Render with client:idle (hydrated before the visitor reaches it, so the site's own validation always runs).
  * 21st.dev references: see form-kit.tsx.
  *
  * ── Backend contract (implemented in api/; see docs/launch.md) ──────────────────────────

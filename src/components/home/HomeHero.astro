@@ -23,9 +23,9 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
     <div class="col-span-12 lg:col-span-5">
       <h1 id="hero-title" class="hero-title max-w-[12ch]">{hero.title}</h1>
       <p class="lead mt-6 max-w-[30ch] text-ink-2">{hero.lead}</p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink href={hero.primary.href} size="lg">{hero.primary.label}</ButtonLink>
-        <ButtonLink href={hero.secondary.href} size="lg" variant="outline">{hero.secondary.label}</ButtonLink>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <ButtonLink href={hero.primary.href} size="lg" class="w-full sm:w-auto">{hero.primary.label}</ButtonLink>
+        <ButtonLink href={hero.secondary.href} size="lg" variant="outline" class="w-full sm:w-auto">{hero.secondary.label}</ButtonLink>
       </div>
     </div>
 
