@@ -35,12 +35,13 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
   <!-- The form follows the hero directly (audits D-H1, M-H1). The service-area map lives on Home and About. -->
   <PageHero title={contactHero.title} lead={contactHero.lead} />
 
-  <section class="section-l" aria-labelledby="contact-form-title">
+  <section class="section-l max-lg:pt-10" aria-labelledby="contact-form-title">
     <!-- Phones: heading, then the form, then the facts. Wide screens: heading and facts on five columns, the form on seven beside them. -->
     <div class="container-page grid-12 gap-y-8 lg:grid-rows-[auto_1fr] lg:gap-y-0">
       <div class="col-span-12 lg:col-span-5 lg:row-start-1 lg:pr-8">
-        <h2 id="contact-form-title" class="max-w-[12ch]">{contactForm.heading}</h2>
-        <p class="lead mt-4 max-w-[40ch] text-ink-2">{contactForm.intro}</p>
+        <!-- Below lg the hero's h1 already says this: the heading stays for screen readers, the short line shows. -->
+        <h2 id="contact-form-title" class="max-w-[12ch] max-lg:sr-only">{contactForm.heading}</h2>
+        <p class="lead max-w-[40ch] text-ink-2 lg:mt-4">{contactForm.intro}</p>
       </div>
 
       <div class="col-span-12 border-t border-ink pt-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-8">

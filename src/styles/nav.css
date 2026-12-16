@@ -269,6 +269,47 @@
   .site-menu__row[aria-current="page"] {
     text-decoration-color: var(--color-signal);
   }
+  /* Services in the menu: the summary looks like the other rows, with a chevron that turns when open. */
+  .site-menu__summary {
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+  }
+  .site-menu__summary::-webkit-details-marker {
+    display: none;
+  }
+  .site-menu__chev {
+    color: var(--color-ink-2);
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .site-menu__group[open] .site-menu__chev {
+    transform: rotate(180deg);
+  }
+  .site-menu__sub {
+    padding-block: var(--space-xs);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .site-menu__subrow {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-left: var(--space-md);
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+  }
+  .site-menu__subrow:hover {
+    text-decoration-color: var(--color-ink-3);
+  }
+  .site-menu__subrow[aria-current="page"] {
+    text-decoration-color: var(--color-signal);
+  }
+  .site-menu__summary:focus-visible,
+  .site-menu__subrow:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
   .site-menu__foot {
     position: sticky;
     bottom: 0;
@@ -301,7 +342,8 @@
     .svc-toggle,
     .svc-toggle svg,
     .svc-menu__link,
-    .svc-menu__all svg {
+    .svc-menu__all svg,
+    .site-menu__chev {
       transition: none;
     }
     .svc-menu,

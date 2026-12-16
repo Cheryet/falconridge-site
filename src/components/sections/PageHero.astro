@@ -32,6 +32,11 @@ const route = hasObject
     </mask>
     <path d={route} mask="url(#hero-route-draw)" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" />
   </svg>
+  <!-- Under 64rem the hero stacks, so the route gets a path of its own: low along the bottom, rising at the right
+       edge, behind everything. Static (the draw-in is a wide-screen first-view effect). -->
+  <svg class="route-sm pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-4 97 C 35 97, 60 95, 74 91 S 94 80, 106 72" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
   <div class="container-page relative pt-10 pb-14 sm:pt-12 lg:pt-12 lg:pb-20">
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
     <div class:list={["grid-12 items-center gap-y-12", breadcrumbs ? "mt-8 lg:mt-10" : "mt-4 lg:mt-8"]}>
@@ -80,8 +85,17 @@ const route = hasObject
     stroke: var(--color-gold);
     opacity: 0.9;
   }
-  @media (max-width: 64rem) {
+  .route-sm > path {
+    stroke: var(--color-gold);
+    opacity: 0.9;
+  }
+  @media (width < 64rem) {
     .route {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .route-sm {
       display: none;
     }
   }

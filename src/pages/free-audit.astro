@@ -38,13 +38,15 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
        jump button, so the first field is on the first screen. "What we look at" below covers the four checks. -->
   <PageHero title={auditHero.title} lead={auditHero.lead} />
 
-  <section id="request" class="section-l scroll-mt-24" aria-labelledby="audit-form-title">
+  <section id="request" class="section-l scroll-mt-24 max-lg:pt-10" aria-labelledby="audit-form-title">
     <!-- Phones: heading, then the form, then the facts (the form is the page's job, so it comes first).
          Wide screens: heading and facts on five columns, the form on seven beside them. Same pattern as /contact. -->
     <div class="container-page grid-12 gap-y-8 lg:grid-rows-[auto_1fr] lg:gap-y-0">
       <div class="col-span-12 lg:col-span-5 lg:row-start-1 lg:pr-8">
-        <h2 id="audit-form-title" class="max-w-[12ch]">{auditForm.heading}</h2>
-        <p class="lead mt-4 max-w-[40ch] text-ink-2">{auditForm.intro}</p>
+        <!-- Below lg the form sits right under the hero, whose h1 says the same thing: the heading stays for screen readers
+             (it labels the section) and only the short line shows. -->
+        <h2 id="audit-form-title" class="max-w-[12ch] max-lg:sr-only">{auditForm.heading}</h2>
+        <p class="lead max-w-[40ch] text-ink-2 lg:mt-4">{auditForm.intro}</p>
       </div>
 
       <div class="col-span-12 border-t border-ink pt-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-8">

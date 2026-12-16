@@ -5,7 +5,8 @@
  * page's last, most confident block and stands clear of the footer below. Inside: the head at display size, the lead,
  * the 56px gold button with its arrow and the outline one, then a short reassurance list built only from config facts
  * (the audit is free with no obligation, the response time, the service area). The falcon from the logo sits on the
- * right at lg, in the panel's rule tone, with the heroes' gold dotted Highway 3 route behind (static here).
+ * right at lg, in the panel's rule tone, with the heroes' gold dotted Highway 3 route behind (static here). Below lg
+ * the falcon is small in the bottom-right corner, with a route drawn for the tall panel rising to it.
  * Defaults point to the free audit.
  *
  * References (structure only, rebuilt on our tokens):
@@ -46,6 +47,11 @@ const reassurance = [
       <svg class="cta-route pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 520 C 420 516, 760 500, 1000 450 S 1300 250, 1470 150" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" />
       </svg>
+      <!-- Under 64rem the panel is tall and narrow, so the route gets its own path: low along the bottom, rising to the
+           falcon in the bottom-right corner, the same idea as the wide panel. -->
+      <svg class="cta-route-sm pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-4 98 C 30 98, 52 97, 66 94 S 88 84, 106 76" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+      </svg>
       <div class="grid-12 items-center gap-y-10">
         <div class="col-span-12 lg:col-span-8">
           <h2 class="cta-title max-w-[18ch]">{title}</h2>
@@ -73,8 +79,8 @@ const reassurance = [
             )
           }
         </div>
-        <div class="col-span-4 col-start-9 hidden justify-self-end lg:block" aria-hidden="true">
-          <svg class="cta-mark w-[16rem] max-w-full" viewBox="10 10 80 80" focusable="false">
+        <div class="col-span-12 -mt-4 justify-self-end lg:col-span-4 lg:col-start-9 lg:mt-0" aria-hidden="true">
+          <svg class="cta-mark w-20 max-w-full sm:w-28 lg:w-[16rem]" viewBox="10 10 80 80" focusable="false">
             <path
               d="M83.3,45.5v-9.7c0-1.4,1.1-2.5,2.5-2.5h1.7c1.4,0,2.5-1.1,2.5-2.5v-3.6C90,17.9,82.6,10,73.4,10c-8.9,0-16.2,6.9-16.7,15.7 c0,0.6-0.3,1.2-0.7,1.7c-5.1,5.1-36.4,36.4-44.2,44.2c-1,1-1,2.6,0,3.5l1.2,1.2c1,1,2.6,1,3.5,0l5.6-5.6c0.5-0.5,1.1-0.7,1.8-0.7 h10.4c1.4,0,2.5,1.1,2.5,2.5v8.3c0,1.4-1.1,2.5-2.5,2.5H12.5c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h75 c1.4,0,2.5-1.1,2.5-2.5v-1.7c0-1.4-1.1-2.5-2.5-2.5H63c-0.9,0-1.8-0.5-2.2-1.4l-4.2-8.3C55.8,72,57,70,58.9,70h0 C72.4,70,83.3,59,83.3,45.5z M63.3,22.9c0-0.6,0.2-1.2,0.7-1.7c7.9-8.3,17.6-3.9,19.1,3.4c0.2,1.1-0.6,2.1-1.7,2.1 c-2.4,0-6.4,0-8.9,0c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h1.7c1.4,0,2.5,1.1,2.5,2.5v6.4c0,11.6-9.4,21.1-21.1,21.1h0 c-1.9,0-2.8-2.3-1.5-3.6c5.7-6,9.3-14.1,9.3-23L63.3,22.9z M33.7,59.1l18.7-18.7c1.6-1.6,4.3-0.5,4.3,1.8v0 c0,11.7-9.5,21.2-21.2,21.2h0C33.2,63.3,32.1,60.6,33.7,59.1z M50,83.3h-4.2c-1.4,0-2.5-1.1-2.5-2.5v-8.3c0-1.4,1.1-2.5,2.5-2.5h0 c0.9,0,1.8,0.5,2.2,1.4l4.2,8.3C53.1,81.4,51.9,83.3,50,83.3z"
             ></path>

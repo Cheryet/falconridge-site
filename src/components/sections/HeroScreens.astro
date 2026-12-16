@@ -74,6 +74,15 @@ const loading = eager ? "eager" : "lazy";
     outline: 6px solid var(--color-ink);
     transform: rotateY(-10deg) rotateX(5deg) translateZ(80px);
   }
+  /* Stacked under the text (below 64rem) the pair is small, and a phone on the left covers the start of the desktop
+     capture's headline. There it stands in the right corner instead, over the capture's least busy part. */
+  @media (width < 64rem) {
+    .phone {
+      left: auto;
+      right: 0;
+      transform: rotateY(-10deg) rotateX(5deg) translateZ(40px);
+    }
+  }
   /* A phone alone stands taller and centred in its column. */
   .phone-only {
     aspect-ratio: 1 / 1;
@@ -141,7 +150,8 @@ const loading = eager ? "eager" : "lazy";
     }
     .phone {
       width: 28%;
-      left: 4%;
+      left: auto;
+      right: 2%;
       outline-width: 4px;
     }
     .phone-only .phone {

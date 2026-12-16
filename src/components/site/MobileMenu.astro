@@ -4,8 +4,9 @@
  * showModal() gives the focus trap (the page behind goes inert), Escape to close and focus back on the menu button;
  * `html:has(dialog[open])` locks the page scroll (iOS included). Opens with invoker commands (command/commandfor),
  * with a small script fallback for browsers that lack them. Styles in src/styles/nav.css.
+ * Services is a native <details> disclosure: "All services" then each service page. Open by default on a services page.
  */
-import { isTBD, site, type NavItem } from "@/config/site";
+import { isTBD, site, services, type NavItem } from "@/config/site";
 import ButtonLink from "@/components/ButtonLink.astro";
 
 interface Props {
@@ -71,13 +72,38 @@ const showPhone = !isTBD(site.phone) && !isTBD(site.phoneHref);
   <div class="container-page flex flex-1 flex-col pt-2">
     <ul>
       {
-        rows.map((item) => (
-          <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="site-menu__row">
-              {item.label}
-            </a>
-          </li>
-        ))
+        rows.map((item) =>
+          item.href === "/services" ? (
+            <li>
+              <details class="site-menu__group" open={isCurrent(item.href) || undefined}>
+                <summary class="site-menu__row site-menu__summary">
+                  {item.label}
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="site-menu__chev"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <ul class="site-menu__sub">
+                  <li>
+                    <a href={item.href} aria-current={path === item.href ? "page" : undefined} class="site-menu__subrow font-semibold">
+                      All services
+                    </a>
+                  </li>
+                  {services.map((s) => (
+                    <li>
+                      <a href={s.href} aria-current={path === s.href ? "page" : undefined} class="site-menu__subrow">
+                        {s.shortTitle}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="site-menu__row">
+                {item.label}
+              </a>
+            </li>
+          ),
+        )
       }
     </ul>
 

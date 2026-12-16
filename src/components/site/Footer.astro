@@ -21,7 +21,9 @@ import Tbd from "@/components/Tbd.astro";
 const year = new Date().getFullYear();
 const linkClass = "foot-link -mx-1 inline-flex min-h-11 items-center rounded-sm px-1 text-ink-2 underline-offset-4 hover:text-ink hover:underline";
 const headClass = "text-[0.9375rem] font-semibold tracking-normal text-ink";
-const iconClass = "mt-[0.4rem] size-4 shrink-0 text-ink-2";
+// Icons sit on the first line of text: the address row is padded to match the 44px link rows, so one offset works
+// for all three (the links are 44px tall with their text centred).
+const iconClass = "size-4 shrink-0 text-ink-2";
 ---
 
 <footer class="site-footer border-t border-rule bg-paper-2 text-ink">
@@ -56,12 +58,12 @@ const iconClass = "mt-[0.4rem] size-4 shrink-0 text-ink-2";
       <div class="lg:col-span-3 lg:col-start-10">
         <h2 id="footer-contact" class={headClass}>Get in touch</h2>
         <address class="mt-3 space-y-0.5 text-[0.9375rem] text-ink-2 not-italic" aria-labelledby="footer-contact">
-          <p class="flex gap-2 py-1.5"><MapPin aria-hidden="true" className={iconClass} />{site.serviceAreaText}</p>
-          <p class="flex gap-2">
+          <p class="flex items-start gap-2.5 py-2.5 leading-6"><MapPin aria-hidden="true" className={`${iconClass} mt-1`} />{site.serviceAreaText}</p>
+          <p class="flex items-center gap-2.5">
             <Phone aria-hidden="true" className={iconClass} />
             {isTBD(site.phone) ? <span class="py-1.5"><Tbd>phone</Tbd></span> : <a class={linkClass} href={`tel:${site.phoneHref}`}>{site.phone}</a>}
           </p>
-          <p class="flex gap-2">
+          <p class="flex items-center gap-2.5">
             <Mail aria-hidden="true" className={iconClass} />
             {isTBD(site.email) ? <span class="py-1.5"><Tbd>email</Tbd></span> : <a class={linkClass} href={`mailto:${site.email}`}>{site.email}</a>}
           </p>

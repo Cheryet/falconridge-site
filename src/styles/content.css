@@ -170,15 +170,22 @@
     font-size: var(--text-display-s);
     line-height: 1.02;
   }
-  .cta-route path {
+  .cta-route path,
+  .cta-route-sm path {
     stroke: var(--color-gold);
     opacity: 0.35;
   }
   .cta-mark path {
     fill: var(--deep-rule);
   }
-  @media (max-width: 64rem) {
+  /* The wide route from lg (64rem, where the big falcon appears), the tall-panel route below it. */
+  @media (width < 64rem) {
     .cta-route {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    .cta-route-sm {
       display: none;
     }
   }

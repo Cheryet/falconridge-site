@@ -3,8 +3,9 @@
  * A pair of plans under one head. Two layouts so the neighbours differ:
  * "side": the head block held on four columns, the two plans on eight.
  * "above": the head split across the top (head on five columns, lead on six), the plans across all twelve.
- * Three plans (above only) sit three across from 64rem and stack below it, so no card is left alone on a row.
- * The plans share one grid and each spans six subgrid rows, so price lines and actions align.
+ * The plans stack one per row. From 48rem each card is a row of its own (name, price and action on the left, what's
+ * included on the right), so a whole card fits on a laptop screen without scrolling. On phones each card spans six
+ * subgrid rows of the shared grid, as a single column.
  */
 import PlanCard from "./PlanCard.astro";
 import type { Plan } from "@/content/pricing";
@@ -42,7 +43,7 @@ const headingId = `${id}-title`;
         </div>
       )
     }
-    <div data-reveal-group class:list={["col-span-12 grid gap-x-8 gap-y-6", plans.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2", layout === "side" && "lg:col-span-8"]}>
+    <div data-reveal-group class:list={["col-span-12 grid gap-y-6", layout === "side" && "lg:col-span-8"]}>
       {plans.map((plan) => <PlanCard plan={plan} />)}
     </div>
   </div>

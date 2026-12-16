@@ -241,3 +241,14 @@ Nothing to change. Every batch F row is Won't fix or Deferred, with its reason i
 **Production headers** (`verifyCSP.mjs`): every route served with `vercel.json`'s headers, 0 CSP violations, and both forms delivered.
 
 **Diff review** (`ed8f185..HEAD`, 58 files): no secrets, debug code, `@ts-ignore`, `eslint-disable` or `!important` in the site.
+
+### Review feedback from Corbin (2026-12-16)
+| Item | Change | Checked |
+|---|---|---|
+| Footer "Get in touch" icons out of line | Phone and email rows centre the icon on the 44 px link. The address row is padded to match. | 390 and 1440 screenshots |
+| Mobile CTA panel missing the gold route and falcon | Below 1024 px the panel has its own dotted route, rising to a small falcon in the bottom-right corner. Desktop is unchanged. The two routes now switch at exactly 64rem. | 390 and 1440 screenshots |
+| Mobile menu needs a Services dropdown and "All services" | Services is a native `<details>`: "All services" plus the 7 service pages. It opens by default on a services page and marks the current page. | Chromium and WebKit: 8 links, all 44 px |
+| Some mobile heroes feel off | (1) Heroes below 1024 px get their own gold route. (2) The phone screenshot moves to the right corner below 1024 px, so it no longer covers the start of the Hansen's headline. (3) On phones, Free audit and Contact show their section heading only to screen readers, because the h1 above already says it, and the form starts closer to the hero. | 10 phone heroes reviewed |
+| Desktop pricing cards need scrolling | From 768 px each card is a row: name, price and action on the left, the included list on the right. | Tallest card: 564 px at 1440×900, 584 at 1280×800, 602 at 1024×768 (was 1,060–1,145). Desktop pricing is now 9.9 screens at 1440, was 9.2. |
+
+After: 0 axe violations, no overflow and no console errors on 19 routes at 390, 1440 and 320. Build 0/0, lint clean.
