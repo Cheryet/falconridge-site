@@ -6,7 +6,8 @@ export type Segment =
   | string
   | { tbd: string } // visible [TBD: ...] marker
   | { href: string; text: string; external?: boolean } // link
-  | { email: true }; // the site email from config, or a TBD marker if not set
+  | { email: true } // the site email from config, or a TBD marker if not set
+  | { privacyEmail: true }; // the privacy contact email from config
 
 export type Inline = Segment[];
 

@@ -28,11 +28,11 @@ const crumbs: Crumb[] = [
 
 <BaseLayout title={p.title} description={p.description} breadcrumbs={crumbs} schema={[faqPage(pricingFaqs)]}>
   <PageHero title={p.hero.title} lead={p.hero.lead} breadcrumbs={crumbs} primary={primaryCta} secondary={p.hero.secondary}>
-    <PlanStack slot="object" plans={[...buildPlans, ...monthlyPlans]} caption="The four website packages, each a “starting at” price in CAD." />
-    <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-      <a href={`#${p.build.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.build.title}</a>
-      <a href={`#${p.monthly.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.monthly.title}</a>
-      <a href={`#${p.automations.id}`} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{p.automations.title}</a>
+    <PlanStack slot="object" hideOnPhones plans={[...buildPlans, ...monthlyPlans]} caption="The four website packages, each a “starting at” price in CAD." />
+    <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-2 gap-y-2 text-[0.9375rem] sm:gap-x-6">
+      <a href={`#${p.build.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.build.title}</a>
+      <a href={`#${p.monthly.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.monthly.title}</a>
+      <a href={`#${p.automations.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.automations.title}</a>
     </nav>
   </PageHero>
 

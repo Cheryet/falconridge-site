@@ -78,7 +78,6 @@ export const hansensCase = {
     services: hansensServices,
     servicesAlt:
       "The What We Do section: a grid of six photo cards, for Excavation, Trucking, Grading, Oil & Gas, Land Reclamation and Acreage Development.",
-    servicesCaption: "The services section is a grid of photo cards, one per service, each with a real job photo.",
   },
   challengeTitle: "The challenge",
   challengeIntro:

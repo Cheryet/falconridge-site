@@ -58,7 +58,7 @@ const route = hasObject
       </div>
       {
         hasObject && (
-          <div class="col-span-12 min-w-0 lg:col-span-6">
+          <div class="col-span-12 min-w-0 lg:col-span-6 max-sm:has-[>[data-hide-phone]]:hidden">
             <slot name="object" />
           </div>
         )

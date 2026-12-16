@@ -21,6 +21,8 @@ export const site = {
 
   // NAP: confirmed by Corbin 2026-12-16 (launch details form). Must match the Google Business Profile.
   email: "hello@falconridgemedia.ca" as string,
+  // Privacy requests and complaints (privacy page only). Confirmed by Corbin 2026-12-16.
+  privacyEmail: "corbin@falconridgemedia.ca",
   phone: "587-220-4888" as string, // display format
   phoneHref: "+15872204888" as string, // tel: format
   address: {
@@ -53,6 +55,8 @@ export const site = {
   bookingUrl: TBD as string,
   // Promise shown on Contact, the audit page and the closing call to action. Confirmed by Corbin 2026-12-16.
   responseTime: "within one business day",
+  // How long a free audit takes to write up. Confirmed by Corbin 2026-12-16.
+  auditTurnaround: "3 business days",
 } as const;
 
 export type NavItem = { label: string; href: string };

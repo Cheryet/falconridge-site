@@ -12,11 +12,13 @@ import { billingLabel, type Plan } from "@/content/pricing";
 interface Props {
   plans: Plan[];
   caption?: string;
+  /** Leave the stack out on phones, where the cards below already show the same plans (mobile audit M-H3). */
+  hideOnPhones?: boolean;
 }
-const { plans, caption } = Astro.props;
+const { plans, caption, hideOnPhones = false } = Astro.props;
 ---
 
-<figure class="m-0 min-w-0">
+<figure class="m-0 min-w-0" data-hide-phone={hideOnPhones ? "" : undefined}>
   <div class="stage">
     <ul class="stack" role="list" aria-label="Our packages">
       {

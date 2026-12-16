@@ -16,11 +16,9 @@
  */
 import { Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import { site, services, footerLinks, isTBD, secondaryCta } from "@/config/site";
-import { photoCredits } from "@/config/photos";
 import Tbd from "@/components/Tbd.astro";
 
 const year = new Date().getFullYear();
-const creditLinkClass = "whitespace-nowrap text-ink-2 underline-offset-4 hover:text-ink hover:underline";
 const linkClass = "foot-link -mx-1 inline-flex min-h-11 items-center rounded-sm px-1 text-ink-2 underline-offset-4 hover:text-ink hover:underline";
 const headClass = "text-[0.9375rem] font-semibold tracking-normal text-ink";
 const iconClass = "mt-[0.4rem] size-4 shrink-0 text-ink-2";
@@ -71,22 +69,8 @@ const iconClass = "mt-[0.4rem] size-4 shrink-0 text-ink-2";
       </div>
     </div>
 
-    <p data-credits class="mt-14 max-w-[90ch] text-xs leading-5 text-ink-2">
-      Photographs, used as stand-ins:{" "}
-      {
-        photoCredits.map((p, i) => (
-          <>
-            <a class={creditLinkClass} href={p.page}>
-              {p.author}
-            </a>{" "}
-            ({p.license}){i < photoCredits.length - 1 ? ", " : "."}
-          </>
-        ))
-      }{" "}
-      From Wikimedia Commons.
-    </p>
 
-    <div class="mt-6 flex flex-col gap-2 border-t border-rule pt-5 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-14 flex flex-col gap-2 border-t border-rule pt-5 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {year} {site.name}</p>
       <ul class="flex gap-6">
         {footerLinks.legal.map((l) => <li><a class={linkClass} href={l.href}>{l.label}</a></li>)}

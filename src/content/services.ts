@@ -874,7 +874,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
     pricing: {
       title: "How automations are priced",
-      body: "Each automation is a one-time setup, quoted before work starts based on the steps and tools involved, with optional monthly care after launch. Prices are not set yet [TBD: automation pricing], so ask on a call and we will talk it through.",
+      body: "Each automation is a one-time setup, quoted before work starts based on the steps and tools involved, with optional monthly care after launch. One automation starts at $499 and monthly care at $129.",
       href: "/pricing#automations",
     },
     related: ["web-design", "google-business-profile", "hosting-maintenance"],

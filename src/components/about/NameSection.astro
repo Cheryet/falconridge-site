@@ -1,27 +1,20 @@
 ---
 /**
- * Why "Falcon Ridge", on the sky field: the head and the story of the name on six columns, the full logo (falcon and
- * name together, flat, in ink) on five. The hero already shows the falcon alone in gold on navy, so this band shows the
- * whole lockup instead of the same mark twice. The logo, not an illustration.
+ * Why "Falcon Ridge", on the sky field: the head and the story of the name. No logo card here: the header and the hero
+ * already show the mark (mobile audit M-M8).
  */
 import Rich from "./Rich.astro";
-import { name } from "@/content/about";
+import { name, isFinished } from "@/content/about";
 ---
 
 <section class="band border-y border-field-rule bg-field" aria-labelledby="name-heading">
   <div class="container-page grid-12 items-center gap-y-14" data-reveal-group>
-    <div class="col-span-12 lg:col-span-6">
+    <div class="col-span-12 lg:col-span-8">
       <h2 id="name-heading" class="max-w-[12ch]">{name.heading}</h2>
       <div class="mt-10 space-y-6 border-t border-ink pt-8">
-        {name.paragraphs.map((p) => <Rich parts={p} class="lead max-w-[44ch]" />)}
+        {name.paragraphs.filter(isFinished).map((p) => <Rich parts={p} class="lead max-w-[44ch]" />)}
       </div>
     </div>
-    <figure class="col-span-12 m-0 sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-8">
-      <div class="flex aspect-[4/3] items-center justify-center rounded-lg border border-rule bg-card px-[9%]">
-        <img src="/logo.svg" alt="The Falcon Ridge Media logo: the falcon beside the name" width="3174" height="575" class="h-auto w-full" loading="lazy" />
-      </div>
-      <figcaption class="mt-3 text-sm text-ink-2">Our logo: the falcon and the name, together.</figcaption>
-    </figure>
   </div>
 </section>
 

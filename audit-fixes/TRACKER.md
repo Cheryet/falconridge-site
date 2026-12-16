@@ -25,7 +25,7 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | M-M7 | High (raised by desktop) | "Book a call" goes to `/contact`, where the booking link is TBD | M-M7, D CTA table | A | Fixed | `secondaryCta` in `site.ts` says "Ask a question" → `/contact` until `bookingUrl` is set, then "Book a call" → booking link. Pricing card buttons relabelled. Contact-page booking block hidden until the link exists. Rendered: 0 "Book a call" left in `dist/`. |
 | D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Fixed | Removed the review-sheet card and the hero jump button from /free-audit, and the map from /contact (the map stays on Home and About). On phones the audit form now comes before its facts, as on /contact. **Measured:** the first field's top edge is at 610 px (audit) and 711 px (contact) on a 390×844 screen, was 1,032 px and 1,325 px; 530 and 667 at 1440×900; 524 and 656 at 1280×720. Every page tested shows the first field on the first screen. Pages are 440–940 px shorter. I placed the form directly *after* the hero, not *inside* it, so the desktop and mobile layouts stay the same and the hero heading still introduces the page. |
 | D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E (done first in the run) | Open | One change in BaseLayout |
-| M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Open | Desktop is unaffected; the collapse applies below `sm` only |
+| M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Partly fixed | **All four fixes from the audit are in:**<br>• Below `sm`, each card shows 3 items and a native `<details>` link, "Show all N included" (44 px).<br>• From `sm` up, the list is simply open, using `::details-content`, but only where the browser supports it. Older browsers keep a working toggle.<br>• The hero plan stack is hidden on phones.<br>• The jump links are 44 px chips.<br>• Card spacing is tighter on phones.<br>**Measured in Chromium, WebKit and Firefox:** 17.1 → 15.1 screens at 390×844. Desktop is unchanged (all 39 items visible, no toggles).<br>**Why only partly:** the audit estimated about 9 screens, but three sections of full cards can't get that short. Getting there needs a different phone layout, such as one compact comparison table, which is a design call. It's on your list. |
 | M-M1 | Medium | Stacked hero buttons have ragged widths | M-M1 | B | Fixed | `flex-col sm:flex-row` with `w-full sm:w-auto` in PageHero and HomeHero. Measured: 358 px and 358 px at 390 (home, web design, pricing); 257 px and 152 px side by side at 1440 (unchanged). |
 | M-M2 | Medium | WebKit focuses the error summary off-screen | M-M2 | B | Fixed | `scrollIntoView` then `focus({preventScroll})` in form-kit. Measured in WebKit: the summary sits at 96–270 px of 844, where it was −277 before. Same in Chromium. Real-iPhone check stays on the checklist. |
 | M-M3 | Medium | Hydration race shows the browser's own error bubble | M-M3, D | B | Fixed | `client:idle` on both forms. Re-ran the audit's test (submit 1 s after scrolling the form in, fresh load): 3 inline errors and no native bubble, in WebKit and Chromium. |
@@ -34,10 +34,10 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | D-M1 | Medium | Pricing card buttons inconsistent, and "Ask about…" loses the plan | D-M1 | C | Fixed | Each pricing group has one primary button on its recommended card (Starter, Grow, One automation). The other cards use an outline "Ask about <plan>" button linking to `/contact?plan=<key>`. The contact form reads the key, ticks the matching service and starts the message ("I'd like to know more about the Care plan."), and the email carries a `plan` field. Measured at `/contact?plan=care-plan`: hosting-maintenance is ticked and the message is filled in. |
 | D-M2 | Medium | No call to action on proof pages until the closing panel | D-M2 | C | Fixed | New `InlineCta.astro` adds a text-link line, "Want this for your business? Start with a free website audit", after the case study's features (y 4300 of 6200) and under the About story (y 1690 of 5448). /work is not changed: its closing panel already sits right under its single card. |
 | D-M3 | Medium | `/free-audit` closing panel's primary button leads away from the audit | D-M3 | C | Fixed | The closing panel now shows "Request my free audit" (primary, links to #request) and "Ask a question first" (outline, links to /contact). |
-| M-M4 | Medium | Home is 11.8 screens on a phone | M-M4 | D | Open | Phone-only trims |
-| M-M5 | Medium | Case study repeats a screenshot and the "Results" heading | M-M5, D note | D | Open | |
-| M-M8 | Medium | About: falcon-tile hero and duplicate logo | M-M8, D note | D | Open | The photo-frame part is handled in D-H3 |
-| D-M4 | Medium | Library stand-in photos on home; "used as stand-ins" credit in every footer | D-M4, M content notes | D | Needs input | Your call: drop the photos (recommended) or supply local ones |
+| M-M4 | Medium | Home is 11.8 screens on a phone | M-M4 | D | Fixed | Phones no longer show the map in the area section; the town list stays. Industries are text with icons, with no photos (see D-M4). Measured at 390: 11.8 → 10.3 screens. Industries went from 1.4 to 0.6 screens. The area section is 1.2 screens; its three reasons stay, because "We know the market" isn't said anywhere else. Desktop is unchanged apart from D-M4. |
+| M-M5 | Medium | Case study repeats a screenshot and the "Results" heading | M-M5, D note | D | Fixed | The second services screenshot is gone, and the six features are now one list. The doubled "Results" went in batch A: the band shows only confirmed rows, and the measured row is labelled "Measured results". The page is 470–960 px shorter. |
+| M-M8 | Medium | About: falcon-tile hero and duplicate logo | M-M8, D note | D | Fixed | The falcon tile is hidden below `sm`: on a phone the hero is the heading and lead, and the story starts on the first screen. The logo card is gone from "Why Falcon Ridge". About is 1,250 px shorter at 390 and 350 px shorter at 1440. |
+| D-M4 | Medium | Library stand-in photos on home; "used as stand-ins" credit in every footer | D-M4, M content notes | D | Fixed | You chose to drop them. Removed the four Wikimedia photos (`src/assets/photos/`, `src/config/photos.ts`). Industries are now text with lucide icons. The footer credit line is gone, and "stand-in" and "Wikimedia" no longer appear in `dist/`. |
 | D-M5 | Medium | One shared social preview image | D-M5, M-L4 | E | Open | Uses the existing `scripts/og.mjs`; no new dependency |
 | M-L1 | Low | Button label appears twice in the page text | M-L1, D | B | Fixed | The roll copy is now `::after` with `attr(data-label) / ""` (empty alt text), drawn only under `(hover: hover)`. Measured: textContent "Get a free website audit" once; the hover roll still runs at 1440; `::after` is `display: none` on touch. |
 | M-L2 | Low | WebKit loses focus when the menu closes | M-L2 | B | Fixed | A `close` listener focuses `.menu-btn` when focus is left in the closed menu or on body. Took two attempts: the first checked body only, but WebKit leaves focus on the menu's logo link. WebKit and Chromium now both put focus on the menu button after Escape. |
@@ -134,3 +134,62 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 - The map no longer draws a town in the patch just north of the pin.
 - Picture Butte is still in the map's description and in the service-area text.
 - Checked at 1440: same as baseline, with no overlap.
+
+### Launch details from your form (applied with batch D)
+Read from the form on 2026-12-16 at 12:30 p.m.
+
+**Prices** (CAD, "starting at"):
+
+| Plan | Price |
+|---|---|
+| Starter | $1,499 (was $1,500) |
+| Business | $2,999 |
+| Care | $79/month |
+| Grow | $249/month |
+| One automation | $499 |
+| Office bundle | $1,499 |
+| Automation care | $129/month |
+
+**Payment terms:**
+- written quote, always free
+- 50% to start, the rest at launch
+- monthly plans billed from launch, 3-month minimum
+- 30 days' notice to cancel
+- paid online through Stripe
+- no GST added
+
+**FAQ:**
+- timelines: 2–3 weeks (Starter) and 4–6 weeks (Business)
+- prices
+- contract terms
+- payment
+- care plan: up to 2 hours of edits a month, then billed hourly
+- handover: files, logins and domain access within 7 days
+
+**Audit turnaround:** 3 business days (`site.auditTurnaround`).
+
+**Privacy:**
+- enquiries kept 12 months
+- privacy contact `corbin@falconridgemedia.ca` (`site.privacyEmail`, privacy page only)
+- the analytics section now says, accurately, that the site uses no analytics yet
+
+**Automation pricing hint:** now shows the real prices.
+
+**Gaps you left blank are hidden, not shown as [TBD]:**
+- About: unfinished story paragraphs (years, background, why) and the name story are left out until you write them (`isFinished` in `src/content/about.ts`)
+- case study: the results band appears only when a row has content
+
+**Still shown as [TBD]:** only the "last reviewed" date on /privacy and /terms. It's a launch-day item.
+
+### Batch D: page layout and content (commit `batch D`)
+**Evidence:**
+- build 0/0, lint clean
+- `verifyD1.mjs` (pricing, in three browsers)
+- `screenshots/batch-D/` at 5 widths, diffed against batch-C: every page is the same height or shorter, and none got taller
+
+**Looked at:**
+- 1440: home industries, About's name band, the case study's "What we built"
+- 390: home area section, About's first screen
+- 768: pricing cards (full lists)
+
+**Regressions:** none found.

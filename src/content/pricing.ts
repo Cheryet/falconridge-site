@@ -1,12 +1,11 @@
 /**
  * Pricing page copy and package data.
  *
- * PRICES: every `price` below is the TBD constant from config. To publish a price, replace
- * `TBD` with the number as a string, e.g. price: "2,400". The page then shows "$2,400" and
- * drops the [TBD] marker. Keep prices as "starting at" figures in CAD.
+ * PRICES: "starting at" figures in CAD, without the $ sign, set by Corbin 2026-12-16. A price of TBD
+ * renders as a visible [TBD] marker instead of a number.
  * Do not add Offer/price schema until real prices are set.
  */
-import { TBD, primaryCta, secondaryCta } from "@/config/site";
+import { primaryCta, secondaryCta } from "@/config/site";
 import type { FaqItem } from "@/lib/schema";
 
 export type Billing = "one-time" | "setup" | "monthly";
@@ -16,7 +15,7 @@ export type Plan = {
   name: string;
   /** Who the package suits, one or two sentences. */
   bestFor: string;
-  /** "Starting at" price in CAD, without the $ sign. TBD until Corbin sets it. */
+  /** "Starting at" price in CAD, without the $ sign. */
   price: string;
   billing: Billing;
   included: string[];
@@ -86,7 +85,7 @@ export const buildPlans: Plan[] = [
     name: "Starter site",
     bestFor:
       "For a business that needs a clean, professional site up quickly: a new trade, a small shop, or anyone without a website yet.",
-    price: "1,500",
+    price: "1,499",
     billing: "one-time",
     included: [
       "One to five pages",
@@ -105,7 +104,7 @@ export const buildPlans: Plan[] = [
     name: "Business site",
     bestFor:
       "For an established business that wants a site designed around it, with room for every service and a stronger start on Google.",
-    price: TBD,
+    price: "2,999",
     billing: "one-time",
     included: [
       "Up to ten pages",
@@ -126,7 +125,7 @@ export const monthlyPlans: Plan[] = [
     id: "care",
     name: "Care plan",
     bestFor: "For owners who want the website to keep working without having to think about it.",
-    price: TBD,
+    price: "79",
     billing: "monthly",
     included: [
       "Fast, secure hosting",
@@ -142,7 +141,7 @@ export const monthlyPlans: Plan[] = [
     id: "grow",
     name: "Grow plan",
     bestFor: "For businesses that want more calls from local search, not just a site that stays online.",
-    price: TBD,
+    price: "249",
     billing: "monthly",
     included: [
       "Everything in the Care plan",
@@ -157,13 +156,13 @@ export const monthlyPlans: Plan[] = [
   },
 ];
 
-/** Prices are TBD: the setup-plus-optional-care structure is the likely model; Corbin has not set numbers yet. */
+/** Automation prices: a one-time setup plus optional monthly care. Set by Corbin 2026-12-16. */
 export const automationPlans: Plan[] = [
   {
     id: "one-automation",
     name: "One automation",
     bestFor: "For an owner with one repeat task that eats the week, like answering new email enquiries.",
-    price: TBD,
+    price: "499",
     billing: "setup",
     included: [
       "One automation, for example new email enquiries sorted, with draft replies waiting for your approval",
@@ -181,7 +180,7 @@ export const automationPlans: Plan[] = [
     id: "office-bundle",
     name: "Office bundle",
     bestFor: "For a business with a few repeat jobs that feed each other, from the first enquiry to the final invoice.",
-    price: TBD,
+    price: "1,499",
     billing: "setup",
     included: [
       "A few connected automations, built and tested one at a time",
@@ -197,7 +196,7 @@ export const automationPlans: Plan[] = [
     id: "automation-care",
     name: "Monthly care for automations",
     bestFor: "Optional, after launch. For owners who want someone watching their automations and keeping them up to date.",
-    price: TBD,
+    price: "129",
     billing: "monthly",
     included: [
       "We watch for errors and get an alert if a step fails",
@@ -244,13 +243,13 @@ export const includedEverywhere: IncludedItem[] = [
 export type Term = { label: string; value: string; tbdNote?: string };
 
 export const paymentTerms: Term[] = [
-  { label: "Quote", value: TBD, tbdNote: "written quote before work starts?" },
-  { label: "Deposit to start a build", value: TBD, tbdNote: "deposit amount and when it is due" },
-  { label: "Balance on a build", value: TBD, tbdNote: "when the remaining balance is due" },
-  { label: "Monthly plans", value: TBD, tbdNote: "billing date and minimum term, if any" },
-  { label: "Cancelling a monthly plan", value: TBD, tbdNote: "notice period" },
-  { label: "How you can pay", value: TBD, tbdNote: "accepted payment methods" },
-  { label: "Taxes", value: TBD, tbdNote: "whether GST is added to listed prices" },
+  { label: "Quote", value: "A written quote before any work starts. Always free." },
+  { label: "Deposit to start a build", value: "50% when you sign the quote." },
+  { label: "Balance on a build", value: "The rest at launch." },
+  { label: "Monthly plans", value: "Billed from your launch date, with a 3-month minimum." },
+  { label: "Cancelling a monthly plan", value: "Any time after the first 3 months, with 30 days’ notice." },
+  { label: "How you can pay", value: "Online through Stripe." },
+  { label: "Taxes", value: "No GST is added to the listed prices." },
 ];
 
 export const pricingFaqs: FaqItem[] = [
@@ -262,7 +261,7 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Am I locked in to Falcon Ridge Media?",
     answer:
-      "No. There is no lock-in. Because you own your domain and content, you are free to change who looks after your site. Any notice needed to cancel a monthly plan is listed under payment terms on this page.",
+      "No. There is no lock-in. Because you own your domain and content, you are free to change who looks after your site. Monthly plans have a 3-month minimum, then you can cancel any time with 30 days’ notice.",
   },
   {
     question: "Do I have to sign up for a monthly plan?",

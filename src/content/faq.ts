@@ -70,7 +70,7 @@ export const faqGroups: FaqGroup[] = [
           "It depends mostly on the size of the site and how quickly we get your content. ",
           "A small site with a few pages is quicker than a larger custom one. ",
           "We agree on a timeline before work starts, so you know when to expect it. ",
-          { lead: "Typical timeline:", tbd: "weeks for a small site and for a larger site" },
+          "Typically 2 to 3 weeks for a Starter site and 4 to 6 weeks for a Business site. The clock starts once we have your content.",
         ],
       },
       {
@@ -105,17 +105,15 @@ export const faqGroups: FaqGroup[] = [
           "Building the site is a one-time fee, and ongoing hosting and care is a monthly fee. ",
           "Prices are in Canadian dollars and listed on our ",
           { label: "pricing page", href: "/pricing" },
-          ". ",
-          { lead: "Starting prices:", tbd: "package prices in CAD" },
+          ". A Starter site starts at $1,499 and a Business site at $2,999, and care plans start at $79 a month.",
         ],
       },
       {
         id: "contract",
         question: "Do I have to sign a long contract?",
         answer: [
-          "No. You will not be locked into a long contract. ",
-          "Before work starts, we put what is included, the price and the timeline in writing so we both know what to expect. ",
-          { lead: "Care plan minimum term:", tbd: "contract length, if any" },
+          "No. A website build needs only a signed quote, which puts what is included, the price and the timeline in writing so we both know what to expect. ",
+          "Monthly plans have a 3-month minimum. After that you can cancel any time with 30 days’ notice.",
         ],
       },
       {
@@ -123,9 +121,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How does payment work?",
         answer: [
           "The payment terms are set out in your quote, so there are no surprises. ",
-          { lead: "Payment schedule:", tbd: "deposit and when the balance is due" },
-          " ",
-          { lead: "Ways to pay:", tbd: "accepted payment methods" },
+          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay online through Stripe.",
         ],
       },
     ],
@@ -150,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
           "Yes. Our ",
           { label: "hosting and care plans", href: href("hosting-maintenance") },
           " include fast hosting, updates, backups and small edits, so your site keeps working without you having to think about it. ",
-          { lead: "Care plan price:", tbd: "monthly price in CAD" },
+          "The Care plan starts at $79 a month.",
         ],
       },
       {
@@ -159,16 +155,15 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           "Yes. Small edits, like new photos, hours or a price change, are part of a care plan, so you just ask. ",
           "Bigger changes, like a new section or page, are quoted first so you know the cost before we start. ",
-          { lead: "Edits included each month:", tbd: "how many small edits a care plan covers" },
+          "A care plan covers up to 2 hours of edits a month. Time beyond that is billed hourly.",
         ],
       },
       {
         id: "leaving",
         question: "What happens if I want to leave?",
         answer: [
-          "You can leave whenever you like; there is no lock-in. ",
-          "Your domain and content stay yours, so you can take them to another provider. ",
-          { lead: "What we hand over:", tbd: "handover details, such as site files and notice period" },
+          "You can leave any time after a monthly plan’s first 3 months, with 30 days’ notice. ",
+          "Your site and domain are yours. Within 7 days of your last paid month, we hand over all site files, logins and domain access.",
         ],
       },
     ],

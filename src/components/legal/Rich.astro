@@ -22,6 +22,8 @@ const { segments } = Astro.props;
       ) : (
         <a href={`mailto:${site.email}`}>{site.email}</a>
       )
+    ) : "privacyEmail" in s ? (
+      <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>
     ) : s.external ? (
       <a href={s.href} rel="noopener">
         {s.text}

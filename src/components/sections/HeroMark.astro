@@ -5,11 +5,13 @@
  */
 interface Props {
   caption?: string;
+  /** Leave the tile out on phones, where it would take most of the first screen (mobile audit M-M8). */
+  hideOnPhones?: boolean;
 }
-const { caption } = Astro.props;
+const { caption, hideOnPhones = false } = Astro.props;
 ---
 
-<figure class="m-0 min-w-0">
+<figure class="m-0 min-w-0" data-hide-phone={hideOnPhones ? "" : undefined}>
   <div class="stage">
     <div class="tile">
       <svg viewBox="10 10 80 80" role="img" aria-label="The falcon from the Falcon Ridge Media logo">

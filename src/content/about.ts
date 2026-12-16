@@ -20,6 +20,12 @@ export const hero = {
   lead: "Falcon Ridge Media is me, Corbin, a software developer in Lethbridge.",
 };
 
+/**
+ * A paragraph that still has a { tbd } part is waiting on Corbin's own words. Pages render only finished paragraphs,
+ * so the story reads complete without them (no visible [TBD] on the live site). Fill the tbd part to bring it back.
+ */
+export const isFinished = (p: RichParagraph) => !p.some((part) => typeof part === "object" && "tbd" in part);
+
 export const story = {
   heading: "Who you'll be working with",
   greeting: "Hi, I'm Corbin.",

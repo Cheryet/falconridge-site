@@ -110,9 +110,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "We keep enquiry emails for ",
-            { tbd: "retention period" },
-            " after our last conversation, then delete them. If you become a client, we keep the records we need for the project and for tax purposes for as long as the law requires.",
+            "We keep enquiry emails for 12 months after our last conversation, then delete them. If you become a client, we keep the records we need for the project and for tax purposes for as long as the law requires.",
           ],
         },
         {
@@ -126,9 +124,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "We plan to measure visits with a privacy-friendly, cookieless analytics service (",
-            { tbd: "Cloudflare Web Analytics or Plausible" },
-            "). It counts things like page views, which pages are popular, and roughly where visitors come from, without identifying you.",
+            "This website doesn't use analytics at the moment. If we add it, we'll use a privacy-friendly, cookieless service that counts things like page views without identifying you, and we'll name it on this page first.",
           ],
         },
         {
@@ -176,7 +172,7 @@ export const privacy: LegalDocument = {
         {
           p: [
             "To make a request, email ",
-            { email: true },
+            { privacyEmail: true },
             ". We'll reply within 30 days, as Alberta's PIPA requires, and there is no charge for a simple request.",
           ],
         },
@@ -189,7 +185,7 @@ export const privacy: LegalDocument = {
         {
           p: [
             "If you have a question or concern about how we handle your information, please contact us first at ",
-            { email: true },
+            { privacyEmail: true },
             " and we'll do our best to sort it out.",
           ],
         },
