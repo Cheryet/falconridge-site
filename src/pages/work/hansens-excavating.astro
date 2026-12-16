@@ -14,6 +14,7 @@ import PageHero from "@/components/sections/PageHero.astro";
 import HeroScreens from "@/components/sections/HeroScreens.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
+import InlineCta from "@/components/sections/InlineCta.astro";
 import Tbd from "@/components/Tbd.astro";
 import { hansens, isTBD, site } from "@/config/site";
 import { hansensCase as c } from "@/content/work";
@@ -169,6 +170,7 @@ const caseSchema = {
           ))
         }
       </dl>
+      <InlineCta lead="Want this for your business?" class="mt-10 lg:mt-12" />
     </div>
   </section>
 

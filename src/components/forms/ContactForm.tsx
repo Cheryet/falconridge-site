@@ -19,6 +19,7 @@
  *     "business": string,          // optional, "" if blank
  *     "website": string,           // optional, normalised to start with https:// when given
  *     "services": string[],        // optional; service slugs from src/config/site.ts, or "not-sure"
+ *     "plan": string,              // plan name when the visitor came from a pricing card (?plan=), else ""
  *     "message": string,           // optional, "" if blank
  *     "fax_number": string,        // honeypot: must be "". If not empty, return 200 and drop it.
  *     "page": string,              // pathname the form was sent from
@@ -37,6 +38,7 @@
  */
 import { useEffect, useRef, useState, type SubmitEvent as FormSubmitEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Plus } from "lucide-react";
+import { planEnquiries } from "@/content/contact";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -139,6 +141,20 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
   const heading1 = useRef<HTMLHeadingElement>(null);
   const heading2 = useRef<HTMLHeadingElement>(null);
 
+  // Arriving from a pricing card (/contact?plan=care-plan): tick that plan's service and start the message.
+  const [plan, setPlan] = useState("");
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("plan") ?? "";
+    const p = planEnquiries[key];
+    if (!p) return;
+    setPlan(p.name);
+    setValues((v) => ({
+      ...v,
+      services: v.services.includes(p.service) ? v.services : [...v.services, p.service],
+      message: v.message || `I'd like to know more about the ${p.name}.`,
+    }));
+  }, []);
+
   // After a step change, the new step's heading takes focus (it is read with its "Step n of 2" line via the live region).
   useEffect(() => {
     if (!dir) return;
@@ -186,6 +202,7 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
       business: values.business.trim(),
       website: normaliseUrl(values.website),
       services: values.services,
+      plan,
       message: values.message.trim(),
       fax_number: values.fax_number,
       turnstileToken: turnstile.token,

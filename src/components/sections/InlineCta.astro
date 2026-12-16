@@ -1,0 +1,22 @@
+---
+/**
+ * One quiet line that offers the next step in the middle of a long proof page (case study, About), so a visitor who
+ * is convinced halfway down doesn't have to scroll to the closing panel (desktop audit D-M2). Text link, not a button:
+ * the closing CTABand stays the page's one big ask.
+ */
+import { ArrowRight } from "lucide-react";
+import { primaryCta } from "@/config/site";
+
+interface Props {
+  lead: string;
+  class?: string;
+}
+const { lead, class: className } = Astro.props;
+---
+
+<p class:list={["flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.0625rem] text-ink", className]}>
+  <span>{lead}</span>
+  <a href={primaryCta.href} class="foot-cta inline-flex min-h-11 items-center gap-2 font-semibold text-link underline underline-offset-4 hover:no-underline"
+    >Start with a free website audit<ArrowRight aria-hidden="true" className="foot-cta__arrow size-4" strokeWidth={2.25} /></a
+  >
+</p>

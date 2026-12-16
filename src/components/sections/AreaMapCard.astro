@@ -47,6 +47,12 @@ const towns = site.areaServed
 const borderY = mapY(49);
 const pxPerKm = areaMap.scale / 111.32;
 const scaleKm = 50;
+// The pin and the "Lethbridge" label cover the ground just north of the city. A town in that patch (Picture Butte,
+// 20 km north) can't be drawn as its own dot, so it's left off the drawing; it stays in the map's description and in
+// the service-area text. Towns east, west and south of the pin (Coaldale, Raymond) are drawn as before.
+const underPin = (t: { x: number; y: number }) =>
+  (homeY - t.y) / pxPerKm > 5 && (homeY - t.y) / pxPerKm < 35 && Math.abs(t.x - homeX) / pxPerKm < 25;
+const drawn = towns.filter((t) => !underPin(t));
 const lat = `${home.lat.toFixed(2)}° N`;
 const lng = `${Math.abs(home.lng).toFixed(2)}° W`;
 
@@ -98,7 +104,7 @@ const labelPos: Record<Side, string> = {
               </text>
             </g>
           ))}
-          {towns.map((t) => (
+          {drawn.map((t) => (
             <circle cx={t.x} cy={t.y} r="6.5" class="town" />
           ))}
         </svg>
@@ -110,7 +116,7 @@ const labelPos: Record<Side, string> = {
           Montana
         </span>
 
-        {towns.map((t) => (
+        {drawn.map((t) => (
           <span
             aria-hidden="true"
             class:list={[

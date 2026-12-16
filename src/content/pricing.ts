@@ -116,7 +116,7 @@ export const buildPlans: Plan[] = [
       "Local SEO foundations: a page for each main service, local keywords and structured data",
       "Content written or edited so AI search tools can understand and quote it",
     ],
-    cta: { label: "Ask about the Business site", href: "/contact", primary: false },
+    cta: { label: "Ask about the Business site", href: "/contact?plan=business-site", primary: false },
     more: { label: "More about website design", href: "/services/web-design" },
   },
 ];
@@ -135,7 +135,7 @@ export const monthlyPlans: Plan[] = [
       "Small edits, like new photos, hours or prices",
       "A monthly check-in on how the site is doing",
     ],
-    cta: { label: "Ask about the Care plan", href: "/contact", primary: false },
+    cta: { label: "Ask about the Care plan", href: "/contact?plan=care-plan", primary: false },
     more: { label: "More about hosting and care", href: "/services/hosting-maintenance" },
   },
   {
@@ -173,7 +173,7 @@ export const automationPlans: Plan[] = [
       "Testing on past emails or jobs before it goes live",
       "Error alerts, an off switch and handover notes",
     ],
-    cta: { label: "Ask about One automation", href: "/contact", primary: true },
+    cta: { label: "Ask about One automation", href: "/contact?plan=one-automation", primary: true },
     more: { label: "More about business automations", href: "/services/business-automations" },
     emphasis: "Start here",
   },
@@ -190,7 +190,7 @@ export const automationPlans: Plan[] = [
       "Replies saved as drafts: nothing goes out in your name until you approve it",
       "Error alerts, an off switch and handover notes for each one",
     ],
-    cta: { label: "Ask about the Office bundle", href: "/contact", primary: false },
+    cta: { label: "Ask about the Office bundle", href: "/contact?plan=office-bundle", primary: false },
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
   {
@@ -206,7 +206,7 @@ export const automationPlans: Plan[] = [
       "Customer details stay in your own email, sheets and calendar",
       "Pause it or remove access at any time",
     ],
-    cta: { label: "Ask about automation care", href: "/contact", primary: false },
+    cta: { label: "Ask about automation care", href: "/contact?plan=automation-care", primary: false },
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
 ];

@@ -2,6 +2,7 @@
  * Copy for /contact. Business details (email, phone, booking link, response time, service area)
  * come from src/config/site.ts, never from here.
  */
+import { site } from "@/config/site";
 
 export const contactMeta = {
   title: "Contact Falcon Ridge Media | Lethbridge web design",
@@ -11,7 +12,7 @@ export const contactMeta = {
 
 export const contactHero = {
   title: "Let’s talk about your website",
-  lead: "Tell us what you need. Corbin, who will build your site, replies.",
+  lead: `Tell us what you need. Corbin, who will build your site, replies ${site.responseTime}.`,
 };
 
 export const contactForm = {
@@ -83,4 +84,16 @@ export const contactSuccess = {
   nextHeading: "What happens next",
   steps: contactNext.steps,
   link: { label: "Browse our services while you wait", href: "/services" },
+};
+
+/**
+ * "Ask about <plan>" buttons on /pricing link to /contact?plan=<key>. The contact form reads the key, ticks the
+ * matching service and starts the message, so the visitor doesn't have to say again which plan they meant.
+ */
+export const planEnquiries: Record<string, { name: string; service: string }> = {
+  "business-site": { name: "Business site", service: "web-design" },
+  "care-plan": { name: "Care plan", service: "hosting-maintenance" },
+  "one-automation": { name: "One automation", service: "business-automations" },
+  "office-bundle": { name: "Office bundle", service: "business-automations" },
+  "automation-care": { name: "Monthly care for automations", service: "business-automations" },
 };

@@ -1,14 +1,13 @@
 ---
 /**
  * /contact. The form is the page's object.
- * Sections: the light hero with the service-area map as its object, set in perspective (where we work, from real
- * coordinates); a Split (head block and four facts on five columns, the form on seven);
+ * Sections: the light hero (headline and lead only, so the form is on the first screen); a Split (head block and
+ * the facts on five columns, the form on seven);
  * Rows for what happens after you send it (a real ordered list under an ink rule); the deep close with no secondary.
  * Layout reference (structure only): https://21st.dev/@kevingirelli/components/contact-form
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
-import AreaMapCard from "@/components/sections/AreaMapCard.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import Tbd from "@/components/Tbd.astro";
@@ -33,9 +32,8 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 ---
 
 <BaseLayout title={contactMeta.title} description={contactMeta.description} schema={[contactPage]}>
-  <PageHero title={contactHero.title} lead={contactHero.lead}>
-    <AreaMapCard slot="object" />
-  </PageHero>
+  <!-- The form follows the hero directly (audits D-H1, M-H1). The service-area map lives on Home and About. -->
+  <PageHero title={contactHero.title} lead={contactHero.lead} />
 
   <section class="section-l" aria-labelledby="contact-form-title">
     <!-- Phones: heading, then the form, then the facts. Wide screens: heading and facts on five columns, the form on seven beside them. -->

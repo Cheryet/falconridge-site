@@ -97,7 +97,7 @@ export const auditFaq: FaqItem[] = [
 export const auditClosing = {
   heading: "Rather talk to someone first?",
   body: "Ask a question, or tell us about a project. We're a small studio in Lethbridge and a real person will answer.",
-  linkLabel: "Contact us",
+  linkLabel: "Ask a question first",
 };
 
 /** The panel that replaces the form after a successful request: the "How it works" steps after the one just done. */

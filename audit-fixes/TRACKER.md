@@ -23,7 +23,7 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | D-B1 | Blocker | No working way for a lead to reach the business: forms not connected; email, phone and booking link TBD | D-B1 | A | Partly fixed | **Done:** email and phone are live on every page; form functions built (`api/`, Resend, Turnstile, honeypot, server checks), tested end to end with delivery mocked at 390, 1440 and keyboard (`screenshots/batch-A/e2e-*.png`). **Left:** Corbin sets up Resend, Turnstile and the Vercel env vars (`docs/launch.md`); booking link still blank. |
 | D-H3 | High | Trust claims with nothing behind them, and TBD rows at trust points | D-H3, M-M8 (photo frame part) | A | Fixed | Home strip says "Local, real person you can call" now that a phone exists (it falls back automatically if the phone is removed). About says "reply within one business day" (confirmed). Case-study brief, results and testimonial rows and the About photo frame render only when real content exists (Corbin chose "hide"). Rendered check: 0 TBD markers on home and case study. |
 | M-M7 | High (raised by desktop) | "Book a call" goes to `/contact`, where the booking link is TBD | M-M7, D CTA table | A | Fixed | `secondaryCta` in `site.ts` says "Ask a question" → `/contact` until `bookingUrl` is set, then "Book a call" → booking link. Pricing card buttons relabelled. Contact-page booking block hidden until the link exists. Rendered: 0 "Book a call" left in `dist/`. |
-| D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Open | **One fix for both sizes:** the form goes in the hero's right column from `lg`, and right after the hero sentence below `lg`. Removes the preview card and the contact map from these heroes. |
+| D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Fixed | Removed the review-sheet card and the hero jump button from /free-audit, and the map from /contact (the map stays on Home and About). On phones the audit form now comes before its facts, as on /contact. **Measured:** the first field's top edge is at 610 px (audit) and 711 px (contact) on a 390×844 screen, was 1,032 px and 1,325 px; 530 and 667 at 1440×900; 524 and 656 at 1280×720. Every page tested shows the first field on the first screen. Pages are 440–940 px shorter. I placed the form directly *after* the hero, not *inside* it, so the desktop and mobile layouts stay the same and the hero heading still introduces the page. |
 | D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E (done first in the run) | Open | One change in BaseLayout |
 | M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Open | Desktop is unaffected; the collapse applies below `sm` only |
 | M-M1 | Medium | Stacked hero buttons have ragged widths | M-M1 | B | Fixed | `flex-col sm:flex-row` with `w-full sm:w-auto` in PageHero and HomeHero. Measured: 358 px and 358 px at 390 (home, web design, pricing); 257 px and 152 px side by side at 1440 (unchanged). |
@@ -31,9 +31,9 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | M-M3 | Medium | Hydration race shows the browser's own error bubble | M-M3, D | B | Fixed | `client:idle` on both forms. Re-ran the audit's test (submit 1 s after scrolling the form in, fresh load): 3 inline errors and no native bubble, in WebKit and Chromium. |
 | M-M6 | Medium | Landscape: the sticky header takes 17% of the screen | M-M6 | B | Fixed | Header is `static` when the viewport is 30 rem tall or less. At 844×390 it scrolls away (top −400 after scrolling 400). Portrait and desktop are unchanged (sticky). |
 | M-M9 | Medium | Footer and inline links are under 44 px | M-M9 | B | Fixed | `inline-flex min-h-11` on footer links, breadcrumbs, the pricing jump links, "More about", "Read the Hansen's case study" (home and services) and the success-panel link. Measured at 390 on 5 pages: 0 targets under 44 px. The footer is about 60 px taller (expected). |
-| D-M1 | Medium | Pricing card buttons inconsistent, and "Ask about…" loses the plan | D-M1 | C | Open | `/contact?plan=` pre-ticks the service chip |
-| D-M2 | Medium | No call to action on proof pages until the closing panel | D-M2 | C | Open | One text-link line on case study, work and about |
-| D-M3 | Medium | `/free-audit` closing panel's primary button leads away from the audit | D-M3 | C | Open | Swap the buttons |
+| D-M1 | Medium | Pricing card buttons inconsistent, and "Ask about…" loses the plan | D-M1 | C | Fixed | Each pricing group has one primary button on its recommended card (Starter, Grow, One automation). The other cards use an outline "Ask about <plan>" button linking to `/contact?plan=<key>`. The contact form reads the key, ticks the matching service and starts the message ("I'd like to know more about the Care plan."), and the email carries a `plan` field. Measured at `/contact?plan=care-plan`: hosting-maintenance is ticked and the message is filled in. |
+| D-M2 | Medium | No call to action on proof pages until the closing panel | D-M2 | C | Fixed | New `InlineCta.astro` adds a text-link line, "Want this for your business? Start with a free website audit", after the case study's features (y 4300 of 6200) and under the About story (y 1690 of 5448). /work is not changed: its closing panel already sits right under its single card. |
+| D-M3 | Medium | `/free-audit` closing panel's primary button leads away from the audit | D-M3 | C | Fixed | The closing panel now shows "Request my free audit" (primary, links to #request) and "Ask a question first" (outline, links to /contact). |
 | M-M4 | Medium | Home is 11.8 screens on a phone | M-M4 | D | Open | Phone-only trims |
 | M-M5 | Medium | Case study repeats a screenshot and the "Results" heading | M-M5, D note | D | Open | |
 | M-M8 | Medium | About: falcon-tile hero and duplicate logo | M-M8, D note | D | Open | The photo-frame part is handled in D-H3 |
@@ -110,3 +110,27 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
   - 1440 footer (real phone and email, "Ask a question")
   - 1440 About (letter centred, no empty frame)
 - No regressions found.
+
+### Batch C: conversion (commit `batch C`)
+**Files:**
+- `src/pages/{free-audit,contact}.astro`
+- `src/content/{free-audit,contact,home,pricing}.ts`
+- `src/components/forms/ContactForm.tsx`
+- `src/components/sections/InlineCta.astro` (new)
+- `src/pages/work/hansens-excavating.astro`
+- `src/components/about/StorySection.astro`
+- `src/components/sections/AreaMapCard.astro`
+
+**Copy changes:**
+- The home hero's secondary button now reads "See the Hansen's site" and links to the case study.
+- The contact lead now says "replies within one business day", taken from `site.responseTime`.
+
+**Evidence:**
+- build 0/0, lint clean, `verifyC.mjs`
+- screenshots in `screenshots/batch-C/`, diffed against batch-B: only /free-audit, /contact, /about and the case study changed
+
+**Regression found and fixed:** the "Picture Butte" map label added in batch A covered the "Lethbridge" label on Home and About.
+- Picture Butte is 20 km north, so at this scale it sits under the pin.
+- The map no longer draws a town in the patch just north of the pin.
+- Picture Butte is still in the map's description and in the service-area text.
+- Checked at 1440: same as baseline, with no overlap.

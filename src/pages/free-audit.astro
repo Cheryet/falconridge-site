@@ -1,10 +1,10 @@
 ---
 /**
  * /free-audit: the landing page linked from local outreach emails. Must stand on its own. The form is the page's object.
- * Sections: the light hero, its object a review sheet built from the page's own four checks (what the audit covers,
- * no scores, no client); a Split (head block and two facts on five columns, the form on seven);
+ * Sections: the light hero (headline and lead only, so the form is on the first screen); a Split (head block and two
+ * facts on five columns, the form on seven);
  * Rows for what we look at, with the honest no-website note as the closing row; the three steps on the StepLine
- * (a real ordered list); the audit FAQ; the deep close pointing to /contact, with the form as the secondary.
+ * (a real ordered list); the audit FAQ; the deep close, with the form as the primary and /contact as the secondary.
  * Layout reference (structure only): https://21st.dev/community/sites?site=buttondown.com&section=05-section
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -31,47 +31,37 @@ import {
 const endpoint: string | undefined = import.meta.env.PUBLIC_FORM_ENDPOINT_AUDIT || undefined;
 
 const checkIcons = { gauge: Gauge, smartphone: Smartphone, "map-pin": MapPin, "message-square-text": MessageSquareText };
-/** The first clause of each check, for the hero sheet: "Your Google Business Profile", not the whole row. */
-const firstClause = (text: string) => text.split(/(?<=[.:])\s/)[0].replace(/[.:]$/, "");
 const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text-ink-2";
 ---
 
 <BaseLayout title={auditMeta.title} description={auditMeta.description} schema={[faqPage(auditFaq)]}>
-  <PageHero title={auditHero.title} lead={auditHero.lead} primary={{ label: auditForm.submitLabel, href: "#request" }}>
-    <figure slot="object" class="m-0 min-w-0">
-      <div class="sheet-stage">
-        <div class="sheet rounded-xl bg-card px-7 py-7 sm:px-10 sm:py-9">
-          <p class="font-display text-2xl font-extrabold tracking-[-0.015em] text-ink sm:text-[1.75rem]">Your website review</p>
-          <p class="mt-2 text-[0.9375rem] text-ink-2">Written in plain language, sent by email.</p>
-          <ul class="mt-6 border-t border-ink" role="list">
-            {
-              auditChecks.items.map((item) => {
-                const Icon = checkIcons[item.icon];
-                return (
-                  <li class="flex items-start gap-4 border-b border-rule py-3.5">
-                    <Icon className="mt-0.5 size-5 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden="true" />
-                    <span class="min-w-0">
-                      <span class="block font-semibold text-ink">{item.title}</span>
-                      <span class="mt-0.5 block text-sm leading-6 text-ink-2">{firstClause(item.body)}</span>
-                    </span>
-                  </li>
-                );
-              })
-            }
-          </ul>
-        </div>
-      </div>
-      <figcaption class="mt-8 text-center text-sm text-ink-2 lg:mt-10">The four things every audit covers.</figcaption>
-    </figure>
-  </PageHero>
+  <!-- The form follows the hero directly at every width (audits D-H1, M-H2): no decorative object and no
+       jump button, so the first field is on the first screen. "What we look at" below covers the four checks. -->
+  <PageHero title={auditHero.title} lead={auditHero.lead} />
 
   <section id="request" class="section-l scroll-mt-24" aria-labelledby="audit-form-title">
-    <div class="container-page grid-12 gap-y-14">
-      <div class="col-span-12 lg:col-span-5 lg:pr-8">
+    <!-- Phones: heading, then the form, then the facts (the form is the page's job, so it comes first).
+         Wide screens: heading and facts on five columns, the form on seven beside them. Same pattern as /contact. -->
+    <div class="container-page grid-12 gap-y-8 lg:grid-rows-[auto_1fr] lg:gap-y-0">
+      <div class="col-span-12 lg:col-span-5 lg:row-start-1 lg:pr-8">
         <h2 id="audit-form-title" class="max-w-[12ch]">{auditForm.heading}</h2>
-        <p class="lead mt-5 max-w-[40ch] text-ink-2">{auditForm.intro}</p>
+        <p class="lead mt-4 max-w-[40ch] text-ink-2">{auditForm.intro}</p>
+      </div>
 
-        <dl class="mt-12 border-t border-ink">
+      <div class="col-span-12 border-t border-ink pt-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-8">
+        <AuditForm
+          client:idle
+          endpoint={endpoint}
+          turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined}
+          submitLabel={auditForm.submitLabel}
+          successTitle={auditForm.successTitle}
+          successBody={auditForm.successBody}
+          privacyNote={auditForm.privacyNote}
+        />
+      </div>
+
+      <div class="col-span-12 lg:col-span-5 lg:row-start-2 lg:pr-8">
+        <dl class="mt-4 border-t border-ink lg:mt-12">
           <div class="border-b border-rule py-6">
             <dt class={factTitle}>The audit is</dt>
             <dd class="mt-3">
@@ -87,18 +77,6 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
             </dd>
           </div>
         </dl>
-      </div>
-
-      <div class="col-span-12 border-t border-ink pt-10 lg:col-span-7 lg:pt-12">
-        <AuditForm
-          client:idle
-          endpoint={endpoint}
-          turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined}
-          submitLabel={auditForm.submitLabel}
-          successTitle={auditForm.successTitle}
-          successBody={auditForm.successBody}
-          privacyNote={auditForm.privacyNote}
-        />
       </div>
     </div>
   </section>
@@ -142,8 +120,8 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
   <CTABand
     title={auditClosing.heading}
     lead={auditClosing.body}
-    primary={{ label: auditClosing.linkLabel, href: "/contact" }}
-    secondary={{ label: auditForm.submitLabel, href: "#request" }}
+    primary={{ label: auditForm.submitLabel, href: "#request" }}
+    secondary={{ label: auditClosing.linkLabel, href: "/contact" }}
   />
 </BaseLayout>
 
@@ -160,20 +138,5 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
   }
   a:active {
     opacity: 0.85;
-  }
-  /* The review sheet set on the table like the other hero objects. */
-  .sheet-stage {
-    perspective: 1700px;
-  }
-  .sheet {
-    max-width: 34rem;
-    margin-inline: auto;
-    box-shadow: var(--shadow-object);
-    transform: rotateY(-12deg) rotateX(6deg);
-  }
-  @media (max-width: 64rem) {
-    .sheet {
-      transform: rotateY(-6deg) rotateX(4deg);
-    }
   }
 </style>
