@@ -41,7 +41,7 @@ Decided 2026-12-15:
 - Images through Astro's `<Image>` (AVIF/WebP, explicit width and height).
 - Forms: Vercel Functions in `api/` (`/api/audit`, `/api/contact`) that email the inbox through Resend, with honeypot and Cloudflare Turnstile spam protection. Decided 2026-12-16; setup and env vars in `docs/launch.md`.
 - Analytics: privacy-friendly and cookieless (Cloudflare Web Analytics or Plausible). No cookie banner needed if cookieless.
-- Booking: link to a Google Calendar appointment schedule (Corbin has Workspace).
+- Booking: no booking link for now (Corbin, 2026-12-16: no calendar access). Secondary CTAs read "Ask a question" and go to /contact; setting `bookingUrl` in `src/config/site.ts` brings "Book a call" back everywhere.
 
 ## Hosting
 **Vercel Pro** (chosen by Corbin 2026-12-16; Vercel Hobby is non-commercial only). Domain registered at Namecheap. Keep the build platform-agnostic (static output, functions isolated in `api/`, Web-standard Request/Response, no SDKs) so switching is cheap.
