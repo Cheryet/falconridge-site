@@ -161,7 +161,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Who owns the website?",
         answer:
-          "You own your domain name and your content. If you ever move on, we help you take it with you.",
+          "You do, once the build is paid for: the design, the code, the words and the photos, and the domain is registered in your own name. If you ever move on, you take it all with you.",
       },
       {
         question: "Will my new website show up on Google?",
@@ -360,12 +360,12 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Am I locked into a contract?",
         answer:
-          "Care plans are meant to earn their keep each month. You own your domain and content, and if you leave, we help you move your site. Terms are on our pricing page.",
+          "There is a 3-month minimum, then the plan runs month to month and you can cancel with 30 days’ notice. Your site’s files go to you when you leave, and we can move it to a new host for a flat $99.",
       },
       {
         question: "What happens if my site goes down?",
         answer:
-          "Monitoring alerts us, and we work on it right away. Because we keep backups, a broken site can be restored to a working copy.",
+          "Uptime monitoring runs around the clock and alerts us. Outages are covered any day of the week, and we respond within 24 hours. A backup is taken on every change, so a broken site can be restored to a working copy.",
       },
     ],
     pricing: {
@@ -859,12 +859,22 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "How long does setup take, and what does it cost?",
         answer:
-          "It depends on how many steps and tools are involved. After the first call we give you a timeline and a quote, including any ongoing cost, before any work starts.",
+          "Usually about 2 weeks once you have approved the written steps. The price depends on how many steps and tools are involved, and after the first call you get a timeline and a quote, including any ongoing cost, before any work starts.",
       },
       {
         question: "What happens if something breaks?",
         answer:
           "If a step fails, for example because a password changed, the automation stops and we get an alert. Your emails and data stay where they are. We fix it and tell you what happened.",
+      },
+      {
+        question: "What happens to the automation if I stop monthly care?",
+        answer:
+          "It keeps running as it is, but nobody watches it or fixes it if a step fails. Automations run on our accounts while we look after them, and we move them to your own accounts on request.",
+      },
+      {
+        question: "Are review requests and reminders allowed under Canada's anti-spam law?",
+        answer:
+          "They can be. We set them up with consent wording and an unsubscribe line, as Canada's Anti-Spam Legislation (CASL) expects for messages to customers.",
       },
       {
         question: "Is my customers' information safe?",

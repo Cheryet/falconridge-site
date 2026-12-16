@@ -67,7 +67,7 @@ export const pricingPage = {
   },
   terms: {
     title: "Payment terms",
-    lead: "How paying works. Some details are still being finalised and are marked below.",
+    lead: "How paying works, what changes cost and what happens if either of us stops.",
   },
   faq: {
     title: "Pricing questions",
@@ -90,6 +90,7 @@ export const buildPlans: Plan[] = [
     included: [
       "One to five pages",
       "Template-based design, set up with your logo, colours and photos",
+      "The words written for you, ready for you to change anything you like",
       "Works well on phones, tablets and computers",
       "Contact form that sends enquiries to your inbox",
       "Google Business Profile setup",
@@ -130,8 +131,8 @@ export const monthlyPlans: Plan[] = [
     included: [
       "Fast, secure hosting",
       "Software and security updates",
-      "Regular backups",
-      "Small edits, like new photos, hours or prices",
+      "Backups on every change, kept for 30 days",
+      "Small edits, like new photos, hours or prices, done within 2 business days",
       "A monthly check-in on how the site is doing",
     ],
     cta: { label: "Ask about the Care plan", href: "/contact?plan=care-plan", primary: false },
@@ -145,10 +146,10 @@ export const monthlyPlans: Plan[] = [
     billing: "monthly",
     included: [
       "Everything in the Care plan",
-      "Ongoing local SEO work",
-      "Google Business Profile updates and upkeep",
-      "AI search visibility work, so tools like ChatGPT, Gemini and Perplexity can find and name your business",
-      "A plain-language report on what changed and what we did",
+      "Google Business Profile: we post updates and new photos, and reply to your reviews",
+      "Local SEO: we tune your pages and listings so you show up for searches like “plumber Lethbridge”",
+      "AI search visibility: we check how ChatGPT and Google’s AI answers describe you, and fix the gaps",
+      "A short monthly report on calls, clicks and rankings, in plain language",
     ],
     cta: { label: primaryCta.label, href: primaryCta.href, primary: true },
     more: { label: "More about local SEO", href: "/services/local-seo" },
@@ -199,6 +200,7 @@ export const automationPlans: Plan[] = [
     price: "129",
     billing: "monthly",
     included: [
+      "The automation tools it runs on, with no separate subscriptions for you to pay",
       "We watch for errors and get an alert if a step fails",
       "Fixes when something breaks, such as after a password change, and a note on what happened",
       "Small changes as your business changes, like new wording, hours or services",
@@ -215,7 +217,7 @@ export type IncludedItem = { title: string; text: string };
 export const includedEverywhere: IncludedItem[] = [
   {
     title: "You own it",
-    text: "Your domain is registered in your name, and your content, photos and text belong to you.",
+    text: "Once the build is paid for, the design, the code, the words and the photos are yours, and the domain is registered in your own name.",
   },
   {
     title: "Built for phones first",
@@ -243,12 +245,16 @@ export const includedEverywhere: IncludedItem[] = [
 export type Term = { label: string; value: string; tbdNote?: string };
 
 export const paymentTerms: Term[] = [
-  { label: "Quote", value: "A written quote before any work starts. Always free." },
-  { label: "Deposit to start a build", value: "50% when you sign the quote." },
+  { label: "Quote", value: "A written quote before any work starts. Always free, and valid for 30 days." },
+  { label: "What you sign", value: "The quote and a short service agreement, which set out the scope, price, timeline and ownership." },
+  { label: "Deposit to start a build", value: "50% when you sign. Refundable until design work starts; after that it covers the work done." },
   { label: "Balance on a build", value: "The rest at launch." },
-  { label: "Monthly plans", value: "Billed from your launch date, with a 3-month minimum." },
-  { label: "Cancelling a monthly plan", value: "Any time after the first 3 months, with 30 days’ notice." },
-  { label: "How you can pay", value: "Online through Stripe." },
+  { label: "Revisions", value: "As many as you need within the agreed scope. Work beyond it is billed at $70 an hour." },
+  { label: "If your content is delayed", value: "Your deposit holds your place for 3 months." },
+  { label: "Monthly plans", value: "Billed from your launch date, with a 3-month minimum, then month to month." },
+  { label: "Cancelling or changing a plan", value: "After the first 3 months, with 30 days’ notice. Moving from Grow to Care takes 30 days’ notice at any time." },
+  { label: "Hourly work", value: "$70 an hour, for anything beyond a plan or the agreed scope." },
+  { label: "How you can pay", value: "By card, online through Stripe. No card fees are added." },
   { label: "Taxes", value: "No GST is added to the listed prices." },
 ];
 
@@ -256,12 +262,12 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Who owns my website and domain?",
     answer:
-      "You do. Your domain is registered in your name, and the text, photos and other content on your site belong to you. If you ever want to move your site somewhere else, we will help you take it with you.",
+      "You do, once the build is paid for: the design, the code, the words and the photos. You register the domain in your own name, so it never depends on us. We may show your site in our portfolio unless you would rather we did not.",
   },
   {
-    question: "Am I locked in to Falcon Ridge Media?",
+    question: "Is there a minimum term?",
     answer:
-      "No. There is no lock-in. Because you own your domain and content, you are free to change who looks after your site. Monthly plans have a 3-month minimum, then you can cancel any time with 30 days’ notice.",
+      "Monthly plans have a 3-month minimum, then run month to month: cancel any time after that with 30 days’ notice. A build has no ongoing commitment, and your domain and content stay yours whatever you decide.",
   },
   {
     question: "Do I have to sign up for a monthly plan?",
@@ -271,12 +277,12 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Why do you show “starting at” prices?",
     answer:
-      "Most small business sites fit one of these packages, so a starting price gives you an honest idea of cost before we talk. If your project needs more, such as extra pages or online booking, we will tell you the price before any work starts.",
+      "Most small business sites fit one of these packages, so a starting price gives you an honest idea of cost before we talk. If your project needs more, such as extra pages or online booking, you get a custom quote before any work starts.",
   },
   {
     question: "Are there any other costs I should know about?",
     answer:
-      "Your domain name renews each year with the company it is registered with, and it is billed to you because it is in your name. Some businesses also choose paid tools, such as online booking or stock photos. We will point out any outside costs before you commit.",
+      "Your domain: you register it in your own name, usually about $20 CAD a year depending on the name, and we help set it up. Some businesses also choose paid tools, such as online booking or stock photos. We point out any outside costs before you commit.",
   },
   {
     question: "Can I start with a Starter site and move up later?",

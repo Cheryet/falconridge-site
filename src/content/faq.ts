@@ -70,7 +70,7 @@ export const faqGroups: FaqGroup[] = [
           "It depends mostly on the size of the site and how quickly we get your content. ",
           "A small site with a few pages is quicker than a larger custom one. ",
           "We agree on a timeline before work starts, so you know when to expect it. ",
-          "Typically 2 to 3 weeks for a Starter site and 4 to 6 weeks for a Business site. The clock starts once we have your content.",
+          "Typically 2 to 3 weeks for a Starter site, 2 to 4 weeks for a redesign and 4 to 6 weeks for a Business site. The clock starts once we have your content, and we can usually start within a week of a signed quote.",
         ],
       },
       {
@@ -112,8 +112,8 @@ export const faqGroups: FaqGroup[] = [
         id: "contract",
         question: "Do I have to sign a long contract?",
         answer: [
-          "No. A website build needs only a signed quote, which puts what is included, the price and the timeline in writing so we both know what to expect. ",
-          "Monthly plans have a 3-month minimum. After that you can cancel any time with 30 days’ notice.",
+          "No. A website build needs a signed quote and a short service agreement, which put what is included, the price, the timeline and who owns what in writing. ",
+          "Monthly plans have a 3-month minimum, then run month to month: cancel any time after that with 30 days’ notice.",
         ],
       },
       {
@@ -121,7 +121,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How does payment work?",
         answer: [
           "The payment terms are set out in your quote, so there are no surprises. ",
-          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay online through Stripe.",
+          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay by card online through Stripe, with no card fees added.",
         ],
       },
     ],
@@ -135,8 +135,8 @@ export const faqGroups: FaqGroup[] = [
         id: "ownership",
         question: "Who owns the website?",
         answer: [
-          "You do. Your domain is yours, and so is your content: your words, photos and logo. ",
-          "We do not hold your business hostage to keep you as a client.",
+          "You do, once the build is paid for: the design, the code, your words, photos and logo. ",
+          "You register the domain in your own name, so it never depends on us. We may show your site in our portfolio unless you would rather we did not.",
         ],
       },
       {
@@ -146,16 +146,16 @@ export const faqGroups: FaqGroup[] = [
           "Yes. Our ",
           { label: "hosting and care plans", href: href("hosting-maintenance") },
           " include fast hosting, updates, backups and small edits, so your site keeps working without you having to think about it. ",
-          "The Care plan starts at $79 a month.",
+          "The Care plan starts at $79 a month. Sites are hosted on Vercel, a US company with servers around the world. A plan is optional: we can hand the site over for you to host yourself.",
         ],
       },
       {
         id: "changes-after-launch",
         question: "Can I make changes after the site goes live?",
         answer: [
-          "Yes. Small edits, like new photos, hours or a price change, are part of a care plan, so you just ask. ",
-          "Bigger changes, like a new section or page, are quoted first so you know the cost before we start. ",
-          "A care plan covers up to 2 hours of edits a month. Time beyond that is billed hourly.",
+          "Yes. Sites are custom-built, so changes go through us rather than an editor you log in to. ",
+          "Small edits, like new photos, hours or a price change, are part of a care plan: email us and they are done within 2 business days. ",
+          "A care plan covers up to 2 hours of edits a month, and unused hours do not carry over. Time beyond that, or without a plan, is $70 an hour. Bigger changes, like a new page, are quoted first.",
         ],
       },
       {
@@ -163,7 +163,68 @@ export const faqGroups: FaqGroup[] = [
         question: "What happens if I want to leave?",
         answer: [
           "You can leave any time after a monthly plan’s first 3 months, with 30 days’ notice. ",
-          "Your site and domain are yours. Within 7 days of your last paid month, we hand over all site files, logins and domain access.",
+          "When the notice ends, the site comes off our hosting. Your domain is already in your name, and within 7 days of your last paid month we hand over all site files and any accounts we set up for you. ",
+          "We can move the site to a new host for a flat $99, and you can still hire us by the hour afterwards.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "working-together",
+    title: "Working together",
+    blurb: "Support, timelines, what happens if plans change, and how we handle your data.",
+    items: [
+      {
+        id: "support-hours",
+        question: "How do I get help, and how fast?",
+        answer: [
+          "Email us. Support runs during business hours, Monday to Friday. ",
+          "Small edits are done within 2 business days. If your site goes down, outages are covered any day of the week, and we respond within 24 hours.",
+        ],
+      },
+      {
+        id: "after-launch-fixes",
+        question: "What if something is wrong after launch?",
+        answer: [
+          "Bugs found in the first 30 days after launch are fixed free. After that, fixes are part of a care plan, or $70 an hour without one.",
+        ],
+      },
+      {
+        id: "one-person",
+        question: "You're one person. What if you're away?",
+        answer: [
+          "Falcon Ridge Media is me, Corbin, and I keep in touch with clients about any time away. Sites keep running on their own while I'm away. ",
+          "If Falcon Ridge Media ever closes, every client gets 60 days’ notice and all their site files, logins and domain access.",
+        ],
+      },
+      {
+        id: "delays",
+        question: "What if a project runs late?",
+        answer: [
+          "If it is on our side, we tell you before the date slips and agree a new one. ",
+          "If your content is delayed, your deposit holds your place for 3 months.",
+        ],
+      },
+      {
+        id: "cancel-build",
+        question: "Can I stop a build part-way?",
+        answer: [
+          "Yes. Your 50% deposit is refunded in full if you stop before design work starts. After that, the deposit covers the work done, including if the design is not right for you.",
+        ],
+      },
+      {
+        id: "client-data",
+        question: "What happens to my customers' details?",
+        answer: [
+          "Messages from your site’s contact form go through our email service straight to your inbox, and are not stored anywhere else. ",
+          "Every build includes a privacy policy for your site. There is no analytics or tracking unless you ask for it.",
+        ],
+      },
+      {
+        id: "access",
+        question: "What access do you need, and what happens to it when I leave?",
+        answer: [
+          "Only what a job needs, like manager access to your Google Business Profile. When you leave, we remove our access and confirm it in writing, and backups and copies of your site are deleted within 90 days.",
         ],
       },
     ],

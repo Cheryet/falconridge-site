@@ -12,7 +12,7 @@ export type RichParagraph = Segment[];
 export const meta = {
   title: "About Falcon Ridge Media | Lethbridge web developer",
   description:
-    "Meet Corbin, a Lethbridge software developer behind Falcon Ridge Media. Websites for local businesses, with honest pricing, quick replies and no lock-in.",
+    "Meet Corbin, a Lethbridge software developer behind Falcon Ridge Media. Websites for local businesses that you own, with honest pricing.",
 };
 
 export const hero = {
@@ -80,8 +80,8 @@ export const values = {
     },
     {
       icon: "unlock",
-      title: "No lock-in",
-      body: "Your domain, your content and your website belong to you. If you ever want to move on, I'll help you take everything with you.",
+      title: "Yours to keep",
+      body: "Once it's paid for, your website, its design and your words belong to you, and the domain is in your name. If you ever want to move on, you take everything with you.",
     },
   ],
 };
