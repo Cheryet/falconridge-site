@@ -4,7 +4,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
-// Static output, platform-agnostic (see CLAUDE.md Hosting). Server functions, when added, live in /functions.
+// Static output, platform-agnostic (see CLAUDE.md Hosting). The form functions live in /api (Vercel Functions).
 export default defineConfig({
   site: "https://falconridgemedia.ca",
   output: "static",

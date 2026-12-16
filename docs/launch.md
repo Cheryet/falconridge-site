@@ -48,6 +48,30 @@ Until the `PUBLIC_FORM_ENDPOINT_*` values are set, the forms show "Online sendin
    2. Add the variables above and deploy to a preview URL first.
 4. **Test on the preview URL** before connecting the domain. Use the checklist in `audit-fixes/SUMMARY.md`.
 
+## What `vercel.json` does
+
+- `cleanUrls` serves `/about` from `about.html` and redirects `/about.html` to `/about`, so the address matches the canonical tag.
+- A `www.falconridgemedia.ca` request is redirected (308) to `https://falconridgemedia.ca`, with the same path.
+- **Security headers on every page:**
+  - Content-Security-Policy, which allows only the site itself plus Cloudflare Turnstile's script and frame
+  - HSTS (2 years, this domain only)
+  - nosniff
+  - Referrer-Policy
+  - Permissions-Policy
+  - no framing
+- Long-lived caching for `/_astro/` files, whose names change with every build.
+- **If you add a third-party script** (analytics, booking widget), add its origin to the CSP's `script-src`, and to `connect-src` or `frame-src` if it needs them. Without that, the browser blocks it.
+
+## Social preview images
+
+Each page has its own 1200×630 card in `public/og/`, showing the page's headline in Navy and Gold. Regenerate them when a page's h1 changes or a page is added:
+
+```
+npm run build && node scripts/og.mjs && npm run build
+```
+
+A page without its own card falls back to `public/og/default.png`.
+
 ## Before the domain is connected (needs Corbin's go-ahead)
 
 - Point `falconridgemedia.ca` at Vercel (Namecheap DNS), and make the apex domain primary, with `www` redirecting to it.

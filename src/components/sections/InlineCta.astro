@@ -16,7 +16,11 @@ const { lead, class: className } = Astro.props;
 
 <p class:list={["flex flex-wrap items-center gap-x-3 gap-y-1 text-[1.0625rem] text-ink", className]}>
   <span>{lead}</span>
-  <a href={primaryCta.href} class="foot-cta inline-flex min-h-11 items-center gap-2 font-semibold text-link underline underline-offset-4 hover:no-underline"
-    >Start with a free website audit<ArrowRight aria-hidden="true" className="foot-cta__arrow size-4" strokeWidth={2.25} /></a
+  <a
+    href={primaryCta.href}
+    class="foot-cta inline-flex min-h-11 items-center gap-2 font-semibold text-link underline underline-offset-4 hover:no-underline"
   >
+    Start with a free website audit
+    <ArrowRight aria-hidden="true" className="foot-cta__arrow size-4" strokeWidth={2.25} />
+  </a>
 </p>

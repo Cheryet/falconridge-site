@@ -25,7 +25,7 @@ const loading = eager ? "eager" : "lazy";
     {
       desktop && (
         <div class="desk" data-slot="hero-desktop" data-kind="product" data-alt={desktopAlt}>
-          <Image src={desktop} alt={desktopAlt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 760px, 92vw" format="webp" loading={loading} fetchpriority={eager ? "high" : "auto"} />
+          <Image src={desktop} alt={desktopAlt} widths={[480, 640, 720, 960, 1280]} sizes="(min-width: 1024px) 760px, 92vw" format="webp" loading={loading} fetchpriority={eager ? "high" : "auto"} />
         </div>
       )
     }

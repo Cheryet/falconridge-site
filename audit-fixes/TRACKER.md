@@ -24,7 +24,7 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | D-H3 | High | Trust claims with nothing behind them, and TBD rows at trust points | D-H3, M-M8 (photo frame part) | A | Fixed | Home strip says "Local, real person you can call" now that a phone exists (it falls back automatically if the phone is removed). About says "reply within one business day" (confirmed). Case-study brief, results and testimonial rows and the About photo frame render only when real content exists (Corbin chose "hide"). Rendered check: 0 TBD markers on home and case study. |
 | M-M7 | High (raised by desktop) | "Book a call" goes to `/contact`, where the booking link is TBD | M-M7, D CTA table | A | Fixed | `secondaryCta` in `site.ts` says "Ask a question" → `/contact` until `bookingUrl` is set, then "Book a call" → booking link. Pricing card buttons relabelled. Contact-page booking block hidden until the link exists. Rendered: 0 "Book a call" left in `dist/`. |
 | D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Fixed | Removed the review-sheet card and the hero jump button from /free-audit, and the map from /contact (the map stays on Home and About). On phones the audit form now comes before its facts, as on /contact. **Measured:** the first field's top edge is at 610 px (audit) and 711 px (contact) on a 390×844 screen, was 1,032 px and 1,325 px; 530 and 667 at 1440×900; 524 and 656 at 1280×720. Every page tested shows the first field on the first screen. Pages are 440–940 px shorter. I placed the form directly *after* the hero, not *inside* it, so the desktop and mobile layouts stay the same and the hero heading still introduces the page. |
-| D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E (done first in the run) | Open | One change in BaseLayout |
+| D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E | Fixed | BaseLayout cleans the path before building the canonical and og:url. **Measured in `dist/`:** `/` → `https://falconridgemedia.ca/`, `/about`, `/services/web-design` and `/work/hansens-excavating`, all matching the sitemap. `vercel.json` sets `cleanUrls`, so `/about.html` redirects to `/about` on Vercel. 404 stays noindex. |
 | M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Partly fixed | **All four fixes from the audit are in:**<br>• Below `sm`, each card shows 3 items and a native `<details>` link, "Show all N included" (44 px).<br>• From `sm` up, the list is simply open, using `::details-content`, but only where the browser supports it. Older browsers keep a working toggle.<br>• The hero plan stack is hidden on phones.<br>• The jump links are 44 px chips.<br>• Card spacing is tighter on phones.<br>**Measured in Chromium, WebKit and Firefox:** 17.1 → 15.1 screens at 390×844. Desktop is unchanged (all 39 items visible, no toggles).<br>**Why only partly:** the audit estimated about 9 screens, but three sections of full cards can't get that short. Getting there needs a different phone layout, such as one compact comparison table, which is a design call. It's on your list. |
 | M-M1 | Medium | Stacked hero buttons have ragged widths | M-M1 | B | Fixed | `flex-col sm:flex-row` with `w-full sm:w-auto` in PageHero and HomeHero. Measured: 358 px and 358 px at 390 (home, web design, pricing); 257 px and 152 px side by side at 1440 (unchanged). |
 | M-M2 | Medium | WebKit focuses the error summary off-screen | M-M2 | B | Fixed | `scrollIntoView` then `focus({preventScroll})` in form-kit. Measured in WebKit: the summary sits at 96–270 px of 844, where it was −277 before. Same in Chromium. Real-iPhone check stays on the checklist. |
@@ -38,12 +38,12 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | M-M5 | Medium | Case study repeats a screenshot and the "Results" heading | M-M5, D note | D | Fixed | The second services screenshot is gone, and the six features are now one list. The doubled "Results" went in batch A: the band shows only confirmed rows, and the measured row is labelled "Measured results". The page is 470–960 px shorter. |
 | M-M8 | Medium | About: falcon-tile hero and duplicate logo | M-M8, D note | D | Fixed | The falcon tile is hidden below `sm`: on a phone the hero is the heading and lead, and the story starts on the first screen. The logo card is gone from "Why Falcon Ridge". About is 1,250 px shorter at 390 and 350 px shorter at 1440. |
 | D-M4 | Medium | Library stand-in photos on home; "used as stand-ins" credit in every footer | D-M4, M content notes | D | Fixed | You chose to drop them. Removed the four Wikimedia photos (`src/assets/photos/`, `src/config/photos.ts`). Industries are now text with lucide icons. The footer credit line is gone, and "stand-in" and "Wikimedia" no longer appear in `dist/`. |
-| D-M5 | Medium | One shared social preview image | D-M5, M-L4 | E | Open | Uses the existing `scripts/og.mjs`; no new dependency |
+| D-M5 | Medium | One shared social preview image | D-M5, M-L4 | E | Fixed | I rewrote `scripts/og.mjs`. It now makes one 1200×630 card per page in Navy and Gold, with the page's own h1. The old card used the retired blue palette. Case-study cards say "Case study: a website by Falcon Ridge Media". BaseLayout picks `/og/<slug>.png` automatically and falls back to the default. There are 19 images; I looked at home, business automations, the case study and pricing. No new dependency. |
 | M-L1 | Low | Button label appears twice in the page text | M-L1, D | B | Fixed | The roll copy is now `::after` with `attr(data-label) / ""` (empty alt text), drawn only under `(hover: hover)`. Measured: textContent "Get a free website audit" once; the hover roll still runs at 1440; `::after` is `display: none` on touch. |
 | M-L2 | Low | WebKit loses focus when the menu closes | M-L2 | B | Fixed | A `close` listener focuses `.menu-btn` when focus is left in the closed menu or on body. Took two attempts: the first checked body only, but WebKit leaves focus on the menu's logo link. WebKit and Chromium now both put focus on the menu button after Escape. |
-| M-L3 | Low | Home LCP 2.1s on mobile (target under 2.0s) | M-L3 | E | Open | Add 480/720 image widths |
-| D-L1 | Low | Home title doesn't match the others | D-L1 | E | Open | |
-| — | Launch | No security headers file and no `www` redirect | D section 8 | E | Open | `public/_headers` and `_redirects` are host files; they work on Cloudflare Pages and have no effect elsewhere |
+| M-L3 | Low | Home LCP 2.1s on mobile (target under 2.0s) | M-L3 | E | Partly fixed | Added 480 and 720 widths to the hero desktop capture (`HeroScreens.astro:28`). LCP is re-measured with Lighthouse in the final check (see SUMMARY). |
+| D-L1 | Low | Home title doesn't match the others | D-L1 | E | Fixed | The home title is now "Web design for Lethbridge businesses \| Falcon Ridge Media": 57 characters, sentence case, full brand name. The audit's suggestion was 61 characters, over CLAUDE.md's 60 limit. |
+| — | Launch | No security headers file and no `www` redirect | D section 8 | E | Fixed | You picked Vercel, so this is `vercel.json`, not `_headers`. It covers cleanUrls, the www → apex redirect, CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options and caching for `/_astro/`. **Tested:** served all 19 routes with these headers in Chrome; no CSP violations and no console errors (only the deliberate 404 test). Both forms submitted through Turnstile (test key) to the real handlers with Resend mocked, and both emails were logged. One violation came up on the first run, Vite's inlined Plus Jakarta subset (`data:` font). I fixed it by allowing `font-src data:` and re-tested. The redirect and HSTS can only be checked on Vercel; they're on the checklist. |
 | — | Launch | No analytics or conversion events | D section 8 | E | Needs input | CLAUDE.md says to ask before adding any script |
 | D-L5 | Low | `npm audit`: 4 moderate in `css-what` | D-L5 | E | Won't fix | Build-time only, never shipped to visitors; `--force` would make breaking upgrades. Recheck after launch. |
 | M-L5 | Low | Hansen's stats in the hero screenshots could be read as ours | M-L5 | F | Won't fix | They're real and captioned as Hansen's site. Cropping weakens the proof. |
@@ -193,3 +193,20 @@ Read from the form on 2026-12-16 at 12:30 p.m.
 - 768: pricing cards (full lists)
 
 **Regressions:** none found.
+
+### Batch E: search, sharing and security (commit `batch E`)
+**Files:**
+- `src/layouts/BaseLayout.astro`
+- `scripts/og.mjs`
+- `public/og/*.png`
+- `vercel.json` (new)
+- `src/content/home.ts`
+- `src/components/sections/HeroScreens.astro`
+- `docs/launch.md`
+- `astro.config.mjs` (comment)
+
+**Evidence:**
+- build 0/0, lint clean
+- `verifyCSP.mjs`: headers present, 0 violations, both forms delivered to the mock
+
+Analytics stays **Needs input**: the form names Cloudflare Web Analytics, but the permission box isn't ticked, and CLAUDE.md says to ask before adding a script. The privacy page now says accurately that there is no analytics yet.

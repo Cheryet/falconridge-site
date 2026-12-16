@@ -7,7 +7,7 @@ import { site, isTBD } from "@/config/site";
 
 export const meta = {
   // 55 chars
-  title: "Lethbridge Web Design for Local Business | Falcon Ridge",
+  title: "Web design for Lethbridge businesses | Falcon Ridge Media",
   // under 155 chars
   description:
     "Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses, and helps you get found on Google and AI search.",

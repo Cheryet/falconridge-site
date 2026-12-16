@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import "@/styles/global.css";
 import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import jakartaWoff2 from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
@@ -22,14 +23,20 @@ export interface Props {
   noindex?: boolean;
 }
 
-const { title, description, schema = [], breadcrumbs, ogImage = "/og/default.png", noindex = false } = Astro.props;
+const { title, description, schema = [], breadcrumbs, ogImage: ogImageProp, noindex = false } = Astro.props;
 
 if (import.meta.env.DEV) {
   if (title.length > 60) console.warn(`[seo] title over 60 chars (${title.length}): ${title}`);
   if (description.length > 155) console.warn(`[seo] description over 155 chars (${description.length}): ${title}`);
 }
 
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// build.format "file" makes the path end in .html ("/about.html", "/index.html"). Canonical and og:url use the clean
+// address the sitemap, schema and links use ("/about", "/"), which is what Vercel serves with cleanUrls (desktop audit D-H2).
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") || "/";
+const canonical = new URL(cleanPath, site.url).href;
+// Each page's own social card from scripts/og.mjs ("/about" -> /og/about.png, "/" -> /og/home.png), or the default.
+const ogSlug = cleanPath === "/" ? "home" : cleanPath.slice(1).replace(/\//g, "-");
+const ogImage = ogImageProp ?? (existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : "/og/default.png");
 const ogUrl = new URL(ogImage, site.url).href;
 const graph = [organization(), ...(breadcrumbs ? [breadcrumbsSchema(breadcrumbs)] : []), ...schema];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
