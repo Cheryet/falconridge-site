@@ -1,0 +1,223 @@
+/* Buttons, CTA band, plan cards, service rows, work card, breadcrumbs, footer. Colours and durations only from tokens. */
+/* In the components layer so any utility on the same element wins. Every hover translate has a reduced-motion
+ * fallback; base.css also shortens every duration under prefers-reduced-motion. */
+@layer components {
+  /* Service rows (ServiceList): a full-row wash on hover and focus, a darker one on press, the arrow slides 4px. */
+  .svc-row {
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .svc-row:hover,
+  .svc-row:focus-visible {
+    background-color: var(--color-paper-2);
+  }
+  .svc-row:focus-visible {
+    outline-offset: -2px;
+  }
+  .svc-row:active {
+    background-color: var(--color-paper-3);
+    transition-duration: var(--dur-micro);
+  }
+  .svc-arrow {
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+  .svc-row:hover .svc-arrow,
+  .svc-row:focus-visible .svc-arrow {
+    color: var(--color-ink);
+    transform: translateX(4px);
+  }
+
+  /* Plan cards: one rule weight for the frame, 2px ink on the suggested plan; the padding gives back the extra
+   * pixel so the text lines stay aligned across the pair. The emphasis strip is attached to the card's top edge. */
+  .plan-card {
+    --plan-pad: var(--space-lg);
+    --plan-edge: 1px;
+    border: var(--plan-edge) solid var(--color-rule);
+    padding: calc(var(--plan-pad) - var(--plan-edge));
+  }
+  .plan-card[data-featured] {
+    --plan-edge: 2px;
+    border-color: var(--color-ink);
+  }
+  @media (min-width: 40rem) {
+    .plan-card {
+      --plan-pad: 2.25rem;
+    }
+  }
+  .plan-strip {
+    --plan-inset: calc(var(--plan-pad) - var(--plan-edge));
+    margin: calc(-1 * var(--plan-inset)) calc(-1 * var(--plan-inset)) var(--space-lg);
+    padding: 0.625rem var(--plan-inset);
+    border-bottom: 1px solid var(--color-ink);
+    border-radius: calc(var(--radius-card) - var(--plan-edge)) calc(var(--radius-card) - var(--plan-edge)) 0 0;
+    background-color: var(--color-paper-2);
+  }
+
+  /* Work card: the capture set on the page like the hero screens, lifting 4px on hover or keyboard focus. */
+  .case-capture {
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+  .group:hover .case-capture,
+  .group:has(:focus-visible) .case-capture {
+    box-shadow: var(--shadow-object);
+    transform: translateY(-4px);
+  }
+  .case-arrow {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .group:hover .case-arrow,
+  .group:has(:focus-visible) .case-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Buttons (ui/button.tsx, ButtonLink.astro), option C chosen by Corbin 2026-12-16 (after 21st "Directional text
+   * button", https://21st.dev/@ibrandify/components/directional-text-button). The primary is navy with a 3px gold base
+   * line and a gold arrow; on hover the label rolls up and returns in gold (ButtonLink renders it twice, the copy
+   * aria-hidden). On navy surfaces (.bg-deep) it flips to gold with navy text and a brass base line.
+   * Colours ease on --dur-short, the roll on --dur-long, the 1px press on --dur-micro (transition-press). */
+  .btn-primary {
+    --primary: var(--deep);
+    --primary-hover: var(--deep-2);
+    --primary-foreground: var(--deep-foreground);
+    --btn-edge: transparent;
+    --btn-base: var(--color-gold);
+    --btn-accent: var(--color-gold);
+    box-shadow: inset 0 -3px 0 var(--btn-base);
+  }
+  .bg-deep .btn-primary {
+    --primary: var(--highlight);
+    --primary-hover: var(--highlight-hover);
+    --primary-foreground: var(--highlight-foreground);
+    --btn-base: color-mix(in oklab, var(--highlight) 68%, var(--deep));
+    --btn-accent: var(--highlight-foreground);
+  }
+  .btn-primary .btn-arrow,
+  .btn-primary > svg {
+    color: var(--btn-accent);
+  }
+  .btn-arrow {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  [data-slot="button"]:hover .btn-arrow,
+  [data-slot="button"]:focus-visible .btn-arrow {
+    transform: translateX(3px);
+  }
+  .btn-roll {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  .btn-roll > span {
+    display: block;
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+  .btn-roll > span + span {
+    position: absolute;
+    inset: 0;
+    color: var(--btn-accent);
+    transform: translateY(110%);
+  }
+  [data-slot="button"]:hover .btn-roll > span:first-child,
+  [data-slot="button"]:focus-visible .btn-roll > span:first-child {
+    transform: translateY(-110%);
+  }
+  [data-slot="button"]:hover .btn-roll > span + span,
+  [data-slot="button"]:focus-visible .btn-roll > span + span {
+    transform: translateY(0);
+  }
+  /* Outline buttons on navy wash to deep-2, not paper-2. */
+  .bg-deep {
+    --btn-wash: var(--deep-2);
+  }
+
+  /* CTA panel: navy, inset on white paper and lifted, the last and most confident block on the page; the footer below
+   * is paper-2, so the two never run together. The heroes' dotted gold route, static, and the falcon in the rule tone. */
+  .cta-band {
+    padding-block: calc(var(--section-gap-s) / 2) var(--section-gap-s);
+  }
+  .cta-panel {
+    border-radius: calc(var(--radius-card) * 2);
+    box-shadow: var(--shadow-object);
+    padding: var(--space-2xl) var(--space-lg);
+  }
+  @media (min-width: 40rem) {
+    .cta-panel {
+      padding: var(--space-2xl) var(--space-xl);
+    }
+  }
+  @media (min-width: 64rem) {
+    .cta-panel {
+      padding: var(--space-3xl) var(--space-2xl);
+    }
+  }
+  .cta-title {
+    font-size: var(--text-display-s);
+    line-height: 1.02;
+  }
+  .cta-route path {
+    stroke: var(--color-gold);
+    opacity: 0.35;
+  }
+  .cta-mark path {
+    fill: var(--deep-rule);
+  }
+  @media (max-width: 64rem) {
+    .cta-route {
+      display: none;
+    }
+  }
+
+  /* Breadcrumbs: a soft rounded wash on hover, no underline. */
+  .crumb-link {
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  .crumb-link:hover {
+    background-color: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+
+  /* Footer links: a colour change on hover and a wash on press. */
+  .foot-link {
+    transition:
+      color var(--dur-short) var(--ease-out),
+      text-decoration-color var(--dur-short) var(--ease-out),
+      background-color var(--dur-micro) var(--ease-out);
+  }
+  .foot-link:active {
+    background-color: var(--color-paper-3);
+  }
+  .foot-cta__arrow {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .foot-cta:hover .foot-cta__arrow,
+  .foot-cta:focus-visible .foot-cta__arrow {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-row:hover .svc-arrow,
+    .svc-row:focus-visible .svc-arrow,
+    .group:hover .case-capture,
+    .group:has(:focus-visible) .case-capture,
+    .group:hover .case-arrow,
+    .group:has(:focus-visible) .case-arrow,
+    [data-slot="button"]:hover .btn-arrow,
+    [data-slot="button"]:focus-visible .btn-arrow,
+    [data-slot="button"]:hover .btn-roll > span:first-child,
+    [data-slot="button"]:focus-visible .btn-roll > span:first-child,
+    .foot-cta:hover .foot-cta__arrow,
+    .foot-cta:focus-visible .foot-cta__arrow {
+      transform: none;
+    }
+    /* No roll: the label stays put and the hover is the colour change alone. */
+    .btn-roll > span + span {
+      display: none;
+    }
+  }
+}

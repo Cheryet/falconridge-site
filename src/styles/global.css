@@ -1,0 +1,177 @@
+/* Hallmark · shape: Split Studio · genre: editorial · theme: Navy and Gold (by request) · redesign: restyle · draw: 691af0 · job: hire
+ * paper: oklch(98.8% 0.002 255) · accent: navy oklch(28% 0.07 262), gold oklch(78% 0.115 78) · display: Plus Jakarta Sans 700 · body: Inter · hero: Banner (Home: split with the Hansen’s capture) · nav: masthead · footer: mast · signature: the Hansen's site shown at full size, and the towns served drawn on a map from their real coordinates
+ * axes: light/geometric-sans/navy-and-brass · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, there are no photographs of Lethbridge yet; place is carried by the town map from real coordinates and the real Hansen's site, and the library photos only show the kinds of businesses served */
+/* Hallmark · waive 23 · navy is --color-field on the hero band, the name band, the map and the close, under the committed posture · Navy and Gold is the palette Corbin chose, and navy is the surface while gold marks the one action on it */
+/* Hallmark · waive 78 · /privacy and /terms set their eleven section heads at prose size inside a 68ch document · a legal document at 52px heads would read as a poster */
+/* Hallmark · dismissed 44c · the hero is a Banner by design, so the Hansen's case starts above the fold at 1440 x 900 */
+/* Hallmark · dropped #request · as a literal href only; it still links to the audit form, now passed through PageHero and CTABand props; it renders twice in dist/free-audit.html */
+/* Hallmark · dropped #trust-title, #contact-aside-title · the trust strip became the hero list and the contact aside became the facts list beside the form */
+/* Hallmark · waive 77 · the plan pair, the pricing hint and the not-sure bands are one line and an action on paper-2 · a band that hands the visitor to pricing or the audit is the job on these pages */
+/* Hallmark · waive 71 · the space above the last FAQ row in a group is the gap between groups, measured as its own · the rows sit in one bordered list per group */
+/* Hallmark · waive 81 · the corbin slot on About holds its TBD marker until Corbin sends a photo · inventing a portrait would break the no-invented-people rule */
+/* Hallmark · waive 49b · the Hansen's Excavating project title on /work wraps at 320px at display size · a client's name cannot be shortened */
+/* Hallmark · dropped /free-audit · as a literal footer href only; the footer's duplicate audit button went in the polish pass, and the audit link still renders 4 or more times on every page through the header, mobile menu and CTABand props */
+/* Hallmark · dropped onClick={() => setOpen((o) => !o)}, onClick={() => setOpen(false)} · the React MobileNav island became a native modal dialog (MobileMenu.astro) opened by command buttons, with a small inline script fallback */
+/* Hallmark · dropped budget, onChange={(e) => set("budget", e.target.value)} · Corbin asked to take out rough budget; the contact form became two quick steps */
+/* Hallmark · dropped the trust strip as a section · its four titles moved into the hero list and its lines repeated the local section */
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./motion.css";
+@import "./nav.css";
+@import "./faq-forms.css";
+@import "./content.css";
+
+/* Light only until a dark mode is designed: shadcn's dark: classes apply only inside an explicit .dark ancestor, never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+  --color-deep-rule: var(--deep-rule);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-sky: var(--sky);
+  --color-sky-horizon: var(--sky-horizon);
+  --color-sky-rule: var(--sky-rule);
+  --color-ridge-mid: var(--ridge-mid);
+  --color-ridge-near: var(--ridge-near);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer components {
+  /* Navy surfaces (the hero band, the name band, the map, the closing band): the same roles, re-pointed, so every
+     component on them turns light-on-navy with a gold action without its own classes. */
+  .bg-field,
+  .bg-deep {
+    color: var(--deep-foreground);
+    --color-ink: var(--deep-foreground);
+    --color-ink-2: var(--deep-muted);
+    --color-ink-3: var(--deep-ink-3);
+    --color-rule: var(--deep-rule);
+    --link: var(--color-gold-light);
+    --color-focus: var(--color-gold);
+    --color-signal: var(--color-gold);
+    --color-gold-ink: var(--color-gold-light);
+    --foreground: var(--deep-foreground);
+    --background: var(--deep);
+    --muted: var(--deep-2);
+    --border: var(--deep-rule);
+    --primary: var(--highlight);
+    --primary-hover: var(--highlight-hover);
+    --primary-foreground: var(--highlight-foreground);
+  }
+  /* The one container: 1440 max with 64px gutters, so content is 1312 wide and the gutters grow past it. */
+  .container-page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Twelve columns inside the container. */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+  }
+  /* Rhythm: a section on the page's paper, a larger one, and a band that changes the paper. */
+  .section {
+    padding-block: calc(var(--section-gap) / 2);
+  }
+  .section-l {
+    padding-block: calc(var(--section-gap-l) / 2);
+  }
+  .band {
+    padding-block: var(--section-gap-s);
+  }
+  /* A missing fact: a blank to fill, in the body face. */
+  .fill {
+    padding: 0 0.25em;
+    border: 1px dashed color-mix(in oklch, var(--color-ink-2) 70%, transparent);
+    border-radius: 3px;
+    color: var(--color-ink-2);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* Long-form text (legal pages, case study body). */
+  .prose-page {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .prose-page h2 {
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-2xl);
+  }
+  .prose-page h3 {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+  }
+  .prose-page p,
+  .prose-page ul,
+  .prose-page ol {
+    margin-bottom: var(--space-lg);
+  }
+  .prose-page ul {
+    list-style: disc;
+    padding-left: var(--space-lg);
+  }
+  .prose-page ol {
+    list-style: decimal;
+    padding-left: var(--space-lg);
+  }
+  .prose-page li {
+    margin-bottom: var(--space-xs);
+  }
+  .prose-page a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prose-page a:hover {
+    text-decoration: none;
+  }
+}
+
+/* Open-decision markers stay conspicuous on navy: gold dashes and light text instead of red, which fails there.
+   Unlayered, so it wins over the marker's own utility classes. */
+:is(.bg-field, .bg-deep) [data-tbd] {
+  border-color: var(--color-gold);
+  color: var(--deep-foreground);
+}

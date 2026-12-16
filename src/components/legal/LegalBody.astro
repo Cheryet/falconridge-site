@@ -1,0 +1,73 @@
+---
+/**
+ * A legal document as long-form prose: the contents held sticky on three columns,
+ * the summary line and then the sections on the right at a reading measure (.prose-page, 68ch).
+ */
+import Rich from "./Rich.astro";
+import type { LegalSection } from "./types";
+
+interface Props {
+  /** The document's plain-language summary, shown verbatim above the first section. */
+  intro?: string;
+  sections: LegalSection[];
+}
+const { intro, sections } = Astro.props;
+---
+
+<div class="section-l">
+  <div class="container-page grid-12 gap-y-12">
+    <nav aria-labelledby="toc-heading" class="col-span-12 lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
+      <p id="toc-heading" class="text-[0.9375rem] font-semibold text-ink">On this page</p>
+      <ol class="mt-4 border-t border-ink [counter-reset:part]" role="list">
+        {
+          sections.map((s) => (
+            <li class="border-b border-rule [counter-increment:part]">
+              <a
+                href={`#${s.id}`}
+                class="grid min-h-11 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-2 py-2.5 text-[0.9375rem] leading-6 text-ink-2 transition-colors duration-150 before:text-sm before:text-ink-2 before:tabular-nums before:content-[counter(part)] hover:text-ink hover:underline hover:underline-offset-4"
+              >
+                <span>{s.heading}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <article class="col-span-12 lg:col-span-8 lg:col-start-5">
+      {intro && <p class="lead max-w-[56ch] border-b border-rule pb-10 text-ink">{intro}</p>}
+      <div class="prose-page mt-4 [&_h2]:scroll-mt-28 [&>h2:first-child]:mt-10">
+        {
+          sections.map((s) => (
+            <>
+              <h2 id={s.id}>{s.heading}</h2>
+              {s.blocks.map((b) =>
+                "p" in b ? (
+                  <p>
+                    <Rich segments={b.p} />
+                  </p>
+                ) : (
+                  <ul>
+                    {b.ul.map((item) => (
+                      <li>
+                        <Rich segments={item} />
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              )}
+            </>
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

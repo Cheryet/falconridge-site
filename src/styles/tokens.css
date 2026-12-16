@@ -1,0 +1,160 @@
+/*
+ * Falcon Ridge Media design tokens. Palette: Navy and Gold (light), in OKLCH. Chosen 2026-12-15, replacing Steel and Sky.
+ * Clean white paper and navy ink; navy carries the hero and the closing band; brass gold is the one warm colour:
+ * the action on navy, numbers, checks and the map's Lethbridge. No tinted page backgrounds.
+ * Contrast (checked 2026-12-15): ink on paper 16.3:1, ink-2 on paper 7.5:1, ink-2 on paper-2 7.0:1, primary-foreground on primary 13.5:1,
+ * link on paper 9.0:1, text on navy 13.5:1, muted text on navy 7.9:1, navy on gold 7.3:1, gold-ink on paper 5.4:1, focus on paper 8.3:1.
+ * Light only until a dark mode is designed.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --background: oklch(98.8% 0.002 255);
+  --foreground: oklch(23% 0.035 262);
+  --card: oklch(99.9% 0.002 255);
+  --card-foreground: oklch(23% 0.035 262);
+  --popover: oklch(99.9% 0.002 255);
+  --popover-foreground: oklch(23% 0.035 262);
+  --muted: oklch(96.3% 0.006 255);
+  --muted-foreground: oklch(44% 0.03 260);
+  --primary: oklch(28% 0.07 262);
+  --primary-hover: oklch(33% 0.07 262);
+  --primary-foreground: oklch(97% 0.006 250);
+  --link: oklch(40% 0.1 260);
+  --secondary: oklch(95% 0.01 258);
+  --secondary-foreground: oklch(23% 0.035 262);
+  --accent: oklch(95% 0.01 258);
+  --accent-foreground: oklch(23% 0.035 262);
+  --destructive: oklch(50% 0.182 30);
+  --destructive-foreground: oklch(99% 0.003 255);
+  --border: oklch(90.5% 0.008 258);
+  --input: oklch(62% 0.025 258);
+  --ring: oklch(42% 0.11 260);
+  --deep: oklch(28% 0.07 262);
+  --deep-2: oklch(33% 0.07 262);
+  --deep-foreground: oklch(97% 0.006 250);
+  --deep-muted: oklch(80% 0.03 255);
+  --deep-rule: oklch(42% 0.06 262);
+  --highlight: oklch(78% 0.115 78);
+  --highlight-foreground: oklch(28% 0.07 262);
+  --highlight-hover: oklch(84% 0.105 80);
+  --deep-edge: oklch(21% 0.055 262); /* the rim of objects cut from navy */
+  --deep-ink-3: oklch(66% 0.035 258); /* control edges on navy, 3:1 */
+  --sky: oklch(28% 0.07 262);
+  --sky-horizon: oklch(33% 0.07 262);
+  --sky-rule: oklch(42% 0.06 262);
+  --ridge-mid: oklch(62% 0.04 258);
+  --ridge-near: oklch(80% 0.03 255);
+
+  --radius: 0.5rem;
+
+  /* Hallmark scale: space, rhythm, motion, layers */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  /* Motion: one easing family (--ease-out; --ease-in only for things leaving). Rules: docs/design.md, Motion. */
+  --dur-micro: 120ms; /* press */
+  --dur-short: 220ms; /* hover, menus, the page fade */
+  --dur-long: 420ms; /* scroll reveals */
+  --dur-settle: 720ms; /* hero objects easing into their tilt, the route draw: first view only */
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+  --display-weight: 700;
+}
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}
+
+/* Hallmark roles and the type scale, as Tailwind utilities (bg-paper, text-ink-2, text-display, font-display). */
+@theme static {
+  --color-paper: oklch(98.8% 0.002 255);
+  --color-field: oklch(28% 0.07 262); /* navy: the hero band, the name band, the map */
+  --color-field-rule: oklch(42% 0.06 262);
+  --color-paper-2: oklch(96.3% 0.006 255);
+  --color-paper-3: oklch(93.5% 0.012 255);
+  --color-ink: oklch(23% 0.035 262);
+  --color-ink-2: oklch(44% 0.03 260);
+  --color-ink-3: oklch(62% 0.025 258);
+  --color-rule: oklch(90.5% 0.008 258);
+  --color-signal: oklch(52% 0.095 70);
+  --color-signal-ink: oklch(99% 0.003 255);
+  --color-gold: oklch(78% 0.115 78); /* brass: fills on navy, the map's Lethbridge */
+  --color-gold-ink: oklch(52% 0.095 70); /* gold as text, numbers and checks on white */
+  --color-gold-light: oklch(86% 0.09 82); /* gold as text and links on navy */
+  --color-focus: oklch(42% 0.11 260);
+  --color-error: oklch(50% 0.182 30);
+  --color-success: oklch(50% 0.12 150);
+
+  /* The service-area map: a quiet cartographic palette in the theme's navy cast, highways in the brand gold */
+  --color-map-land: oklch(97.6% 0.006 95);
+  --color-map-land-us: oklch(94.6% 0.006 255);
+  --color-map-water: oklch(85% 0.045 240);
+  --color-map-river: oklch(72% 0.07 240);
+  --color-map-street: oklch(80% 0.012 258);
+  --color-map-road: oklch(88% 0.1 85);
+  --color-map-road-edge: oklch(66% 0.1 72);
+
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.5rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Every bare transition-* utility runs on the house timing (Tailwind's default would be 150ms ease-in-out). */
+  --default-transition-duration: var(--dur-short);
+  --default-transition-timing-function: var(--ease-out);
+
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px oklch(23% 0.035 262 / 0.06), 0 8px 24px oklch(23% 0.035 262 / 0.08);
+  --shadow-object: 0 2px 4px oklch(23% 0.035 262 / 0.12), 0 24px 48px -12px oklch(23% 0.035 262 / 0.35), 0 60px 100px -40px oklch(23% 0.035 262 / 0.4); /* things set on the page: the hero screens */
+  --tracking-display: -0.028em;
+}

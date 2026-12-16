@@ -1,0 +1,272 @@
+/* FAQ rows and form states. Colours and durations only from tokens. */
+/* In the components layer so Tailwind utilities on the same element still win. */
+@layer components {
+  /* ── FAQ rows (components/faq/FaqRow.astro), option F1 ─────────────────────────────── */
+  .faq-icon {
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out),
+      background-color var(--dur-micro) var(--ease-out);
+  }
+  .faq-v {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  /* Open: the plus turns a quarter turn and its vertical bar folds away, leaving a minus. */
+  .faq[open] .faq-icon {
+    transform: rotate(90deg);
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .faq[open] .faq-v {
+    transform: scaleY(0);
+  }
+  @media (hover: hover) {
+    .faq-q:hover .faq-icon {
+      border-color: var(--color-ink-3);
+      color: var(--color-ink);
+      background-color: var(--color-paper-2);
+    }
+  }
+  /* The summary's side padding gives the ring its room; no offset, no transition. */
+  .faq-q:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 0;
+  }
+  .faq[open] .faq-a {
+    animation: faq-a-in 260ms var(--ease-out) both;
+  }
+  /* Approved exception: the native disclosure's own height eases, only where the browser supports it. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+    .faq::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--dur-short) var(--ease-out),
+        content-visibility var(--dur-short) allow-discrete;
+    }
+    .faq[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* ── Form fields (components/forms/form-kit.tsx) ───────────────────────────────────── */
+  .fr-msg {
+    animation: fr-msg-in var(--dur-micro) var(--ease-out) both;
+  }
+  .fr-note {
+    animation: fr-rise var(--dur-short) var(--ease-out) both;
+  }
+  .fr-success {
+    animation: fr-rise 320ms var(--ease-out) both;
+  }
+
+  /* ── Contact form, two steps (components/forms/ContactForm.tsx) ──────────────────────── */
+  /* Service chips: a real checkbox laid over the whole chip (opacity 0), so click, tap, Space and labels all work.
+     Checked is shown three ways: navy fill, a check in place of the plus, and the native checked state. 44px tall. */
+  .fr-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: 0 var(--space-md) 0 var(--space-sm);
+    border: 1px solid var(--color-ink-3);
+    border-radius: 999px;
+    background-color: var(--card);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  .fr-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .fr-chip-off {
+    color: var(--color-ink-2);
+  }
+  .fr-chip-on {
+    display: none;
+    color: var(--color-gold);
+  }
+  .fr-chip:has(input:checked) {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .fr-chip:has(input:checked) .fr-chip-off {
+    display: none;
+  }
+  .fr-chip:has(input:checked) .fr-chip-on {
+    display: block;
+  }
+  @media (hover: hover) {
+    .fr-chip:not(:has(input:checked)):hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-paper-2);
+    }
+    .fr-chip:has(input:checked):hover {
+      border-color: var(--primary-hover);
+      background-color: var(--primary-hover);
+    }
+  }
+  .fr-chip:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* The step change: a gentle fade and a 12px slide in the direction of travel. */
+  .fr-step-fwd {
+    animation: fr-step-fwd var(--dur-short) var(--ease-out) both;
+  }
+  .fr-step-back {
+    animation: fr-step-back var(--dur-short) var(--ease-out) both;
+  }
+
+  /* "Add business details (optional)": a native disclosure, so it works with JavaScript off too. */
+  .fr-more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-link);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+  .fr-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (hover: hover) {
+    .fr-more > summary:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .fr-more > summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .fr-more-icon {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .fr-more[open] .fr-more-icon {
+    transform: rotate(180deg);
+  }
+
+  /* "Back": a quiet text action beside Send, 44px tall. */
+  .fr-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding-inline: var(--space-2xs);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .fr-back:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .fr-back:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* SubmitButton: the spinner shows only while sending; the label beneath keeps the width. */
+  .fr-spinner {
+    display: none;
+  }
+  [data-sending] .fr-spinner {
+    display: block;
+    animation: fr-spin calc(var(--dur-long) * 2) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon,
+    .faq-v,
+    .faq::details-content,
+    .fr-chip,
+    .fr-more-icon {
+      transition: none;
+    }
+    .faq[open] .faq-a,
+    .fr-msg,
+    .fr-note,
+    .fr-success,
+    .fr-step-fwd,
+    .fr-step-back {
+      animation: none;
+    }
+    /* The words "Sending…" carry the state on their own. */
+    [data-sending] .fr-spinner {
+      display: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes faq-a-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes fr-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+@keyframes fr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fr-step-fwd {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@keyframes fr-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+@keyframes fr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

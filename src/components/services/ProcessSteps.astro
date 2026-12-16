@@ -1,0 +1,68 @@
+---
+/**
+ * The process as a real ordered list of rows, numbered by CSS counters. Two compositions so neighbouring pages differ:
+ * - "side": the head block held on four columns (sticky on desktop), the rows on eight.
+ * - "wide": the head block split across the top, the rows full width with the numeral at graphic size on the left.
+ */
+import type { Point } from "@/content/services";
+
+interface Props {
+  title: string;
+  lead?: string;
+  steps: Point[];
+  variant?: "side" | "wide";
+  class?: string;
+}
+const { title, lead, steps, variant = "side", class: className } = Astro.props;
+---
+
+<section class:list={["section-l", className]} aria-labelledby="process-title">
+  {
+    variant === "side" ? (
+      <div class="container-page grid-12 gap-y-12" data-reveal-group>
+        <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <h2 id="process-title" class="max-w-[11ch]">{title}</h2>
+          {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
+        </div>
+        <ol class="col-span-12 border-t border-ink [counter-reset:step] lg:col-span-8">
+          {steps.map((step) => (
+            <li class="grid gap-x-8 gap-y-2 border-b border-rule py-7 [counter-increment:step] sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <h3 class="flex items-baseline gap-4 text-xl before:w-6 before:shrink-0 before:text-[0.9375rem] before:font-semibold before:text-gold-ink before:tabular-nums before:content-[counter(step)]">
+                {step.title}
+              </h3>
+              <p class="pl-10 text-base leading-6 text-ink-2 sm:pl-0">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : (
+      <div class="container-page" data-reveal-group>
+        <div class="grid-12 items-end gap-y-6">
+          <h2 id="process-title" class="col-span-12 max-w-[13ch] lg:col-span-6">{title}</h2>
+          {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
+        </div>
+        <ol class="mt-14 border-t border-ink [counter-reset:step] lg:mt-16">
+          {steps.map((step) => (
+            <li class="grid-12 items-baseline gap-y-2 border-b border-rule py-7 [counter-increment:step] lg:py-8">
+              <span
+                class="col-span-2 font-display text-[2.5rem] leading-none font-bold text-gold-ink tabular-nums before:content-[counter(step)] sm:col-span-1 lg:text-[3rem]"
+                aria-hidden="true"
+              />
+              <h3 class="col-span-10 sm:col-span-11 lg:col-span-4">{step.title}</h3>
+              <p class="col-span-12 text-[1.0625rem] leading-7 text-ink-2 sm:col-span-11 sm:col-start-2 lg:col-span-6 lg:col-start-7">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

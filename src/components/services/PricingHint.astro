@@ -1,0 +1,37 @@
+---
+/**
+ * Pricing hint as a band on the second paper: how the service is billed, and a link to /pricing.
+ * Never shows numbers here; prices live on the pricing page. `href` can point at a section of it (default /pricing).
+ */
+import ButtonLink from "@/components/ButtonLink.astro";
+import Tbd from "@/components/Tbd.astro";
+
+interface Props {
+  title: string;
+  body: string;
+  href?: string;
+  class?: string;
+}
+const { title, body, href = "/pricing", class: className } = Astro.props;
+// A "[TBD: …]" inside the body renders as the visible Tbd marker, so pre-launch searches for data-tbd find it.
+const tbd = body.match(/^(.*?)\[TBD:\s*([^\]]+)\](.*)$/s);
+---
+
+<section class:list={["band border-y border-rule bg-paper-2", className]} aria-labelledby="pricing-title">
+  <div class="container-page grid-12 items-start gap-y-8" data-reveal-group>
+    <h2 id="pricing-title" class="col-span-12 max-w-[12ch] lg:col-span-5">{title}</h2>
+    <div class="col-span-12 lg:col-span-6 lg:col-start-7">
+      <p class="lead text-ink">{tbd ? <>{tbd[1]}<Tbd>{tbd[2]}</Tbd>{tbd[3]}</> : body}</p>
+      <ButtonLink href={href} variant="outline" size="lg" class="mt-8">See pricing</ButtonLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

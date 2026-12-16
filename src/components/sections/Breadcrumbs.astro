@@ -1,0 +1,33 @@
+---
+/**
+ * Visible breadcrumb trail. Pass the same array to BaseLayout's `breadcrumbs` prop for the schema.
+ * Quiet chevrons in ink-3, the current page in semibold ink, links with a soft rounded wash on hover (no underline).
+ */
+import { ChevronRight } from "lucide-react";
+import type { Crumb } from "@/lib/schema";
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-6 text-sm">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-ink-2">
+    {
+      items.map((c, i) => (
+        <li class="flex items-center gap-1.5">
+          {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-ink-3" strokeWidth={1.75} aria-hidden="true" />}
+          {i === items.length - 1 ? (
+            <span aria-current="page" class="font-semibold text-ink">
+              {c.name}
+            </span>
+          ) : (
+            <a href={c.href} class="crumb-link -mx-1 rounded-sm px-1 py-2">
+              {c.name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

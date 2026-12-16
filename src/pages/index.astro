@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ButtonLink from "@/components/ButtonLink.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import HomeHero from "@/components/home/HomeHero.astro";
+import ServicesOverview from "@/components/home/ServicesOverview.astro";
+import FeaturedWork from "@/components/home/FeaturedWork.astro";
+import HowItWorks from "@/components/home/HowItWorks.astro";
+import WhyLocal from "@/components/home/WhyLocal.astro";
+import Industries from "@/components/home/Industries.astro";
+import { faqPage } from "@/lib/schema";
+import { meta, faq, cta } from "@/content/home";
+---
+
+<BaseLayout title={meta.title} description={meta.description} schema={[faqPage(faq.items)]}>
+  <HomeHero />
+  <FeaturedWork />
+  <ServicesOverview />
+  <HowItWorks />
+  <Industries />
+  <WhyLocal />
+  <FAQ items={faq.items} title={faq.title} lead={faq.lead}>
+    <ButtonLink slot="aside" href={faq.linkHref} variant="outline">{faq.linkLabel}</ButtonLink>
+  </FAQ>
+  <CTABand title={cta.title} lead={cta.lead} />
+</BaseLayout>

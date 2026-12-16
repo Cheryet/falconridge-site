@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import FaqGroup from "@/components/faq/FaqGroup.astro";
+import FaqJumpLinks from "@/components/faq/FaqJumpLinks.astro";
+import { faqHero, faqGroups, allFaqs, toSchemaItems } from "@/content/faq";
+import { faqPage, type Crumb } from "@/lib/schema";
+
+const title = "Website FAQ for Lethbridge businesses | Falcon Ridge Media";
+const description =
+  "Plain answers for Lethbridge businesses on website costs, timelines, who owns your site, hosting, changes after launch, contracts and payment.";
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: "FAQ", href: "/faq" },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={crumbs} schema={[faqPage(toSchemaItems(allFaqs))]}>
+  <PageHero title={faqHero.title} lead={faqHero.lead} breadcrumbs={crumbs} />
+
+  <div class="section-l">
+    <div class="container-page grid-12 gap-y-14">
+      <div class="col-span-12 lg:col-span-4">
+        <FaqJumpLinks groups={faqGroups} />
+      </div>
+      <div class="col-span-12 grid gap-28 lg:col-span-8">
+        {faqGroups.map((group) => <FaqGroup group={group} />)}
+      </div>
+    </div>
+  </div>
+
+  <CTABand
+    title="Still have a question?"
+    lead="Ask us directly, or start with a free, plain-language review of your current website. No obligation."
+    primary={{ label: "Ask a question", href: "/contact" }}
+    secondary={{ label: "Get a free website audit", href: "/free-audit" }}
+  />
+</BaseLayout>

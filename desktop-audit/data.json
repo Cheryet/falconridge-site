@@ -1,0 +1,3392 @@
+{
+ "routes": {
+  "/404": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "We couldn’t find that page",
+     "y": 371,
+     "label": "Back to the home page",
+     "href": "/",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "footer",
+     "y": 1159,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Page not found | Falcon Ridge Media",
+    "desc": "Sorry, we couldn't find that page. Head back to the Falcon Ridge Media home page, our services, or get in touch.",
+    "canonical": "https://falconridgemedia.ca/404.html",
+    "robots": "noindex",
+    "ogTitle": "Page not found | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "We couldn’t find that page"
+    ],
+    "ld": [
+     "ProfessionalService"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 1521,
+   "heroH1Bottom": 276,
+   "firstCtaBottom": 419,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/about": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Who you'll be working with",
+     "y": 1402,
+     "label": "Hansen’s Excavating",
+     "href": "/work/hansens-excavating",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 4471,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 4471,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 5047,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "About Falcon Ridge Media | Lethbridge web developer",
+    "desc": "Meet Corbin, a Lethbridge software developer behind Falcon Ridge Media. Websites for local businesses, with honest pricing, quick replies and no lock-in.",
+    "canonical": "https://falconridgemedia.ca/about.html",
+    "robots": "",
+    "ogTitle": "About Falcon Ridge Media | Lethbridge web developer",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "A local developer for local businesses"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "AboutPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 5409,
+   "heroH1Bottom": 466,
+   "firstCtaBottom": 4527,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/work/hansens-excavating",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "logo.svg",
+     "w": 431,
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/contact": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 2709,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "footer",
+     "y": 3285,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Contact Falcon Ridge Media | Lethbridge web design",
+    "desc": "Ask about a new website, a redesign, hosting, Google Business Profile, local SEO or AI search. Lethbridge studio, plain answers, no pressure.",
+    "canonical": "https://falconridgemedia.ca/contact.html",
+    "robots": "",
+    "ogTitle": "Contact Falcon Ridge Media | Lethbridge web design",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Let’s talk about your website"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "ContactPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 3647,
+   "heroH1Bottom": 435,
+   "firstCtaBottom": 1394,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/faq": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Getting started",
+     "y": 915,
+     "label": "Ask Corbin directly",
+     "href": "/contact",
+     "weight": "text link"
+    },
+    {
+     "region": "Getting started",
+     "y": 857,
+     "label": "free website audit",
+     "href": "/free-audit",
+     "weight": "text link"
+    },
+    {
+     "region": "Cost, contracts and payment",
+     "y": 1529,
+     "label": "pricing page",
+     "href": "/pricing",
+     "weight": "text link"
+    },
+    {
+     "region": "Ownership, hosting and changes",
+     "y": 2091,
+     "label": "hosting and care plans",
+     "href": "/services/hosting-maintenance",
+     "weight": "text link"
+    },
+    {
+     "region": "Google and AI search",
+     "y": 2633,
+     "label": "Google Business Profile",
+     "href": "/services/google-business-profile",
+     "weight": "text link"
+    },
+    {
+     "region": "Google and AI search",
+     "y": 2633,
+     "label": "local SEO",
+     "href": "/services/local-seo",
+     "weight": "text link"
+    },
+    {
+     "region": "Google and AI search",
+     "y": 2737,
+     "label": "AI search visibility",
+     "href": "/services/ai-search-visibility",
+     "weight": "text link"
+    },
+    {
+     "region": "cta-band",
+     "y": 3080,
+     "label": "Ask a question",
+     "href": "/contact",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3080,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 3656,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Website FAQ for Lethbridge businesses | Falcon Ridge Media",
+    "desc": "Plain answers for Lethbridge businesses on website costs, timelines, who owns your site, hosting, changes after launch, contracts and payment.",
+    "canonical": "https://falconridgemedia.ca/faq.html",
+    "robots": "",
+    "ogTitle": "Website FAQ for Lethbridge businesses | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Questions about getting a website"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 4018,
+   "heroH1Bottom": 320,
+   "firstCtaBottom": 3136,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "#getting-started",
+    "#cost-and-payment",
+    "#ownership-and-care",
+    "#getting-found",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/free-audit": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Get a free website audit",
+     "y": 539,
+     "label": "Request my free audit",
+     "href": "#request",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Request your free audit",
+     "y": 1358,
+     "label": "Request my free auditSending…",
+     "href": "(submit)",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3716,
+     "label": "Contact us",
+     "href": "/contact",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3716,
+     "label": "Request my free audit",
+     "href": "#request",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 4260,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Free website audit for Lethbridge businesses",
+    "desc": "Get a free, plain-language review of your website's speed, how it works on phones, your Google listing and whether AI search can find you.",
+    "canonical": "https://falconridgemedia.ca/free-audit.html",
+    "robots": "",
+    "ogTitle": "Free website audit for Lethbridge businesses",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Get a free website audit"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 4622,
+   "heroH1Bottom": 414,
+   "firstCtaBottom": 587,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "#request",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Websites that get Lethbridge businesses ",
+     "y": 568,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Websites that get Lethbridge businesses ",
+     "y": 568,
+     "label": "See our work",
+     "href": "/work",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Hansen’s Excavating",
+     "y": 1466,
+     "label": "Read the Hansen’s case study",
+     "href": "/work/hansens-excavating",
+     "weight": "text link"
+    },
+    {
+     "region": "Hansen’s Excavating",
+     "y": 1454,
+     "label": "See all work",
+     "href": "/work",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "A site first, then getting found",
+     "y": 2084,
+     "label": "See all services",
+     "href": "/services",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Questions owners ask first",
+     "y": 5388,
+     "label": "Read all FAQs",
+     "href": "/faq",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5963,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5963,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6539,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Lethbridge Web Design for Local Business | Falcon Ridge",
+    "desc": "Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses, and helps you get found on Google and AI search.",
+    "canonical": "https://falconridgemedia.ca/index.html",
+    "robots": "",
+    "ogTitle": "Lethbridge Web Design for Local Business | Falcon Ridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Websites that get Lethbridge businesses called"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 6901,
+   "heroH1Bottom": 443,
+   "firstCtaBottom": 616,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/work/hansens-excavating",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-desktop.6azDorIl_Z15tQJ3.webp",
+     "w": 722,
+     "cur": "Z15tQJ3",
+     "alt": true
+    },
+    {
+     "src": "hansens-mobile.CyhKA6ZM_ZSmzNn.webp",
+     "w": 215,
+     "cur": "ZSmzNn",
+     "alt": true
+    },
+    {
+     "src": "hansens-mobile.CyhKA6ZM_jJTg.webp",
+     "w": 304,
+     "cur": "jJTg",
+     "alt": true
+    },
+    {
+     "src": "trades-formwork.D6JTTtPc_2qy9X1.webp",
+     "w": 304,
+     "cur": "2qy9X1",
+     "alt": true
+    },
+    {
+     "src": "kitchen-plating.BH_7umxG_Z2typOI.webp",
+     "w": 304,
+     "cur": "7umxG_Z2typOI",
+     "alt": true
+    },
+    {
+     "src": "florist-bouquet.CNQrnI13_imUeF.webp",
+     "w": 304,
+     "cur": "imUeF",
+     "alt": true
+    },
+    {
+     "src": "facade-washing.2vSC-Btr_1134IR.webp",
+     "w": 304,
+     "cur": "1134IR",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/pricing": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Pricing for local businesses",
+     "y": 551,
+     "label": "One-time website builds",
+     "href": "#builds",
+     "weight": "text link"
+    },
+    {
+     "region": "Pricing for local businesses",
+     "y": 551,
+     "label": "Monthly care and growth plans",
+     "href": "#monthly-plans",
+     "weight": "text link"
+    },
+    {
+     "region": "Pricing for local businesses",
+     "y": 551,
+     "label": "Business automations",
+     "href": "#automations",
+     "weight": "text link"
+    },
+    {
+     "region": "Pricing for local businesses",
+     "y": 623,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Pricing for local businesses",
+     "y": 623,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "One-time website builds",
+     "y": 1903,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "One-time website builds",
+     "y": 1967,
+     "label": "More about website design",
+     "href": "/services/web-design",
+     "weight": "text link"
+    },
+    {
+     "region": "One-time website builds",
+     "y": 1903,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "One-time website builds",
+     "y": 1967,
+     "label": "More about website design",
+     "href": "/services/web-design",
+     "weight": "text link"
+    },
+    {
+     "region": "Monthly care and growth plans",
+     "y": 3117,
+     "label": "Ask about the Care plan",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Monthly care and growth plans",
+     "y": 3125,
+     "label": "More about hosting and care",
+     "href": "/services/hosting-maintenance",
+     "weight": "text link"
+    },
+    {
+     "region": "Monthly care and growth plans",
+     "y": 3117,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Monthly care and growth plans",
+     "y": 3125,
+     "label": "More about local SEO",
+     "href": "/services/local-seo",
+     "weight": "text link"
+    },
+    {
+     "region": "Business automations",
+     "y": 4547,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Business automations",
+     "y": 4611,
+     "label": "More about business automations",
+     "href": "/services/business-automations",
+     "weight": "text link"
+    },
+    {
+     "region": "Business automations",
+     "y": 4547,
+     "label": "Ask about the Office bundle",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Business automations",
+     "y": 4611,
+     "label": "More about business automations",
+     "href": "/services/business-automations",
+     "weight": "text link"
+    },
+    {
+     "region": "Business automations",
+     "y": 4547,
+     "label": "Ask about automation care",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Business automations",
+     "y": 4611,
+     "label": "More about business automations",
+     "href": "/services/business-automations",
+     "weight": "text link"
+    },
+    {
+     "region": "Pricing questions",
+     "y": 6439,
+     "label": "FAQ page",
+     "href": "/faq",
+     "weight": "text link"
+    },
+    {
+     "region": "cta-band",
+     "y": 7400,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 7400,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 7976,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Pricing for Lethbridge businesses",
+    "desc": "Pricing for Lethbridge and southern Alberta businesses: one-time website builds, monthly care plans and business automations. You own your domain.",
+    "canonical": "https://falconridgemedia.ca/pricing.html",
+    "robots": "",
+    "ogTitle": "Pricing for Lethbridge businesses",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Pricing for local businesses"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 8338,
+   "heroH1Bottom": 442,
+   "firstCtaBottom": 671,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "#builds",
+    "#monthly-plans",
+    "#automations",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/privacy": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Who we are",
+     "y": 639,
+     "label": "Who we are",
+     "href": "#who-we-are",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 684,
+     "label": "What we collect",
+     "href": "#what-we-collect",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 729,
+     "label": "Why we collect it",
+     "href": "#why-we-collect-it",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 774,
+     "label": "Where your information goes",
+     "href": "#where-it-goes",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 819,
+     "label": "How long we keep it",
+     "href": "#retention",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 864,
+     "label": "Analytics",
+     "href": "#analytics",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 909,
+     "label": "Spam protection",
+     "href": "#spam-protection",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 954,
+     "label": "Keeping it safe",
+     "href": "#security",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 999,
+     "label": "Seeing or correcting your information",
+     "href": "#your-rights",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 1044,
+     "label": "Questions and complaints",
+     "href": "#complaints",
+     "weight": "text link"
+    },
+    {
+     "region": "Who we are",
+     "y": 1089,
+     "label": "Changes to this policy",
+     "href": "#changes",
+     "weight": "text link"
+    },
+    {
+     "region": "cta-band",
+     "y": 4824,
+     "label": "Contact us",
+     "href": "/contact",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 4824,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 5399,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Privacy policy | Falcon Ridge Media, Lethbridge",
+    "desc": "How Falcon Ridge Media in Lethbridge, Alberta collects, uses and protects the details you send through our contact and free audit forms.",
+    "canonical": "https://falconridgemedia.ca/privacy.html",
+    "robots": "",
+    "ogTitle": "Privacy policy | Falcon Ridge Media, Lethbridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Privacy policy"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 5761,
+   "heroH1Bottom": 259,
+   "firstCtaBottom": 4880,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "#who-we-are",
+    "#what-we-collect",
+    "#why-we-collect-it",
+    "#where-it-goes",
+    "#retention",
+    "#analytics",
+    "#spam-protection",
+    "#security",
+    "#your-rights",
+    "#complaints",
+    "#changes",
+    "https://www.cloudflare.com/privacypolicy/",
+    "https://oipc.ab.ca/",
+    "https://www.priv.gc.ca/",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/services": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Services for local businesses in Lethbri",
+     "y": 636,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Services for local businesses in Lethbri",
+     "y": 636,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "Not sure what you need?",
+     "y": 3427,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3999,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3999,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 4575,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Web design and local SEO services in Lethbridge",
+    "desc": "Web design, redesign, hosting, Google Business Profile, local SEO, AI search visibility and automations for Lethbridge and southern Alberta businesses.",
+    "canonical": "https://falconridgemedia.ca/services.html",
+    "robots": "",
+    "ogTitle": "Web design and local SEO services in Lethbridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Services for local businesses in Lethbridge"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "ItemList"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 4937,
+   "heroH1Bottom": 511,
+   "firstCtaBottom": 684,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-mobile.CyhKA6ZM_2hMXoK.webp",
+     "w": 288,
+     "cur": "2hMXoK",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/services/ai-search-visibility": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "AI search visibility",
+     "y": 572,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "AI search visibility",
+     "y": 572,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How AI visibility work is priced",
+     "y": 6562,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 7562,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 7562,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 8138,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "AI search visibility for Lethbridge businesses",
+    "desc": "Help ChatGPT, Gemini, Perplexity and Google AI Overviews understand and mention your business. Honest, practical AI search work for southern Alberta.",
+    "canonical": "https://falconridgemedia.ca/services/ai-search-visibility.html",
+    "robots": "",
+    "ogTitle": "AI search visibility for Lethbridge businesses",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "AI search visibility"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 8500,
+   "heroH1Bottom": 447,
+   "firstCtaBottom": 620,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/services/business-automations": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Business automations",
+     "y": 559,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Business automations",
+     "y": 559,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How automations are priced",
+     "y": 6316,
+     "label": "See pricing",
+     "href": "/pricing#automations",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 7325,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 7325,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 7900,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Business automations in Lethbridge | Falcon Ridge Media",
+    "desc": "Automations that sort enquiries, draft replies you approve, log leads and send reminders, for Lethbridge and southern Alberta businesses.",
+    "canonical": "https://falconridgemedia.ca/services/business-automations.html",
+    "robots": "",
+    "ogTitle": "Business automations in Lethbridge | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Business automations"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 8262,
+   "heroH1Bottom": 434,
+   "firstCtaBottom": 607,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/pricing#automations",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/services/google-business-profile": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Google Business Profile setup and optimi",
+     "y": 622,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Google Business Profile setup and optimi",
+     "y": 622,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How it's priced",
+     "y": 4881,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5881,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5881,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6457,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Google Business Profile setup in Lethbridge",
+    "desc": "Set up, verify and optimise your Google Business Profile so you show up on Google Maps and local searches in Lethbridge and southern Alberta.",
+    "canonical": "https://falconridgemedia.ca/services/google-business-profile.html",
+    "robots": "",
+    "ogTitle": "Google Business Profile setup in Lethbridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Google Business Profile setup and optimisation"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 6819,
+   "heroH1Bottom": 497,
+   "firstCtaBottom": 670,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/services/hosting-maintenance": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Hosting and care plans",
+     "y": 608,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Hosting and care plans",
+     "y": 608,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How care plans are priced",
+     "y": 4515,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5515,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5515,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6091,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Website hosting and care plans | Falcon Ridge Media",
+    "desc": "Hosting, updates, backups and small edits for your website, looked after by a real person in Lethbridge. You get on with running your business.",
+    "canonical": "https://falconridgemedia.ca/services/hosting-maintenance.html",
+    "robots": "",
+    "ogTitle": "Website hosting and care plans | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Hosting and care plans"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 6453,
+   "heroH1Bottom": 483,
+   "firstCtaBottom": 656,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-mobile.CyhKA6ZM_ZSmzNn.webp",
+     "w": 256,
+     "cur": "ZSmzNn",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/services/local-seo": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Local SEO",
+     "y": 529,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Local SEO",
+     "y": 529,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How local SEO is priced",
+     "y": 4563,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5571,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5571,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6147,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Local SEO for Lethbridge businesses | Falcon Ridge Media",
+    "desc": "Local SEO for Lethbridge and southern Alberta businesses: clear service pages, consistent listings and Google signals that help nearby customers find you.",
+    "canonical": "https://falconridgemedia.ca/services/local-seo.html",
+    "robots": "",
+    "ogTitle": "Local SEO for Lethbridge businesses | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Local SEO"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 6509,
+   "heroH1Bottom": 404,
+   "firstCtaBottom": 577,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/services/web-design": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Website design",
+     "y": 528,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Website design",
+     "y": 528,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "What a new website fixes",
+     "y": 1221,
+     "label": "Read the Hansen’s case study",
+     "href": "/work/hansens-excavating",
+     "weight": "text link"
+    },
+    {
+     "region": "How website projects are priced",
+     "y": 5192,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 6132,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 6132,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6707,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Website design in Lethbridge | Falcon Ridge Media",
+    "desc": "Fast, mobile-first websites for Lethbridge and southern Alberta businesses. Clear pages, easy contact, built to be found on Google and in AI search.",
+    "canonical": "https://falconridgemedia.ca/services/web-design.html",
+    "robots": "",
+    "ogTitle": "Website design in Lethbridge | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Website design"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 7069,
+   "heroH1Bottom": 403,
+   "firstCtaBottom": 576,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/work/hansens-excavating",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-services.UY0OdDaH_1CDJQ8.webp",
+     "w": 609,
+     "cur": "1CDJQ8",
+     "alt": true
+    },
+    {
+     "src": "hansens-mobile.CyhKA6ZM_ZSmzNn.webp",
+     "w": 182,
+     "cur": "ZSmzNn",
+     "alt": true
+    },
+    {
+     "src": "hansens-desktop.6azDorIl_Z15tQJ3.webp",
+     "w": 752,
+     "cur": "Z15tQJ3",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/services/website-redesign": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Website redesign",
+     "y": 586,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Website redesign",
+     "y": 586,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "How redesigns are priced",
+     "y": 5341,
+     "label": "See pricing",
+     "href": "/pricing",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 6341,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 6341,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 6917,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Website redesign in Lethbridge | Falcon Ridge Media",
+    "desc": "Redesign an old, slow or hard-to-update website. We keep what works, fix what doesn't and protect your Google visibility during the move.",
+    "canonical": "https://falconridgemedia.ca/services/website-redesign.html",
+    "robots": "",
+    "ogTitle": "Website redesign in Lethbridge | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Website redesign"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "Service",
+     "FAQPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 7279,
+   "heroH1Bottom": 461,
+   "firstCtaBottom": 634,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-mobile.CyhKA6ZM_jJTg.webp",
+     "w": 304,
+     "cur": "jJTg",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/terms": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "About these terms",
+     "y": 639,
+     "label": "About these terms",
+     "href": "#about",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 684,
+     "label": "Client projects have their own agreement",
+     "href": "#client-work",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 753,
+     "label": "Using the site",
+     "href": "#using-the-site",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 798,
+     "label": "The content is general information",
+     "href": "#no-warranty",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 843,
+     "label": "Links to other websites",
+     "href": "#links",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 888,
+     "label": "Limit of liability",
+     "href": "#liability",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 933,
+     "label": "Privacy",
+     "href": "#privacy",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 978,
+     "label": "Governing law",
+     "href": "#governing-law",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 1023,
+     "label": "Changes to these terms",
+     "href": "#changes",
+     "weight": "text link"
+    },
+    {
+     "region": "About these terms",
+     "y": 1068,
+     "label": "Contact",
+     "href": "#contact",
+     "weight": "text link"
+    },
+    {
+     "region": "cta-band",
+     "y": 3502,
+     "label": "Contact us",
+     "href": "/contact",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 3502,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 4077,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Terms of use | Falcon Ridge Media, Lethbridge",
+    "desc": "The terms for using the Falcon Ridge Media website. Client projects in Lethbridge and southern Alberta are covered by a separate written agreement.",
+    "canonical": "https://falconridgemedia.ca/terms.html",
+    "robots": "",
+    "ogTitle": "Terms of use | Falcon Ridge Media, Lethbridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Terms of use"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 4439,
+   "heroH1Bottom": 259,
+   "firstCtaBottom": 3558,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "#about",
+    "#client-work",
+    "#using-the-site",
+    "#no-warranty",
+    "#links",
+    "#liability",
+    "#privacy",
+    "#governing-law",
+    "#changes",
+    "#contact",
+    "/privacy",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/work": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Projects",
+     "y": 1846,
+     "label": "Hansen’s Excavating",
+     "href": "/work/hansens-excavating",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 2579,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 2579,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 3155,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Our work | Falcon Ridge Media, Lethbridge",
+    "desc": "Websites Falcon Ridge Media has built for local businesses in southern Alberta, starting with Hansen’s Excavating, a family excavation company in Taber.",
+    "canonical": "https://falconridgemedia.ca/work.html",
+    "robots": "",
+    "ogTitle": "Our work | Falcon Ridge Media, Lethbridge",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Our work"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 3517,
+   "heroH1Bottom": 457,
+   "firstCtaBottom": 2635,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/work/hansens-excavating",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-mobile.CyhKA6ZM_ZSmzNn.webp",
+     "w": 191,
+     "cur": "ZSmzNn",
+     "alt": true
+    },
+    {
+     "src": "hansens-desktop.6azDorIl_1M5SGl.webp",
+     "w": 1312,
+     "cur": "1M5SGl",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/work/hansens-excavating": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Results",
+     "y": 4743,
+     "label": "Visit the Hansen’s Excavating website (opens in a ",
+     "href": "https://www.hansenexcavating.ca/",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5343,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "cta-band",
+     "y": 5343,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "secondary (outline)"
+    },
+    {
+     "region": "footer",
+     "y": 5919,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Hansen’s Excavating case study | Falcon Ridge Media",
+    "desc": "How Falcon Ridge Media built a one-page website for Hansen’s Excavating, a family excavation and trucking company in Taber, Alberta.",
+    "canonical": "https://falconridgemedia.ca/work/hansens-excavating.html",
+    "robots": "",
+    "ogTitle": "Hansen’s Excavating case study | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Hansen’s Excavating"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "BreadcrumbList",
+     "CreativeWork"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 6281,
+   "heroH1Bottom": 350,
+   "firstCtaBottom": 4791,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "https://www.hansenexcavating.ca/",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [
+    {
+     "src": "hansens-services.UY0OdDaH_1CDJQ8.webp",
+     "w": 609,
+     "cur": "1CDJQ8",
+     "alt": true
+    },
+    {
+     "src": "hansens-desktop.6azDorIl_Z15tQJ3.webp",
+     "w": 864,
+     "cur": "Z15tQJ3",
+     "alt": true
+    },
+    {
+     "src": "hansens-mobile.CyhKA6ZM_Z12dSqh.webp",
+     "w": 296,
+     "cur": "Z12dSqh",
+     "alt": true
+    },
+    {
+     "src": "hansens-services.UY0OdDaH_1b8CPu.webp",
+     "w": 1312,
+     "cur": "1b8CPu",
+     "alt": true
+    }
+   ],
+   "axe": []
+  },
+  "/does-not-exist": {
+   "status": 404,
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "We couldn’t find that page",
+     "y": 371,
+     "label": "Back to the home page",
+     "href": "/",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "footer",
+     "y": 1159,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Page not found | Falcon Ridge Media",
+    "desc": "Sorry, we couldn't find that page. Head back to the Falcon Ridge Media home page, our services, or get in touch.",
+    "canonical": "https://falconridgemedia.ca/404.html",
+    "robots": "noindex",
+    "ogTitle": "Page not found | Falcon Ridge Media",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "We couldn’t find that page"
+    ],
+    "ld": [
+     "ProfessionalService"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 1521,
+   "heroH1Bottom": 276,
+   "firstCtaBottom": 419,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  },
+  "/contact?sent=1": {
+   "status": 200,
+   "errs": [],
+   "ctas": [
+    {
+     "region": "header",
+     "y": 16,
+     "label": "Free audit",
+     "href": "/free-audit",
+     "weight": "primary (navy)"
+    },
+    {
+     "region": "Send us a message",
+     "y": 1422,
+     "label": "Browse our services while you wait",
+     "href": "/services",
+     "weight": "text link"
+    },
+    {
+     "region": "cta-band",
+     "y": 2709,
+     "label": "Get a free website audit",
+     "href": "/free-audit",
+     "weight": "primary (gold on navy)"
+    },
+    {
+     "region": "footer",
+     "y": 3285,
+     "label": "Book a call",
+     "href": "/contact",
+     "weight": "text link"
+    }
+   ],
+   "meta": {
+    "title": "Contact Falcon Ridge Media | Lethbridge web design",
+    "desc": "Ask about a new website, a redesign, hosting, Google Business Profile, local SEO or AI search. Lethbridge studio, plain answers, no pressure.",
+    "canonical": "https://falconridgemedia.ca/contact.html",
+    "robots": "",
+    "ogTitle": "Contact Falcon Ridge Media | Lethbridge web design",
+    "ogImage": "https://falconridgemedia.ca/og/default.png",
+    "twitter": "summary_large_image",
+    "h1": [
+     "Let’s talk about your website"
+    ],
+    "ld": [
+     "ProfessionalService",
+     "ContactPage"
+    ],
+    "headingSkips": []
+   },
+   "longLines": [],
+   "docH": 3647,
+   "heroH1Bottom": 435,
+   "firstCtaBottom": 2765,
+   "scrollW": 1440,
+   "vw": 1440,
+   "links": [
+    "#main",
+    "/services",
+    "/services/web-design",
+    "/services/website-redesign",
+    "/services/hosting-maintenance",
+    "/services/google-business-profile",
+    "/services/local-seo",
+    "/services/ai-search-visibility",
+    "/services/business-automations",
+    "/work",
+    "/pricing",
+    "/",
+    "/about",
+    "/contact",
+    "/free-audit",
+    "/faq",
+    "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg",
+    "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg",
+    "/privacy",
+    "/terms"
+   ],
+   "imgs": [],
+   "axe": []
+  }
+ },
+ "sizes": {
+  "1024x768": {
+   "/404": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 391,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/about": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4563,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/contact": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2725,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/faq": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3082,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/free-audit": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 608,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 522,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/pricing": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 660,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/privacy": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 5323,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 678,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/ai-search-visibility": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 645,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/business-automations": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 718,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/google-business-profile": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 689,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/hosting-maintenance": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 568,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/local-seo": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 502,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/web-design": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 510,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/services/website-redesign": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 661,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/terms": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3748,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/work": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2347,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4650,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/does-not-exist": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 391,
+    "objOut": false,
+    "containerW": 1024
+   },
+   "/contact?sent=1": {
+    "scrollW": 1024,
+    "vw": 1024,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2290,
+    "objOut": false,
+    "containerW": 1024
+   }
+  },
+  "1280x720": {
+   "/404": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 408,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/about": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4468,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/contact": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2808,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/faq": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3092,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/free-audit": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 582,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 576,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/pricing": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 685,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/privacy": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4869,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 676,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/ai-search-visibility": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 617,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/business-automations": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 576,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/google-business-profile": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 692,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/hosting-maintenance": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 641,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/local-seo": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 548,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/web-design": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 555,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/services/website-redesign": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 630,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/terms": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3548,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/work": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2539,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4649,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/does-not-exist": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 408,
+    "objOut": false,
+    "containerW": 1280
+   },
+   "/contact?sent=1": {
+    "scrollW": 1280,
+    "vw": 1280,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2808,
+    "objOut": false,
+    "containerW": 1280
+   }
+  },
+  "1920x1080": {
+   "/404": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 438,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/about": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4546,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/contact": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2787,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/faq": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3193,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/free-audit": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 598,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 667,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/pricing": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 682,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/privacy": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4896,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 700,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/ai-search-visibility": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 626,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/business-automations": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 649,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/google-business-profile": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 716,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/hosting-maintenance": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 698,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/local-seo": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 583,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/web-design": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 582,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/website-redesign": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 640,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/terms": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3573,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/work": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2640,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4795,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/does-not-exist": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 438,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/contact?sent=1": {
+    "scrollW": 1920,
+    "vw": 1920,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2787,
+    "objOut": false,
+    "containerW": 1440
+   }
+  },
+  "2560x1440": {
+   "/404": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 438,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/about": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4546,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/contact": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2787,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/faq": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3193,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/free-audit": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 598,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 667,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/pricing": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 682,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/privacy": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4896,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 700,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/ai-search-visibility": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 626,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/business-automations": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 649,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/google-business-profile": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 716,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/hosting-maintenance": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 698,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/local-seo": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 583,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/web-design": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 582,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/services/website-redesign": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 640,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/terms": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 3573,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/work": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2640,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 4795,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/does-not-exist": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 438,
+    "objOut": false,
+    "containerW": 1440
+   },
+   "/contact?sent=1": {
+    "scrollW": 2560,
+    "vw": 2560,
+    "navWrap": true,
+    "headerH": 73,
+    "ctaBottom": 2787,
+    "objOut": false,
+    "containerW": 1440
+   }
+  }
+ },
+ "engines": {
+  "webkit": {
+   "/": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services/business-automations": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services/google-business-profile": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/pricing": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/contact": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/free-audit": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 1440,
+    "errs": []
+   }
+  },
+  "firefox": {
+   "/": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services/business-automations": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/services/google-business-profile": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/pricing": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/contact": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/free-audit": {
+    "scrollW": 1440,
+    "errs": []
+   },
+   "/work/hansens-excavating": {
+    "scrollW": 1440,
+    "errs": []
+   }
+  }
+ },
+ "links": {
+  "#main": "anchor",
+  "/services": 200,
+  "/services/web-design": 200,
+  "/services/website-redesign": 200,
+  "/services/hosting-maintenance": 200,
+  "/services/google-business-profile": 200,
+  "/services/local-seo": 200,
+  "/services/ai-search-visibility": 200,
+  "/services/business-automations": 200,
+  "/work": 200,
+  "/pricing": 200,
+  "/": 200,
+  "/about": 200,
+  "/contact": 200,
+  "/free-audit": 200,
+  "/faq": 200,
+  "https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg": "external",
+  "https://commons.wikimedia.org/wiki/File:Eighth_Army_Chef_of_the_Year_competition_(9182185).jpg": "external",
+  "https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg": "external",
+  "https://commons.wikimedia.org/wiki/File:Shadow_of_man_pressure_washing_a_building.jpg": "external",
+  "/privacy": 200,
+  "/terms": 200,
+  "/work/hansens-excavating": 200,
+  "#getting-started": "anchor",
+  "#cost-and-payment": "anchor",
+  "#ownership-and-care": "anchor",
+  "#getting-found": "anchor",
+  "#request": "anchor",
+  "#builds": "anchor",
+  "#monthly-plans": "anchor",
+  "#automations": "anchor",
+  "#who-we-are": "anchor",
+  "#what-we-collect": "anchor",
+  "#why-we-collect-it": "anchor",
+  "#where-it-goes": "anchor",
+  "#retention": "anchor",
+  "#analytics": "anchor",
+  "#spam-protection": "anchor",
+  "#security": "anchor",
+  "#your-rights": "anchor",
+  "#complaints": "anchor",
+  "#changes": "anchor",
+  "https://www.cloudflare.com/privacypolicy/": "external",
+  "https://oipc.ab.ca/": "external",
+  "https://www.priv.gc.ca/": "external",
+  "/pricing#automations": "200 #ok",
+  "#about": "anchor",
+  "#client-work": "anchor",
+  "#using-the-site": "anchor",
+  "#no-warranty": "anchor",
+  "#links": "anchor",
+  "#liability": "anchor",
+  "#privacy": "anchor",
+  "#governing-law": "anchor",
+  "#contact": "anchor",
+  "https://www.hansenexcavating.ca/": "external"
+ }
+}

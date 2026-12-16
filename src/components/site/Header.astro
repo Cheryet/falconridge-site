@@ -1,0 +1,73 @@
+---
+/**
+ * Masthead, one line and one landmark: the first three links on the left, the wordmark centred, the last two and the audit on the right.
+ * Each link is a full-height tab: a gold bar marks the current page, an ink-3 bar draws in on hover (styles in src/styles/nav.css).
+ * "Services" is a link to /services with a small disclosure button beside it that opens the services menu (native popover, no JS).
+ * Under 64rem the links go behind the menu button (MobileMenu, a native dialog) and the wordmark moves to the left edge.
+ */
+import { nav, primaryCta, site } from "@/config/site";
+import ButtonLink from "@/components/ButtonLink.astro";
+import MobileMenu from "./MobileMenu.astro";
+import ServicesMenu from "./ServicesMenu.astro";
+
+// Pages build as /pricing.html (build.format "file"), so drop .html, /index and a trailing slash before matching.
+const path =
+  Astro.url.pathname
+    .replace(/\.html$/, "")
+    .replace(/\/index$/, "")
+    .replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const left = nav.slice(0, 3);
+const right = nav.slice(3);
+---
+
+<header class="site-header sticky top-0 z-(--z-sticky-nav) border-b border-rule bg-paper">
+  <nav
+    aria-label="Main"
+    class="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-6 lg:h-[4.5rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+  >
+    <ul class="-ml-4 hidden items-stretch self-stretch lg:flex">
+      {
+        left.map((item) =>
+          item.href === "/services" ? (
+            <ServicesMenu item={item} path={path} current={isCurrent(item.href)} />
+          ) : (
+            <li class="flex">
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
+                {item.label}
+              </a>
+            </li>
+          ),
+        )
+      }
+    </ul>
+
+    <a href="/" class="-m-2 flex shrink-0 items-center p-2 lg:justify-self-center" aria-label={`${site.name}, home`}>
+      <img src="/logo.svg" alt="" width="177" height="32" class="h-7 w-auto lg:h-9" />
+    </a>
+
+    <div class="hidden items-stretch justify-end self-stretch lg:flex">
+      <ul class="flex items-stretch">
+        {
+          right.map((item) => (
+            <li class="flex">
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ButtonLink
+        href={primaryCta.href}
+        arrow={false}
+        class="ml-3 h-10 self-center px-4"
+        aria-current={isCurrent(primaryCta.href) ? "page" : undefined}>Free audit</ButtonLink
+      >
+    </div>
+
+    <div class="col-start-3 justify-self-end lg:hidden">
+      <MobileMenu items={nav} cta={primaryCta} path={path} />
+    </div>
+  </nav>
+</header>

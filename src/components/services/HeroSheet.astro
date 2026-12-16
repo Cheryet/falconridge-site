@@ -1,0 +1,163 @@
+---
+/**
+ * A hero object for service pages where the Hansen's site would not be honest proof: a sheet built from the page's own
+ * content, set in perspective like a printed page on a table, with the same shadow as the hero screens.
+ * - "steps": numbered rows (a page's process).
+ * - "checks": ticked rows (the parts of something we fill in).
+ * - "file": a plain-text file on ink, its first lines as served, wrapped (this site's own /llms.txt).
+ */
+import { Check } from "lucide-react";
+
+type Row = { title: string; body?: string };
+
+interface Props {
+  variant: "steps" | "checks" | "file";
+  /** The sheet's own heading, set small at the top of the sheet. */
+  title: string;
+  rows?: Row[];
+  /** For "file": the file's lines. */
+  lines?: string[];
+  caption?: string;
+}
+const { variant, title, rows = [], lines = [], caption } = Astro.props;
+---
+
+<figure class="m-0 min-w-0">
+  <div class="stage">
+    <div class:list={["sheet", variant]}>
+      <p class="sheet-title">{title}</p>
+      {
+        variant === "file" ? (
+          <pre class="file-body">{lines.join("\n")}</pre>
+        ) : (
+          <ol class="rows" role="list">
+            {rows.map((r, i) => (
+              <li class="row">
+                {variant === "steps" ? (
+                  <span class="num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                ) : (
+                  <Check className="tick" strokeWidth={2.25} aria-hidden="true" />
+                )}
+                <span class="min-w-0">
+                  <span class="row-title">{r.title}</span>
+                  {r.body && <span class="row-body">{r.body}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </div>
+  {caption && <figcaption class="caption mt-6 text-sm text-ink-2">{caption}</figcaption>}
+</figure>
+
+<style>
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    perspective: 1700px;
+    padding-block: 1rem;
+  }
+  .sheet {
+    width: min(100%, 34rem);
+    padding: 1.75rem 2rem 1.5rem;
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-object);
+    transform: rotateY(-16deg) rotateX(8deg) rotateZ(-1.5deg);
+  }
+  .sheet-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--color-gold-ink);
+  }
+  .row :global(.tick) {
+    width: 1.25rem;
+    height: 1.25rem;
+    align-self: center;
+    color: var(--color-signal);
+  }
+  .row-title {
+    display: block;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .row-body {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-ink-2);
+  }
+
+  /* The file: ink paper, the text as it is served. */
+  .file {
+    background: var(--color-ink);
+    color: var(--deep-foreground);
+    transform: rotateY(-18deg) rotateX(9deg) rotateZ(1.5deg);
+  }
+  .file .sheet-title {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--deep-rule);
+    color: var(--deep-muted);
+    font-size: 1rem;
+  }
+  .file-body {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .caption {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 64rem) {
+    .sheet {
+      padding: 1.25rem 1.25rem 1rem;
+      transform: rotateY(-8deg) rotateX(5deg) rotateZ(-1deg);
+    }
+    .file {
+      transform: rotateY(-8deg) rotateX(5deg) rotateZ(1deg);
+    }
+  }
+  /* On phones the rows keep their titles only, so the sheet stays a glance. */
+  @media (max-width: 40rem) {
+    .row-body {
+      display: none;
+    }
+  }
+</style>

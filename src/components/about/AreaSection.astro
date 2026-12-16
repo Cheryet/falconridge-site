@@ -1,0 +1,38 @@
+---
+/**
+ * Where Corbin works: the head, the towns as a plain list and the area note on five columns,
+ * the shared AreaMapCard, flat (real roads, towns by their coordinates) on seven. The list itself is still marked confirm in config.
+ */
+import Tbd from "@/components/Tbd.astro";
+import AreaMapCard from "@/components/sections/AreaMapCard.astro";
+import { site } from "@/config/site";
+import { area } from "@/content/about";
+
+const towns = site.areaServed.filter((t) => t !== "Southern Alberta");
+---
+
+<section class="section-l border-t border-rule bg-card" aria-labelledby="area-heading">
+  <div class="container-page grid-12 items-center gap-y-12" data-reveal-group>
+    <div class="col-span-12 lg:col-span-5">
+      <h2 id="area-heading" class="max-w-[12ch]">{area.heading}</h2>
+      <p class="lead mt-5 text-ink-2">{area.lead}</p>
+      <ul class="mt-8 grid grid-cols-2 gap-x-8 border-t border-ink" role="list">
+        {towns.map((t) => <li class="border-b border-rule py-3 text-[0.9375rem] font-semibold">{t}</li>)}
+      </ul>
+      <p class="mt-4 text-sm"><Tbd>confirm service area list</Tbd></p>
+      <p class="mt-6 max-w-[48ch] text-[1.0625rem] leading-7">{area.note}</p>
+    </div>
+    <div class="col-span-12 lg:col-span-7">
+      <AreaMapCard variant="flat" />
+    </div>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

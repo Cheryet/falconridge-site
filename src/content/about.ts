@@ -1,0 +1,90 @@
+/**
+ * Copy for /about. First person from Corbin.
+ * Only confirmed facts are stated: Corbin is a software developer, owner and sole developer of
+ * Falcon Ridge Media, based in Lethbridge, builds and grows websites for local businesses, and
+ * built the Hansen’s Excavating site. Everything else is a { tbd } prompt for Corbin to fill.
+ */
+
+/** A run of text: plain string, a visible TBD prompt, or a link. */
+export type Segment = string | { tbd: string } | { text: string; href: string };
+export type RichParagraph = Segment[];
+
+export const meta = {
+  title: "About Falcon Ridge Media | Lethbridge web developer",
+  description:
+    "Meet Corbin, a Lethbridge software developer behind Falcon Ridge Media. Websites for local businesses, with honest pricing, quick replies and no lock-in.",
+};
+
+export const hero = {
+  title: "A local developer for local businesses",
+  lead: "Falcon Ridge Media is me, Corbin, a software developer in Lethbridge.",
+};
+
+export const story = {
+  heading: "Who you'll be working with",
+  greeting: "Hi, I'm Corbin.",
+  paragraphs: [
+    [
+      "I run Falcon Ridge Media on my own. The person you talk to on the first call is the person who designs, builds and looks after your site.",
+    ],
+    ["I've been writing software for ", { tbd: "years of experience" }, ". Before this, I ", { tbd: "background: where Corbin has worked or what he has built" }, "."],
+    [
+      "I started Falcon Ridge Media because ",
+      { tbd: "why Corbin started the business, in his words" },
+      ".",
+    ],
+    [
+      "My first client project was the website for ",
+      { text: "Hansen’s Excavating", href: "/work/hansens-excavating" },
+      ". It's the work I want to keep doing: a clear, fast site that makes the phone ring.",
+    ],
+    [
+      "If you're near Lethbridge, we can meet in person. Farther out, a phone or video call works just as well.",
+    ],
+  ] satisfies RichParagraph[],
+  signature: { name: "Corbin", role: "Owner and developer, Falcon Ridge Media" },
+  photoAlt: "Corbin, owner of Falcon Ridge Media",
+};
+
+export const name = {
+  heading: "Why “Falcon Ridge”",
+  paragraphs: [
+    [{ tbd: "the meaning or story behind the name Falcon Ridge, in Corbin's words" }],
+    [
+      "The falcon in the logo, and the open prairie and big sky around Lethbridge, are the idea we build the look around. Calm, local and clear-sighted, which is how I want working with me to feel.",
+    ],
+  ] satisfies RichParagraph[],
+};
+
+export const values = {
+  heading: "What you can count on",
+  lead: "Three commitments I make to every client, big or small.",
+  items: [
+    {
+      icon: "receipt",
+      title: "Honest pricing",
+      body: "You get a clear price in writing before any work starts. No surprise invoices, and no paying for things you don't need.",
+    },
+    {
+      icon: "message",
+      title: "Fast responses",
+      body: "You deal with me directly, not a ticket queue. Emails and calls get a reply quickly, in plain language.",
+    },
+    {
+      icon: "unlock",
+      title: "No lock-in",
+      body: "Your domain, your content and your website belong to you. If you ever want to move on, I'll help you take everything with you.",
+    },
+  ],
+};
+
+export const area = {
+  heading: "Where I work",
+  lead: "I'm based in Lethbridge and work with businesses across southern Alberta, including:",
+  note: "Not on the list? Get in touch anyway. Most of the work happens online, so distance is rarely a problem.",
+};
+
+export const cta = {
+  title: "Let's talk about your website",
+  lead: "Start with a free, plain-language review of your current site, or book a call and tell me what you need. No obligation.",
+};

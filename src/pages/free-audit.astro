@@ -1,0 +1,178 @@
+---
+/**
+ * /free-audit: the landing page linked from local outreach emails. Must stand on its own. The form is the page's object.
+ * Sections: the light hero, its object a review sheet built from the page's own four checks (what the audit covers,
+ * no scores, no client); a Split (head block and two facts on five columns, the form on seven);
+ * Rows for what we look at, with the honest no-website note as the closing row; the three steps on the StepLine
+ * (a real ordered list); the audit FAQ; the deep close pointing to /contact, with the form as the secondary.
+ * Layout reference (structure only): https://21st.dev/community/sites?site=buttondown.com&section=05-section
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import StepLine from "@/components/sections/StepLine.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import Tbd from "@/components/Tbd.astro";
+import AuditForm from "@/components/forms/AuditForm";
+import { Gauge, Smartphone, MapPin, MessageSquareText } from "lucide-react";
+import { site } from "@/config/site";
+import { faqPage } from "@/lib/schema";
+import {
+  auditMeta,
+  auditHero,
+  auditForm,
+  auditChecks,
+  auditNoSite,
+  auditSteps,
+  auditFaq,
+  auditClosing,
+} from "@/content/free-audit";
+
+const endpoint: string | undefined = import.meta.env.PUBLIC_FORM_ENDPOINT_AUDIT || undefined;
+
+const checkIcons = { gauge: Gauge, smartphone: Smartphone, "map-pin": MapPin, "message-square-text": MessageSquareText };
+/** The first clause of each check, for the hero sheet: "Your Google Business Profile", not the whole row. */
+const firstClause = (text: string) => text.split(/(?<=[.:])\s/)[0].replace(/[.:]$/, "");
+const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text-ink-2";
+---
+
+<BaseLayout title={auditMeta.title} description={auditMeta.description} schema={[faqPage(auditFaq)]}>
+  <PageHero title={auditHero.title} lead={auditHero.lead} primary={{ label: auditForm.submitLabel, href: "#request" }}>
+    <figure slot="object" class="m-0 min-w-0">
+      <div class="sheet-stage">
+        <div class="sheet rounded-xl bg-card px-7 py-7 sm:px-10 sm:py-9">
+          <p class="font-display text-2xl font-extrabold tracking-[-0.015em] text-ink sm:text-[1.75rem]">Your website review</p>
+          <p class="mt-2 text-[0.9375rem] text-ink-2">Written in plain language, sent by email.</p>
+          <ul class="mt-6 border-t border-ink" role="list">
+            {
+              auditChecks.items.map((item) => {
+                const Icon = checkIcons[item.icon];
+                return (
+                  <li class="flex items-start gap-4 border-b border-rule py-3.5">
+                    <Icon className="mt-0.5 size-5 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden="true" />
+                    <span class="min-w-0">
+                      <span class="block font-semibold text-ink">{item.title}</span>
+                      <span class="mt-0.5 block text-sm leading-6 text-ink-2">{firstClause(item.body)}</span>
+                    </span>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+      </div>
+      <figcaption class="mt-8 text-center text-sm text-ink-2 lg:mt-10">The four things every audit covers.</figcaption>
+    </figure>
+  </PageHero>
+
+  <section id="request" class="section-l scroll-mt-24" aria-labelledby="audit-form-title">
+    <div class="container-page grid-12 gap-y-14">
+      <div class="col-span-12 lg:col-span-5 lg:pr-8">
+        <h2 id="audit-form-title" class="max-w-[12ch]">{auditForm.heading}</h2>
+        <p class="lead mt-5 max-w-[40ch] text-ink-2">{auditForm.intro}</p>
+
+        <dl class="mt-12 border-t border-ink">
+          <div class="border-b border-rule py-6">
+            <dt class={factTitle}>The audit is</dt>
+            <dd class="mt-3">
+              <ul class="flex flex-wrap gap-x-8 gap-y-2" role="list">
+                {auditHero.reassurance.map((r) => <li class="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{r}</li>)}
+              </ul>
+            </dd>
+          </div>
+          <div class="border-b border-rule py-6">
+            <dt class={factTitle}>When you’ll hear back</dt>
+            <dd class="mt-3 max-w-[44ch] text-[1.0625rem] text-ink">
+              We’ll confirm we’ve got your request {site.responseTime}. Your written review follows within <Tbd>audit turnaround time</Tbd>.
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="col-span-12 border-t border-ink pt-10 lg:col-span-7 lg:pt-12">
+        <AuditForm
+          client:visible
+          endpoint={endpoint}
+          submitLabel={auditForm.submitLabel}
+          successTitle={auditForm.successTitle}
+          successBody={auditForm.successBody}
+          privacyNote={auditForm.privacyNote}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-l border-t border-rule bg-card" aria-labelledby="audit-checks-title">
+    <div class="container-page">
+      <h2 id="audit-checks-title" class="max-w-[14ch]">{auditChecks.heading}</h2>
+      <p class="lead mt-5 text-ink-2">{auditChecks.lead}</p>
+      <ul class="mt-12 border-t border-ink" role="list">
+        {
+          auditChecks.items.map((item) => {
+            const Icon = checkIcons[item.icon];
+            return (
+              <li class="grid-12 min-h-24 items-baseline gap-y-2 border-b border-rule py-7">
+                <h3 class="col-span-12 flex items-center gap-4 text-xl md:col-span-5">
+                  <Icon className="size-6 shrink-0 text-ink-2" strokeWidth={1.75} aria-hidden="true" />
+                  {item.title}
+                </h3>
+                <p class="col-span-12 max-w-[60ch] pl-10 text-[1.0625rem] leading-7 text-ink-2 md:col-span-7 md:pl-0">{item.body}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <div class="grid-12 mt-10 gap-y-2 rounded-lg bg-paper-3 px-6 py-8 sm:px-8">
+        <h3 class="col-span-12 text-xl md:col-span-5">{auditNoSite.heading}</h3>
+        <p class="col-span-12 max-w-[60ch] text-[1.0625rem] leading-7 text-ink md:col-span-7">{auditNoSite.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="audit-steps-title">
+    <div class="container-page">
+      <h2 id="audit-steps-title" class="max-w-[14ch]">{auditSteps.heading}</h2>
+      <StepLine steps={auditSteps.items} class="mt-12" />
+    </div>
+  </section>
+
+  <FAQ items={auditFaq} title="Common questions" class="border-t border-rule bg-card" />
+
+  <CTABand
+    title={auditClosing.heading}
+    lead={auditClosing.body}
+    primary={{ label: auditClosing.linkLabel, href: "/contact" }}
+    secondary={{ label: auditForm.submitLabel, href: "#request" }}
+  />
+</BaseLayout>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  a:active {
+    opacity: 0.85;
+  }
+  /* The review sheet set on the table like the other hero objects. */
+  .sheet-stage {
+    perspective: 1700px;
+  }
+  .sheet {
+    max-width: 34rem;
+    margin-inline: auto;
+    box-shadow: var(--shadow-object);
+    transform: rotateY(-12deg) rotateX(6deg);
+  }
+  @media (max-width: 64rem) {
+    .sheet {
+      transform: rotateY(-6deg) rotateX(4deg);
+    }
+  }
+</style>

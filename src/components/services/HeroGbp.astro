@@ -1,0 +1,419 @@
+---
+/**
+ * The Google Business Profile hero object: an EXAMPLE profile for a fictional Lethbridge trade, laid out the way a
+ * complete profile reads in search (photos and map, name and category, the four actions, hours, service area,
+ * services, an update), drawn in our own tokens and fonts. It is labelled "Example" on the card and in the caption.
+ * No stars, no rating, no reviews: we never show results we can't back. Set in perspective like AreaMapCard, with a
+ * small card in front; the map tile is a crop of the same OpenStreetMap geometry (src/data/area-map.ts, ODbL).
+ * Nothing here is a control: the action chips are spans, and the whole panel is one image to assistive tech.
+ */
+import { Bookmark, CircleCheck, Clock, Droplets, Flame, Globe, MapPin, Navigation, Phone, Wrench } from "lucide-react";
+import { areaMap, mapX, mapY } from "@/data/area-map";
+import { townCoords } from "@/config/site";
+
+const example = {
+  name: "Coulee Plumbing & Heating",
+  category: "Plumber in Lethbridge, Alberta",
+  open: "Open",
+  closes: "Closes 5 pm",
+  area: "Serves Lethbridge and nearby",
+  services: ["Drain cleaning", "Water heaters", "Furnace repair", "Emergency calls"],
+  update: { body: "Furnace tune-ups are booking now for the fall. Call or book online.", when: "1 week ago" },
+};
+const actions = [
+  { label: "Call", Icon: Phone },
+  { label: "Directions", Icon: Navigation },
+  { label: "Website", Icon: Globe },
+  { label: "Save", Icon: Bookmark },
+];
+
+// A crop of the service-area map around Lethbridge: keep only the subpaths that touch the box.
+const home = townCoords.Lethbridge;
+const cx = mapX(home.lng);
+const cy = mapY(home.lat);
+const box = { x: cx - 30, y: cy - 22, w: 60, h: 44 };
+const crop = (d: string) =>
+  d
+    .split(/(?=M)/)
+    .filter((sub) => {
+      const nums = sub.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        const x = nums[i];
+        const y = nums[i + 1];
+        if (x >= box.x - 4 && x <= box.x + box.w + 4 && y >= box.y - 4 && y <= box.y + box.h + 4) return true;
+      }
+      return false;
+    })
+    .join("");
+const streets = crop(areaMap.streets);
+const rivers = crop(areaMap.rivers);
+const highways = crop(areaMap.highways);
+// The example business sits a little north-east of centre; it is not a real address.
+const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `${(((cy - 5 - box.y) / box.h) * 100).toFixed(1)}%` };
+---
+
+<figure class="m-0 min-w-0">
+  <div class="stage">
+    <div
+      class="tilt"
+      role="img"
+      aria-label={`An example Google Business Profile for a fictional Lethbridge plumber, ${example.name}: photos and a map, hours, the Call, Directions, Website and Save actions, the service area, a list of services and a recent update. No reviews are shown.`}
+    >
+      <div class="panel">
+        <div class="media" aria-hidden="true">
+          <span class="ph ph-a"><Wrench size={30} strokeWidth={1.5} /></span>
+          <span class="ph ph-b"><Flame size={20} strokeWidth={1.5} /></span>
+          <span class="ph ph-c"><Droplets size={20} strokeWidth={1.5} /></span>
+          <span class="map">
+            <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} preserveAspectRatio="xMidYMid slice">
+              <rect x={box.x} y={box.y} width={box.w} height={box.h} class="land" />
+              <path d={rivers} class="river" />
+              <path d={streets} class="street" />
+              <path d={highways} class="road-edge" />
+              <path d={highways} class="road" />
+            </svg>
+            <span class="pin" style={`left: ${pin.left}; top: ${pin.top}`}>
+              <svg viewBox="0 0 32 42" width="22" height="29">
+                <path d="M16 1C8 1 2 7 2 14.6 2 25 16 39 16 39s14-14 14-24.4C30 7 24 1 16 1Z" class="pin-body" />
+                <circle cx="16" cy="14.5" r="5.5" class="pin-dot" />
+              </svg>
+            </span>
+          </span>
+        </div>
+
+        <div class="body" aria-hidden="true">
+          <div class="flex items-start justify-between gap-3">
+            <span class="min-w-0">
+              <span class="name">{example.name}</span>
+              <span class="mt-1 block text-sm text-ink-2">{example.category}</span>
+            </span>
+            <span class="tag">Example</span>
+          </div>
+
+          <span class="actions">
+            {
+              actions.map(({ label, Icon }) => (
+                <span class="action">
+                  <span class="action-icon">
+                    <Icon size={16} strokeWidth={1.75} />
+                  </span>
+                  {label}
+                </span>
+              ))
+            }
+          </span>
+
+          <span class="facts">
+            <span class="fact">
+              <Clock size={16} strokeWidth={1.75} className="fact-icon" />
+              <span><span class="font-semibold text-success">{example.open}</span><span class="ml-2">{example.closes}</span></span>
+            </span>
+            <span class="fact">
+              <MapPin size={16} strokeWidth={1.75} className="fact-icon" />
+              <span>{example.area}</span>
+            </span>
+          </span>
+
+          <span class="block border-t border-rule pt-3">
+            <span class="sub">Services</span>
+            <span class="chips">{example.services.map((s) => <span class="chip">{s}</span>)}</span>
+          </span>
+
+          <span class="block border-t border-rule pt-3">
+            <span class="sub">Updates</span>
+            <span class="post">
+              <span class="post-thumb"><Flame size={18} strokeWidth={1.5} /></span>
+              <span class="min-w-0">
+                <span class="block text-sm text-ink">{example.update.body}</span>
+                <span class="mt-1 block text-xs text-ink-2">{example.update.when}</span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="note bg-card" aria-hidden="true">
+        <CircleCheck size={20} strokeWidth={1.75} className="shrink-0 text-gold-ink" />
+        <span class="min-w-0">
+          <span class="block font-display text-base leading-snug font-bold text-ink">Complete profile</span>
+          <span class="block text-sm text-ink-2">Hours, photos, services and posts</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <figcaption class="caption mt-8 text-sm text-ink-2">An example profile, filled in the way we’d set up yours. The business is made up.</figcaption>
+</figure>
+
+<style>
+  .stage {
+    perspective: 1800px;
+    padding-block: 2rem 0.5rem;
+  }
+  .tilt {
+    position: relative;
+    max-width: 27rem;
+    margin-inline: auto;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg) rotateX(6deg) rotateZ(0.5deg);
+    transform-origin: left center;
+  }
+  .panel {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-card, var(--color-paper));
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+  }
+  .media {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 1.5fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+    height: 6.5rem;
+  }
+  .ph {
+    display: grid;
+    place-items: center;
+  }
+  .ph-a {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    background: var(--color-field);
+    color: var(--color-gold);
+  }
+  .ph-b {
+    grid-column: 2;
+    grid-row: 1;
+    background: var(--color-paper-3);
+    color: var(--color-ink-2);
+  }
+  .ph-c {
+    grid-column: 2;
+    grid-row: 2;
+    background: var(--color-map-water);
+    color: var(--color-ink);
+  }
+  .map {
+    position: relative;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    overflow: hidden;
+    background: var(--color-map-land);
+  }
+  .map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .land {
+    fill: var(--color-map-land);
+  }
+  .river,
+  .street,
+  .road,
+  .road-edge {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .river {
+    stroke: var(--color-map-river);
+    stroke-width: 2.5;
+  }
+  .street {
+    stroke: var(--color-map-street);
+    stroke-width: 1;
+  }
+  .road-edge {
+    stroke: var(--color-map-road-edge);
+    stroke-width: 4.5;
+  }
+  .road {
+    stroke: var(--color-map-road);
+    stroke-width: 2.75;
+  }
+  .map .pin {
+    position: absolute;
+    width: 22px;
+    height: 29px;
+    translate: -50% -93%;
+  }
+  .pin svg {
+    position: static;
+    overflow: visible;
+  }
+  .pin-body {
+    fill: var(--color-field);
+    stroke: var(--color-paper);
+    stroke-width: 2;
+  }
+  .pin-dot {
+    fill: var(--color-gold);
+  }
+  .body {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.875rem 1.125rem 1rem;
+  }
+  .name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+  .tag {
+    flex-shrink: 0;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-gold-ink);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-gold-ink);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .action {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-link);
+  }
+  .action-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    color: var(--color-link);
+  }
+  .facts {
+    display: grid;
+    gap: 0.375rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .fact :global(.fact-icon) {
+    flex-shrink: 0;
+    color: var(--color-ink-2);
+  }
+  .sub {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .chip {
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    color: var(--color-ink);
+  }
+  .post {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .post-thumb {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-paper-3);
+    color: var(--color-ink-2);
+  }
+  .note {
+    position: absolute;
+    left: -1.5rem;
+    top: -1.75rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    width: min(18.5rem, 75%);
+    padding: 0.875rem 1rem;
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+    transform: translateZ(70px);
+  }
+  .caption {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  /* First view (motion.css, motion-first): on desktop the panel starts nearly flat and eases into its tilt, the note a
+     beat behind, as AreaMapCard does. Transform only. */
+  @media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) .tilt {
+      animation: frm-settle-gbp var(--dur-settle) var(--ease-out) backwards;
+    }
+    :global(.motion-first) .note {
+      animation: frm-settle-gbp-note var(--dur-settle) var(--ease-out) 140ms backwards;
+    }
+  }
+  @keyframes frm-settle-gbp {
+    from {
+      transform: rotateY(-3deg) rotateX(1deg) rotateZ(0deg);
+    }
+  }
+  @keyframes frm-settle-gbp-note {
+    from {
+      transform: translateZ(30px) translateY(10px);
+    }
+  }
+  @media (max-width: 64rem) {
+    .tilt {
+      transform: rotateY(-8deg) rotateX(4deg);
+    }
+    .note {
+      left: 0.75rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .tilt {
+      transform: none;
+    }
+    .stage {
+      padding-block: 0;
+    }
+    .media {
+      height: 7.5rem;
+    }
+    .note {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      margin: 0.75rem 0 0;
+      transform: none;
+    }
+  }
+</style>

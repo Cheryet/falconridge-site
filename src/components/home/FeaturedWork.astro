@@ -1,0 +1,58 @@
+---
+/**
+ * The work, opened as a case: the facts and the Hansen's Excavating site on a phone, held together as one centred unit
+ * on desktop (a fixed gap, not columns, so the two read as one thing at every width).
+ * The desktop capture leads the hero, so this section shows where most customers meet it: a phone. No results or quotes: none are confirmed yet.
+ */
+import { Image } from "astro:assets";
+import ButtonLink from "@/components/ButtonLink.astro";
+import { featuredWork } from "@/content/home";
+import { hansens } from "@/config/site";
+import hansensMobile from "@/assets/work/hansens-mobile.png";
+---
+
+<section class="section-l" aria-labelledby="work-title">
+  <div class="container-page work grid-12 items-center gap-y-10" data-reveal-group>
+    <div class="col-span-12 lg:max-w-[34rem]">
+      <h2 id="work-title" class="max-w-[12ch]">{featuredWork.title}</h2>
+      <p class="mt-5 text-base font-semibold text-ink-2">{featuredWork.industry}</p>
+      <p class="mt-5 max-w-[40ch] text-[1.0625rem] leading-7">{featuredWork.summary}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={hansens.href} class="text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
+          {featuredWork.linkLabel}
+        </a>
+        <ButtonLink href="/work" variant="outline">{featuredWork.allWorkLabel}</ButtonLink>
+      </div>
+    </div>
+    <figure class="col-span-12 m-0 justify-self-center sm:col-span-6 sm:col-start-4">
+      <div data-slot="work-phone" data-kind="product" data-alt="The Hansen's Excavating site on a phone" class="mx-auto aspect-[780/1558] w-[17rem] rounded-[1.75rem] lg:w-[19rem]">
+        <Image
+          src={hansensMobile}
+          alt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
+          widths={[304, 608]}
+          sizes="304px"
+          format="webp"
+          class="rounded-[1.75rem]"
+        />
+      </div>
+      <figcaption class="mx-auto mt-4 max-w-[19rem] text-sm text-ink-2">The same site on a phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* Desktop: text and phone side by side with one fixed gap, centred in the container. */
+  @media (min-width: 64rem) {
+    .work {
+      display: flex;
+      justify-content: center;
+      gap: clamp(4rem, 6vw, 7rem);
+    }
+  }
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

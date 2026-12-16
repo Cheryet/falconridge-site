@@ -1,0 +1,146 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import ProblemSection from "@/components/services/ProblemSection.astro";
+import SignalList from "@/components/services/SignalList.astro";
+import IncludedList from "@/components/services/IncludedList.astro";
+import ProcessSteps from "@/components/services/ProcessSteps.astro";
+import AudienceFit from "@/components/services/AudienceFit.astro";
+import PricingHint from "@/components/services/PricingHint.astro";
+import RelatedServices from "@/components/services/RelatedServices.astro";
+import HeroScreens from "@/components/sections/HeroScreens.astro";
+import HeroSheet from "@/components/services/HeroSheet.astro";
+import HeroMap from "@/components/services/HeroMap.astro";
+import HeroGbp from "@/components/services/HeroGbp.astro";
+import HeroAutomation from "@/components/services/HeroAutomation.astro";
+import { services, site, primaryCta, secondaryCta, type Service } from "@/config/site";
+import hansensMobile from "@/assets/work/hansens-mobile.png";
+import hansensServices from "@/assets/work/hansens-services.png";
+import { service as serviceSchema, faqPage, type Crumb } from "@/lib/schema";
+import { serviceContent, type ServiceContent } from "@/content/services";
+
+export const getStaticPaths = (() =>
+  services.map((s) => {
+    const content = serviceContent[s.slug];
+    if (!content) throw new Error(`Missing copy in src/content/services.ts for service "${s.slug}"`);
+    return { params: { slug: s.slug }, props: { service: s, content } };
+  })) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+  content: ServiceContent;
+}
+const { service, content: c } = Astro.props;
+
+/**
+ * Compositions per page, so neighbouring service pages (in menu order) never share a skeleton:
+ * the two build services show the real Hansen's site as proof; the others set their own content large.
+ */
+type Layout = { problem: "desktop" | "phone" | "rows" | "columns"; process: "side" | "wide" };
+const layouts: Record<string, Layout> = {
+  "web-design": { problem: "desktop", process: "side" },
+  "website-redesign": { problem: "phone", process: "wide" },
+  "hosting-maintenance": { problem: "columns", process: "side" },
+  "google-business-profile": { problem: "rows", process: "wide" },
+  "local-seo": { problem: "columns", process: "side" },
+  "ai-search-visibility": { problem: "rows", process: "side" },
+  "business-automations": { problem: "columns", process: "wide" },
+};
+const layout = layouts[service.slug] ?? { problem: "rows", process: "side" };
+
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: service.shortTitle, href: service.href },
+];
+// "Website design" reads "website design" mid-sentence; names and acronyms (Google, AI) keep their capitals.
+const name = service.shortTitle;
+const inSentence = /^[A-Z][a-z]/.test(name) && !name.startsWith("Google") ? name[0].toLowerCase() + name.slice(1) : name;
+/**
+ * The hero object per page. Hansen's (design, build and hosting setup of a new site) is honest proof only for web design
+ * and hosting; the other pages show their own content: the redesign's steps, the parts of a Google listing we fill in,
+ * the towns local SEO is about, and this site's own /llms.txt.
+ */
+const hero = service.slug;
+// The first lines of /llms.txt exactly as src/pages/llms.txt.ts writes them, up to the third service.
+const llmsLines = [
+  `# ${site.name}`,
+  "",
+  `> ${site.description}`,
+  "",
+  "## Services",
+  "",
+  ...services.slice(0, 3).map((s) => `- [${s.title}](${site.url}${s.href}): ${s.summary}`),
+];
+const schema = [serviceSchema(service, { description: c.schemaDescription }), faqPage(c.faqs)];
+---
+
+<BaseLayout title={c.metaTitle} description={c.metaDescription} breadcrumbs={crumbs} schema={schema}>
+  <PageHero title={service.title} lead={c.heroLead} breadcrumbs={crumbs} primary={primaryCta} secondary={secondaryCta}>
+    {
+      hero === "web-design" && (
+        <HeroScreens
+          slot="object"
+          desktop={hansensServices}
+          desktopAlt="The services section of the Hansen’s Excavating website, with its excavation services shown as cards"
+          phone={hansensMobile}
+          phoneAlt="The Hansen’s Excavating home page on a phone"
+          caption="Hansen’s Excavating in Taber, a site we designed and built."
+        />
+      )
+    }
+    {
+      hero === "hosting-maintenance" && (
+        <HeroScreens
+          slot="object"
+          phone={hansensMobile}
+          phoneAlt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
+          caption="Hansen’s Excavating, a site we built and set up hosting for."
+        />
+      )
+    }
+    {hero === "website-redesign" && <HeroSheet slot="object" variant="steps" title={c.process.title} rows={c.process.steps} caption="The six steps of a redesign, from this page." />}
+    {hero === "google-business-profile" && <HeroGbp slot="object" />}
+    {hero === "local-seo" && <HeroMap slot="object" />}
+    {hero === "business-automations" && <HeroAutomation slot="object" />}
+    {hero === "ai-search-visibility" && <HeroSheet slot="object" variant="file" title="falconridgemedia.ca/llms.txt" lines={llmsLines} caption="The start of this site’s own llms.txt, the plain summary AI assistants can read." />}
+  </PageHero>
+
+  <ProblemSection title={c.problem.title} lead={c.problem.lead} points={c.problem.points} variant={layout.problem} />
+
+  {
+    c.deepDive && (
+      <SignalList
+        title={c.deepDive.title}
+        lead={c.deepDive.lead}
+        points={c.deepDive.points}
+        caveat={c.deepDive.caveat}
+        class="border-y border-rule bg-card"
+      />
+    )
+  }
+
+  <IncludedList title={c.included.title} lead={c.included.lead} items={c.included.items} class={c.deepDive ? undefined : "border-y border-rule bg-card"} />
+
+  <ProcessSteps title={c.process.title} lead={c.process.lead} steps={c.process.steps} variant={layout.process} class={c.deepDive ? "border-t border-rule" : undefined} />
+
+  <AudienceFit
+    title={c.audience.title}
+    lead={c.audience.lead}
+    goodFit={c.audience.goodFit}
+    notFit={c.audience.notFit}
+    variant={layout.process === "wide" ? "side" : "top"}
+    class="border-y border-rule bg-card"
+  />
+
+  <FAQ items={c.faqs} title={`Questions about ${inSentence}`} />
+
+  <PricingHint title={c.pricing.title} body={c.pricing.body} href={c.pricing.href} />
+
+  <RelatedServices slugs={c.related} />
+
+  <CTABand title={c.cta.title} lead={c.cta.lead} />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+/** Renders an array of text segments (see types.ts): plain text, links, TBD markers, the site email. */
+import Tbd from "@/components/Tbd.astro";
+import { site, isTBD } from "@/config/site";
+import type { Inline } from "./types";
+
+interface Props {
+  segments: Inline;
+}
+const { segments } = Astro.props;
+---
+
+{
+  segments.map((s) =>
+    typeof s === "string" ? (
+      s
+    ) : "tbd" in s ? (
+      <Tbd>{s.tbd}</Tbd>
+    ) : "email" in s ? (
+      isTBD(site.email) ? (
+        <Tbd>privacy contact email</Tbd>
+      ) : (
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      )
+    ) : s.external ? (
+      <a href={s.href} rel="noopener">
+        {s.text}
+      </a>
+    ) : (
+      <a href={s.href}>{s.text}</a>
+    ),
+  )
+}

@@ -1,0 +1,30 @@
+---
+/**
+ * A link styled as a button (zero JS). Use for every CTA that navigates.
+ * Variants come from the shadcn button so links and buttons match.
+ * Primary links (default, or its alias highlight) are navy with a gold base line (gold on navy surfaces), carry an
+ * arrow that slides 3px on hover, and roll their label on hover: the label renders twice, the second copy
+ * aria-hidden (content.css, .btn-roll; still under reduced motion). Pass arrow={false} for a compact one, like the header's.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type Variant = "default" | "outline" | "secondary" | "ghost" | "link" | "highlight";
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  variant?: Variant;
+  size?: "default" | "lg" | "xl";
+  arrow?: boolean;
+}
+
+const { href, variant = "default", size = "default", arrow, class: className, ...rest } = Astro.props;
+const primary = variant === "default" || variant === "highlight";
+const showArrow = arrow ?? primary;
+const label = primary ? await Astro.slots.render("default") : "";
+---
+
+<a href={href} data-slot="button" class={cn(buttonVariants({ variant, size }), className)} {...rest}
+  >{primary ? <span class="btn-roll"><span set:html={label} /><span aria-hidden="true" set:html={label} /></span> : <slot />}{showArrow && <ArrowRight aria-hidden="true" data-icon="inline-end" className="btn-arrow size-[18px]" strokeWidth={2.25} />}</a
+>

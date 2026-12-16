@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import PlanGroup from "@/components/pricing/PlanGroup.astro";
+import IncludedGrid from "@/components/pricing/IncludedGrid.astro";
+import PaymentTerms from "@/components/pricing/PaymentTerms.astro";
+import PlanStack from "@/components/pricing/PlanStack.astro";
+import { primaryCta } from "@/config/site";
+import { faqPage, type Crumb } from "@/lib/schema";
+import {
+  pricingPage as p,
+  buildPlans,
+  monthlyPlans,
+  automationPlans,
+  includedEverywhere,
+  paymentTerms,
+  pricingFaqs,
+} from "@/content/pricing";
+
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: "Pricing", href: "/pricing" },
+];
+// No Offer/price schema while prices are TBD.
+---
+
+<BaseLayout title={p.title} description={p.description} breadcrumbs={crumbs} schema={[faqPage(pricingFaqs)]}>
+  <PageHero title={p.hero.title} lead={p.hero.lead} breadcrumbs={crumbs} primary={primaryCta} secondary={p.hero.secondary}>
+    <PlanStack slot="object" plans={[...buildPlans, ...monthlyPlans]} caption="The four website packages, each a “starting at” price in CAD." />
+    <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+      <a href={`#${p.build.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.build.title}</a>
+      <a href={`#${p.monthly.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.monthly.title}</a>
+      <a href={`#${p.automations.id}`} class="py-1 font-semibold text-link underline underline-offset-4 hover:no-underline">{p.automations.title}</a>
+    </nav>
+  </PageHero>
+
+  <PlanGroup id={p.build.id} title={p.build.title} lead={p.build.lead} plans={buildPlans} note={p.hero.note} layout="side" class="section-l" />
+  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} layout="above" class="band border-y border-rule bg-paper-2" />
+  <PlanGroup
+    id={p.automations.id}
+    title={p.automations.title}
+    lead={p.automations.lead}
+    note={p.automations.note}
+    plans={automationPlans}
+    layout="above"
+    class="section-l"
+  />
+  <IncludedGrid title={p.included.title} lead={p.included.lead} items={includedEverywhere} class="section-l" />
+  <PaymentTerms title={p.terms.title} lead={p.terms.lead} terms={paymentTerms} class="section-l border-t border-rule bg-card" />
+
+  <FAQ items={pricingFaqs} title={p.faq.title} lead={p.faq.lead} class="border-t border-rule">
+    <p slot="aside" class="text-ink-2">
+      More answers on the <a href="/faq" class="text-link underline underline-offset-4 hover:no-underline">FAQ page</a>.
+    </p>
+  </FAQ>
+
+  <CTABand title={p.cta.title} lead={p.cta.lead} />
+</BaseLayout>

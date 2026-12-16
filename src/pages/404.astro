@@ -1,0 +1,57 @@
+---
+/** Not found page. noindex: the shared light PageHero (text over the route line) with the way home, then the useful ways back as rows. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import { primaryCta } from "@/config/site";
+import { ArrowRight } from "lucide-react";
+
+const links = [
+  { label: "Services", href: "/services", text: "Websites, hosting, Google listings, local and AI search." },
+  { label: "Contact", href: "/contact", text: "Ask a question or book a call with Corbin." },
+  { label: "Free website audit", href: primaryCta.href, text: "A plain-language review of your current site." },
+];
+---
+
+<BaseLayout
+  title="Page not found | Falcon Ridge Media"
+  description="Sorry, we couldn't find that page. Head back to the Falcon Ridge Media home page, our services, or get in touch."
+  noindex
+>
+  <PageHero
+    title="We couldn’t find that page"
+    lead="The link may be old, or the address may have a typo."
+    primary={{ label: "Back to the home page", href: "/" }}
+  />
+
+  <section class="section-l" aria-labelledby="ways-back-title">
+    <div class="container-page grid-12 gap-y-10">
+      <div class="col-span-12 lg:col-span-4">
+        <h2 id="ways-back-title" class="max-w-[12ch]">Places to pick up from</h2>
+      </div>
+      <ul class="col-span-12 border-t border-ink lg:col-span-8" role="list">
+        {
+          links.map((l) => (
+            <li class="border-b border-rule">
+              <a
+                href={l.href}
+                class="group grid min-h-[5.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto]"
+              >
+                <span class="col-start-1 row-start-1 font-heading text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
+                  {l.label}
+                </span>
+                <span class="col-span-2 col-start-1 row-start-2 mt-2 text-[0.9375rem] leading-6 text-ink-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0">
+                  {l.text}
+                </span>
+                <ArrowRight
+                  className="col-start-2 row-start-1 size-5 text-ink-2 transition-[color,transform] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none group-hover:text-ink sm:col-start-3"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

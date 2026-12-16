@@ -1,0 +1,54 @@
+---
+/**
+ * Services as hairline-separated rows: name, one-line summary, and an arrow right after the summary.
+ * The whole row links to the service page; on hover or focus it takes a paper-2 wash that bleeds 16px past
+ * the text (so the text stays on the rules' edge) and the arrow slides 4px.
+ * - size "default": Home, "Often paired with".
+ * - size "large": /services (ServiceGroup), the name at title size, like a studio's menu.
+ */
+import { ArrowRight } from "lucide-react";
+import type { Service } from "@/config/site";
+
+interface Props {
+  items: Service[];
+  /** Heading level for each service name. Defaults to h3. */
+  headingLevel?: "h3" | "h4";
+  size?: "default" | "large";
+  class?: string;
+}
+const { items, headingLevel: H = "h3", size = "default", class: className } = Astro.props;
+const large = size === "large";
+---
+
+<ul class:list={["border-t border-ink", className]} role="list">
+  {
+    items.map((s) => (
+      <li class="border-b border-rule">
+        <a
+          href={s.href}
+          class:list={[
+            "svc-row group -mx-4 grid items-center gap-x-8 rounded-md px-4",
+            large ? "gap-y-3 py-8 sm:grid-cols-2 lg:py-10" : "min-h-[5.5rem] gap-y-2 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
+          ]}
+        >
+          <H
+            class:list={[
+              "group-hover:underline",
+              large ? "text-[clamp(1.5rem,1.2vw+1rem,2.125rem)] leading-[1.1] font-extrabold tracking-[-0.02em] underline-offset-[0.14em]" : "text-xl underline-offset-4",
+            ]}
+          >
+            {s.shortTitle}
+          </H>
+          <span class="flex items-center justify-between gap-6">
+            <span class:list={["text-ink-2", large ? "max-w-[46ch] text-[1.0625rem] leading-7" : "text-[0.9375rem] leading-6"]}>{s.summary}</span>
+            <ArrowRight
+              className={`svc-arrow shrink-0 text-ink-2 ${large ? "size-6" : "size-5"}`}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

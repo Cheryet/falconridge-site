@@ -1,0 +1,32 @@
+---
+/** Full legal page: a short Banner hero with the draft facts, the document with its sticky contents, the contact close. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import DraftNotice from "./DraftNotice.astro";
+import LegalBody from "./LegalBody.astro";
+import type { LegalDocument } from "./types";
+import type { Crumb } from "@/lib/schema";
+
+interface Props {
+  doc: LegalDocument;
+}
+const { doc } = Astro.props;
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: doc.title, href: doc.path },
+];
+---
+
+<BaseLayout title={doc.metaTitle} description={doc.description} breadcrumbs={crumbs}>
+  <PageHero title={doc.title} breadcrumbs={crumbs}>
+    <DraftNotice />
+  </PageHero>
+  <LegalBody intro={doc.lead} sections={doc.sections} />
+  <CTABand
+    title={doc.cta.title}
+    lead={doc.cta.lead}
+    primary={{ label: "Contact us", href: "/contact" }}
+    secondary={{ label: "Get a free website audit", href: "/free-audit" }}
+  />
+</BaseLayout>

@@ -1,0 +1,397 @@
+---
+/**
+ * The business automations hero object: one example automation drawn as a node graph, set in perspective like
+ * AreaMapCard. A new email enquiry is sorted by type, a reply is drafted, the owner approves it (the one navy node),
+ * then it is sent and logged and the owner gets a text. The steps are a real ordered list, so the same text serves
+ * screen readers and both layouts:
+ * - wide canvas (container 35rem and up): nodes placed on a 1000 x 704 grid in cqw units, wires and arrowheads in an
+ *   SVG on the same grid; the sort step's list of branches is placed as pills under it.
+ * - narrow canvas (phones, and the narrower desktop columns): the same nodes stacked as a vertical flow with short
+ *   connectors, the branches listed inside the sort step.
+ * Motion (first view only, see motion.css): the canvas eases into its tilt on desktop, the nodes settle by transform,
+ * and the wires draw in along the flow once by stroke-dashoffset. Reduced motion or JS off: the finished graph.
+ * References (structure only, nothing copied): 21st "Flowchart" (shehryarali8709) for a top-down trigger with
+ * labelled branches on soft curves, and Baserow's "Workflow automation" section for node cards on one canvas.
+ */
+import { Mail, Split, PenLine, UserCheck, Send, MessageSquareText, Workflow, type LucideIcon } from "lucide-react";
+
+interface Props {
+  caption?: string;
+}
+const { caption = "An example of how a new email enquiry could be handled. You approve every reply." } = Astro.props;
+
+type Step = { icon: LucideIcon; title: string; detail: string; x: number; y: number; approve?: boolean; branches?: boolean };
+const steps: Step[] = [
+  { icon: Mail, title: "New email arrives", detail: "To your business inbox", x: 30, y: 16 },
+  { icon: Split, title: "Sort by type", detail: "What is the email about?", x: 530, y: 16, branches: true },
+  { icon: PenLine, title: "Draft a reply", detail: "In your words, saved as a draft", x: 30, y: 336 },
+  { icon: UserCheck, title: "You approve", detail: "Edit it, send it or set it aside", x: 530, y: 336, approve: true },
+  { icon: Send, title: "Send and log it", detail: "Lead added to your sheet", x: 30, y: 560 },
+  { icon: MessageSquareText, title: "Text you a summary", detail: "Who wrote and what about", x: 530, y: 560 },
+];
+const branches = [
+  { label: "Quote request", x: 250 },
+  { label: "Question", x: 520 },
+  { label: "Something else", x: 800, note: "Stays in your inbox" },
+];
+
+// Wires on the same 1000 x 704 grid; each ends at an arrowhead pointing right or down. `d` is the draw delay (ms).
+type Wire = { path: string; end: [number, number]; dir: "right" | "down"; d: number; quiet?: boolean };
+const wires: Wire[] = [
+  { path: "M470 80 H526", end: [530, 80], dir: "right", d: 140 },
+  { path: "M750 144 C750 184 250 174 250 210", end: [250, 214], dir: "down", d: 300 },
+  { path: "M750 144 C750 184 520 174 520 210", end: [520, 214], dir: "down", d: 340 },
+  { path: "M750 144 C750 184 800 174 800 210", end: [800, 214], dir: "down", d: 380, quiet: true },
+  { path: "M250 266 V332", end: [250, 336], dir: "down", d: 560 },
+  { path: "M520 266 C520 306 400 296 400 332", end: [400, 336], dir: "down", d: 600 },
+  { path: "M470 400 H526", end: [530, 400], dir: "right", d: 760 },
+  { path: "M750 464 C750 514 250 510 250 556", end: [250, 560], dir: "down", d: 900 },
+  { path: "M470 624 H526", end: [530, 624], dir: "right", d: 1060 },
+];
+const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
+  dir === "right" ? `M${x - 11} ${y - 8} L${x} ${y} L${x - 11} ${y + 8}` : `M${x - 8} ${y - 11} L${x} ${y} L${x + 8} ${y - 11}`;
+---
+
+<figure class="m-0 min-w-0">
+  <div class="stage">
+    <div class="tilt">
+      <div class="canvas bg-card">
+        <div class="head" aria-hidden="true">
+          <span class="flex items-center gap-2 font-display font-semibold text-ink">
+            <Workflow size={16} strokeWidth={1.75} className="text-gold-ink" />
+            New email enquiries
+          </span>
+          <span class="text-ink-2">Example</span>
+        </div>
+
+        <div class="graph">
+          <svg class="wires" viewBox="0 0 1000 704" aria-hidden="true">
+            {
+              wires.map((w) => (
+                <g class:list={["wire", { quiet: w.quiet }]} style={`--d: ${w.d}ms`}>
+                  <path d={w.path} pathLength="1" class="line" />
+                  <path d={arrow(w.end, w.dir)} class="tip" />
+                </g>
+              ))
+            }
+          </svg>
+
+          <ol class="flow" aria-label="Steps in the example automation">
+            {
+              steps.map((s, i) => (
+                <li class:list={["node", { approve: s.approve }]} style={`--x: ${s.x}; --y: ${s.y}; --i: ${i}`}>
+                  <span class="chip" aria-hidden="true">
+                    <s.icon strokeWidth={1.75} />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="title">{s.title}</span>
+                    <span class="detail">{s.detail}</span>
+                    {s.branches && (
+                      <ul class="branches" aria-label="Types">
+                        {branches.map((b) => (
+                          <li style={`--bx: ${b.x - s.x}; --by: ${214 - s.y}`}>
+                            {b.label}
+                            {b.note && (
+                              <span class="note text-ink-2">
+                                <span class="sep">: </span>
+                                {b.note.toLowerCase()}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  {caption && <figcaption class="caption mt-6 text-sm text-ink-2">{caption}</figcaption>}
+</figure>
+
+<style>
+  .stage {
+    perspective: 1800px;
+    padding-block: 1rem 0.5rem;
+  }
+  .tilt {
+    transform: rotateY(-14deg) rotateX(6deg) rotateZ(0.5deg);
+    transform-origin: left center;
+  }
+  .canvas {
+    container: flow / inline-size;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.125rem;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    font-size: var(--text-sm);
+  }
+
+  /* Narrow canvas: a vertical flow. */
+  .graph {
+    position: relative;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+  .wires {
+    display: none;
+  }
+  .flow {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.75rem;
+    background: var(--color-card, var(--color-paper));
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-card);
+  }
+  /* The connector into each step after the first: a short line and a chevron, centred on the icon. */
+  .node + .node::before {
+    content: "";
+    position: absolute;
+    left: calc(0.875rem + 1.25rem - 1px);
+    bottom: calc(100% + 3px);
+    width: 2px;
+    height: calc(1.75rem - 6px);
+    background: var(--color-ink-3);
+  }
+  .node + .node::after {
+    content: "";
+    position: absolute;
+    left: calc(0.875rem + 1.25rem - 6px);
+    bottom: calc(100% + 2px);
+    width: 12px;
+    height: 7px;
+    background: var(--color-ink-3);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .chip {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+  .chip :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-md);
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .detail {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+    color: var(--color-ink-2);
+  }
+  .branches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    color: var(--color-ink);
+  }
+  .branches li {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+  }
+  /* The one step that needs you: navy, with a gold chip. */
+  .node.approve {
+    background: var(--color-field);
+    box-shadow:
+      0 0 0 1px var(--color-field),
+      var(--shadow-card);
+  }
+  .approve .chip {
+    background: var(--color-gold);
+    color: var(--color-field);
+  }
+  .approve .title {
+    color: var(--deep-foreground);
+  }
+  .approve .detail {
+    color: var(--deep-muted);
+  }
+
+  /* Wide canvas: the graph. One grid unit is 0.1cqw of the canvas, so nodes, text and wires scale together. */
+  @container flow (width >= 35rem) {
+    .graph {
+      aspect-ratio: 1000 / 704;
+      padding: 0;
+    }
+    .wires {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .line,
+    .tip {
+      fill: none;
+      stroke: var(--color-ink-3);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .quiet .line,
+    .quiet .tip {
+      stroke: var(--color-rule);
+    }
+    .flow {
+      display: block;
+    }
+    .node {
+      position: absolute;
+      left: calc(var(--x) * 0.1cqw);
+      top: calc(var(--y) * 0.1cqw);
+      width: 44cqw;
+      height: 12.8cqw;
+      gap: 2cqw;
+      padding: 0 2.2cqw;
+      border-radius: 1.6cqw;
+    }
+    .node + .node::before,
+    .node + .node::after {
+      content: none;
+    }
+    .chip {
+      width: 5.6cqw;
+      height: 5.6cqw;
+      border-radius: 1.3cqw;
+    }
+    .chip :global(svg) {
+      width: 2.8cqw;
+      height: 2.8cqw;
+    }
+    .title {
+      font-size: 2.8cqw;
+    }
+    .detail {
+      margin-top: 0.3cqw;
+      font-size: 2.2cqw;
+    }
+    /* The branch list becomes the pills on the graph, placed from the sort step on the same grid. */
+    .branches {
+      margin: 0;
+    }
+    .branches li {
+      position: absolute;
+      left: calc(var(--bx) * 0.1cqw);
+      top: calc(var(--by) * 0.1cqw);
+      translate: -50% 0;
+      padding: 1.1cqw 2.2cqw;
+      font-size: 2.2cqw;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .note {
+      position: absolute;
+      top: calc(100% + 0.8cqw);
+      left: 50%;
+      translate: -50% 0;
+      font-size: 2.1cqw;
+    }
+    .sep {
+      display: none;
+    }
+  }
+
+  /* First view only (motion.css, motion-first). Desktop: the canvas eases into its tilt. Every width: the steps
+     settle in turn by transform. Wide canvas: each wire draws along the flow, its arrowhead arriving as it lands. */
+  @media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) .tilt {
+      animation: frm-settle-flow var(--dur-settle) var(--ease-out) backwards;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) .node {
+      animation: frm-node-settle var(--dur-long) var(--ease-out) calc(var(--i) * 150ms + 80ms) backwards;
+    }
+    @container flow (width >= 35rem) {
+      :global(.motion-first) .line {
+        stroke-dasharray: 1 1;
+        animation: frm-wire-draw var(--dur-long) var(--ease-out) var(--d) backwards;
+      }
+      :global(.motion-first) .tip {
+        animation: frm-tip-in var(--dur-micro) var(--ease-out) calc(var(--d) + 260ms) backwards;
+      }
+    }
+  }
+  @keyframes frm-settle-flow {
+    from {
+      transform: rotateY(-3deg) rotateX(1deg) rotateZ(0deg);
+    }
+  }
+  @keyframes frm-node-settle {
+    from {
+      transform: translateY(10px);
+    }
+  }
+  @keyframes frm-wire-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes frm-tip-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .caption {
+    max-width: 34rem;
+  }
+  @media (max-width: 64rem) {
+    .tilt {
+      transform: rotateY(-8deg) rotateX(4deg);
+    }
+  }
+  @media (max-width: 40rem) {
+    .tilt {
+      transform: none;
+    }
+    .stage {
+      padding-block: 0;
+    }
+  }
+</style>

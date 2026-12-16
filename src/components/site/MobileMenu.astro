@@ -1,0 +1,128 @@
+---
+/**
+ * Mobile menu (under 64rem): a menu button and a full-screen modal <dialog>, no React.
+ * showModal() gives the focus trap (the page behind goes inert), Escape to close and focus back on the menu button;
+ * `html:has(dialog[open])` locks the page scroll (iOS included). Opens with invoker commands (command/commandfor),
+ * with a small script fallback for browsers that lack them. Styles in src/styles/nav.css.
+ */
+import { isTBD, site, type NavItem } from "@/config/site";
+import ButtonLink from "@/components/ButtonLink.astro";
+
+interface Props {
+  items: NavItem[];
+  cta: { label: string; href: string };
+  path: string;
+}
+
+const { items, cta, path } = Astro.props;
+const rows: NavItem[] = [{ label: "Home", href: "/" }, ...items];
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+const showPhone = !isTBD(site.phone) && !isTBD(site.phoneHref);
+---
+
+<button
+  type="button"
+  commandfor="site-menu"
+  command="show-modal"
+  aria-haspopup="dialog"
+  class="menu-btn -mr-2 inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-paper-2"
+>
+  <svg
+    aria-hidden="true"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg
+  >
+  <span class="sr-only">Menu</span>
+</button>
+
+<dialog id="site-menu" aria-label="Menu" class="site-menu bg-paper text-ink">
+  <div class="container-page grid h-16 shrink-0 grid-cols-[1fr_auto] items-center border-b border-rule">
+    <a href="/" class="-m-2 flex w-fit items-center p-2" aria-label={`${site.name}, home`}>
+      <img src="/logo.svg" alt="" width="177" height="32" class="h-7 w-auto" />
+    </a>
+    <button
+      type="button"
+      commandfor="site-menu"
+      command="close"
+      class="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-paper-2"
+    >
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg
+      >
+      <span class="sr-only">Close menu</span>
+    </button>
+  </div>
+
+  <div class="container-page flex flex-1 flex-col pt-2">
+    <ul>
+      {
+        rows.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="site-menu__row">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="site-menu__foot">
+      <ButtonLink href={cta.href} size="lg" class="w-full" aria-current={isCurrent(cta.href) ? "page" : undefined}
+        >{cta.label}</ButtonLink
+      >
+      {
+        showPhone && (
+          <p class="mt-4">
+            <a href={`tel:${site.phoneHref}`} class="site-menu__call">
+              Call {site.phone}
+            </a>
+          </p>
+        )
+      }
+      <p class="mt-3 text-sm text-ink-2">{site.serviceAreaText}</p>
+    </div>
+  </div>
+</dialog>
+
+<noscript>
+  <style>
+    .menu-btn {
+      display: none !important;
+    }
+  </style>
+  <a href="#footer-nav" class="inline-flex min-h-11 items-center px-2 text-ink underline underline-offset-4">Menu</a>
+</noscript>
+
+<script>
+  const menu = document.getElementById("site-menu") as HTMLDialogElement | null;
+  if (menu) {
+    // Fallback for browsers without invoker commands (command/commandfor).
+    if (!("command" in HTMLButtonElement.prototype)) {
+      document.querySelectorAll<HTMLButtonElement>('[commandfor="site-menu"]').forEach((b) =>
+        b.addEventListener("click", () => (b.getAttribute("command") === "close" ? menu.close() : menu.showModal())),
+      );
+    }
+    // Close when the viewport grows past the mobile layout, and when a page comes back from the back/forward cache.
+    matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
+      if (e.matches && menu.open) menu.close();
+    });
+    addEventListener("pageshow", (e) => {
+      if (e.persisted && menu.open) menu.close();
+    });
+  }
+</script>

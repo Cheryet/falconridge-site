@@ -1,0 +1,120 @@
+---
+import "@/styles/global.css";
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import jakartaWoff2 from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
+import Header from "@/components/site/Header.astro";
+import Footer from "@/components/site/Footer.astro";
+import { site } from "@/config/site";
+import { organization, breadcrumbs as breadcrumbsSchema, type Crumb } from "@/lib/schema";
+
+export interface Props {
+  /** Unique, under 60 characters. Site name is NOT appended automatically. */
+  title: string;
+  /** Unique, under 155 characters. */
+  description: string;
+  /** Extra JSON-LD nodes (Service, FAQPage, ...). Organization is always included. */
+  schema?: Record<string, unknown>[];
+  /** Breadcrumb trail for nested pages, including the current page. Adds BreadcrumbList schema. */
+  breadcrumbs?: Crumb[];
+  /** Path to an OG image in /public, 1200x630. Defaults to /og/default.png. */
+  ogImage?: string;
+  /** Set for 404 and other pages that should not be indexed. */
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], breadcrumbs, ogImage = "/og/default.png", noindex = false } = Astro.props;
+
+if (import.meta.env.DEV) {
+  if (title.length > 60) console.warn(`[seo] title over 60 chars (${title.length}): ${title}`);
+  if (description.length > 155) console.warn(`[seo] description over 155 chars (${description.length}): ${title}`);
+}
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogUrl = new URL(ogImage, site.url).href;
+const graph = [organization(), ...(breadcrumbs ? [breadcrumbsSchema(breadcrumbs)] : []), ...schema];
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en-CA" class="overflow-x-clip">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="preload" href={jakartaWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#222831" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+    <!-- Motion, first view: hero objects settle only when the visitor arrives from outside the site (src/styles/motion.css). -->
+    <script is:inline>
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let same = false;
+        try {
+          same = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch {
+          same = false;
+        }
+        const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        if (!same || (nav && nav.type === "reload")) document.documentElement.classList.add("motion-first");
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col overflow-x-clip">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Skip to content</a
+    >
+    <Header />
+    <main id="main" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <!-- Reveal contract (src/styles/motion.css): blocks below the fold wait hidden and fade in once on entry. -->
+    <script is:inline>
+      (function () {
+        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches || !("IntersectionObserver" in window)) return;
+        const els = document.querySelectorAll("[data-reveal], [data-reveal-group]");
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.replace("rv-wait", "rv-in");
+              io.unobserve(e.target);
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px" }
+        );
+        const fold = innerHeight;
+        els.forEach(function (el) {
+          if (el.getBoundingClientRect().top < fold) return;
+          el.classList.add("rv-wait");
+          io.observe(el);
+        });
+        document.documentElement.classList.add("js-reveal");
+      })();
+    </script>
+  </body>
+</html>

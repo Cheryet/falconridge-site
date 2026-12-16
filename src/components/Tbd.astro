@@ -1,0 +1,19 @@
+---
+/**
+ * Visible placeholder for an open decision (CLAUDE.md "TBD" rule).
+ * Deliberately conspicuous so it cannot ship unnoticed. Search the build for data-tbd before launch.
+ * Usage: <Tbd>phone</Tbd>  ->  "[TBD: phone]"
+ */
+interface Props {
+  onDark?: boolean;
+}
+const { onDark = false } = Astro.props;
+---
+
+<span
+  data-tbd
+  class:list={[
+    "rounded-sm border border-dashed px-1.5 py-0.5 text-sm [box-decoration-break:clone]",
+    onDark ? "border-deep-muted text-deep-foreground" : "border-destructive text-destructive",
+  ]}>[TBD: <slot />]</span
+>

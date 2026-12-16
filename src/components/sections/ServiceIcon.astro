@@ -1,0 +1,23 @@
+---
+/** Renders a lucide icon by name, statically (no client JS). Add names here as services need them. */
+import { MonitorSmartphone, RefreshCw, ShieldCheck, MapPin, Search, Sparkles, Workflow, type LucideIcon } from "lucide-react";
+
+const icons: Record<string, LucideIcon> = {
+  "monitor-smartphone": MonitorSmartphone,
+  "refresh-cw": RefreshCw,
+  "shield-check": ShieldCheck,
+  "map-pin": MapPin,
+  search: Search,
+  sparkles: Sparkles,
+  workflow: Workflow,
+};
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = "size-5" } = Astro.props;
+const Icon = icons[name] ?? Sparkles;
+---
+
+<Icon className={className} aria-hidden="true" strokeWidth={1.75} />

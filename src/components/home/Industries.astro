@@ -1,0 +1,45 @@
+---
+/**
+ * The kinds of businesses served, each with a photograph of that work. The photos are library stand-ins
+ * (credited in the footer) until there are pictures of local clients; each slot names what belongs there.
+ * No links until the Phase 2 industry pages exist.
+ */
+import { Image } from "astro:assets";
+import { industries } from "@/content/home";
+import { photos } from "@/config/photos";
+
+const photoFor = { Trades: photos.trades, Restaurants: photos.restaurants, Retail: photos.retail, "Service companies": photos.services } as const;
+---
+
+<section class="section-l border-t border-rule" aria-labelledby="industries-title">
+  <div class="container-page">
+    <div class="grid-12 items-end gap-y-5" data-reveal>
+      <h2 id="industries-title" class="col-span-12 max-w-[16ch] lg:col-span-7">{industries.title}</h2>
+      <p class="lead col-span-12 text-ink-2 lg:col-span-4 lg:col-start-9">{industries.lead}</p>
+    </div>
+    <ul data-reveal-group class="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12 lg:mt-16 lg:grid-cols-4" role="list">
+      {
+        industries.items.map((item) => {
+          const p = photoFor[item.title];
+          return (
+            <li class="min-w-0">
+              <div data-slot={`industry-${p === photos.services ? "services" : item.title.toLowerCase()}`} data-kind="photo" data-alt={p.replaceWith} class="aspect-[4/5] rounded-lg">
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  widths={[400, 640, 800]}
+                  sizes="(min-width: 1440px) 304px, (min-width: 1024px) 22vw, (min-width: 640px) 46vw, 100vw"
+                  format="webp"
+                  style={`object-position: ${p.position}`}
+                  class="rounded-lg"
+                />
+              </div>
+              <h3 class="mt-5 text-xl">{item.title}</h3>
+              <p class="mt-2 max-w-[32ch] text-base leading-6 text-ink-2">{item.text}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

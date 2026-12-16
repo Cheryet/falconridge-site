@@ -1,0 +1,29 @@
+---
+/** Renders one FAQ answer: plain text, inline links and visible <Tbd> markers. */
+import Tbd from "@/components/Tbd.astro";
+import { isLinkPart, isTbdPart, type FaqPart } from "@/content/faq";
+
+interface Props {
+  parts: FaqPart[];
+}
+const { parts } = Astro.props;
+---
+
+<p class="max-w-[62ch]">
+  {
+    parts.map((p) =>
+      typeof p === "string" ? (
+        p
+      ) : isLinkPart(p) ? (
+        <a href={p.href} class="font-semibold text-link underline underline-offset-4 hover:no-underline">
+          {p.label}
+        </a>
+      ) : isTbdPart(p) ? (
+        <span class="whitespace-normal">
+          {p.lead && <span class="text-ink">{p.lead} </span>}
+          <Tbd>{p.tbd}</Tbd>
+        </span>
+      ) : null,
+    )
+  }
+</p>

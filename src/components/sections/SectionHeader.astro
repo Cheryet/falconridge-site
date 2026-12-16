@@ -1,0 +1,17 @@
+---
+/** A section's head block: the h2 at the section size and at most one lead line. Defaults to h2. */
+interface Props {
+  title: string;
+  lead?: string;
+  as?: "h2" | "h3";
+  align?: "left" | "center";
+  id?: string;
+  class?: string;
+}
+const { title, lead, as: Tag = "h2", align = "left", id, class: className } = Astro.props;
+---
+
+<div class:list={["mb-12 max-w-[46rem] lg:mb-16", align === "center" && "mx-auto text-center", className]} data-reveal>
+  <Tag id={id} class={Tag === "h3" ? "text-3xl" : undefined}>{title}</Tag>
+  {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
+</div>

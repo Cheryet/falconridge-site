@@ -1,0 +1,25 @@
+/**
+ * Structure for long-form legal copy (privacy, terms).
+ * Text is a list of segments so open decisions can render as <Tbd> and links stay typed.
+ */
+export type Segment =
+  | string
+  | { tbd: string } // visible [TBD: ...] marker
+  | { href: string; text: string; external?: boolean } // link
+  | { email: true }; // the site email from config, or a TBD marker if not set
+
+export type Inline = Segment[];
+
+export type Block = { p: Inline } | { ul: Inline[] };
+
+export type LegalSection = { heading: string; id: string; blocks: Block[] };
+
+export type LegalDocument = {
+  title: string; // h1
+  metaTitle: string; // under 60
+  description: string; // under 155
+  lead: string;
+  path: string;
+  sections: LegalSection[];
+  cta: { title: string; lead: string };
+};

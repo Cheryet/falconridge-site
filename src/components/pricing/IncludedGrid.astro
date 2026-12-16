@@ -1,0 +1,43 @@
+---
+/**
+ * "Included in every project": six standards as a grid of three by two, each under a hairline,
+ * the title large enough to carry the cell. No icons. The head block holds four columns beside it.
+ */
+import type { IncludedItem } from "@/content/pricing";
+
+interface Props {
+  title: string;
+  lead?: string;
+  items: IncludedItem[];
+  class?: string;
+}
+const { title, lead, items, class: className } = Astro.props;
+---
+
+<section aria-labelledby="included-title" class:list={[className]}>
+  <div class="container-page grid-12 gap-y-12">
+    <div class="col-span-12 lg:col-span-4">
+      <h2 id="included-title" class="max-w-[10ch]">{title}</h2>
+      {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
+    </div>
+    <ul class="col-span-12 grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3" role="list">
+      {
+        items.map((item) => (
+          <li class="border-t border-ink pt-6 pb-12">
+            <h3 class="text-[1.5rem] leading-tight">{item.title}</h3>
+            <p class="mt-3 max-w-[34ch] text-base leading-6 text-ink-2">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

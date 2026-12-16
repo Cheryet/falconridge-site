@@ -1,0 +1,65 @@
+---
+/**
+ * Who a service is for: the head block split across the top, then the good fit and the honest not-a-fit
+ * as two columns of rows across the width, each under its own rule. With variant "side" the head block sits on
+ * four columns and the two columns share the other eight, so it never repeats its neighbour's skeleton. Zero JS.
+ */
+import { Check, Minus } from "lucide-react";
+
+interface Props {
+  title: string;
+  lead?: string;
+  goodFit: string[];
+  notFit: string[];
+  variant?: "top" | "side";
+  class?: string;
+}
+const { title, lead, goodFit, notFit, variant = "top", class: className } = Astro.props;
+const side = variant === "side";
+---
+
+<section class:list={["section", className]} aria-labelledby="audience-title">
+  <div class:list={["container-page", side && "grid-12 gap-y-12"]} data-reveal-group>
+    <div class:list={side ? "col-span-12 lg:col-span-4" : "grid-12 items-end gap-y-6"}>
+      <h2 id="audience-title" class:list={["max-w-[10ch]", !side && "col-span-12 lg:col-span-6"]}>{title}</h2>
+      {lead && <p class:list={["lead text-ink-2", side ? "mt-6" : "col-span-12 lg:col-span-5 lg:col-start-8"]}>{lead}</p>}
+    </div>
+    <div class:list={["grid gap-x-8 gap-y-12 md:grid-cols-2", side ? "col-span-12 lg:col-span-8" : "mt-14 lg:mt-16"]}>
+      <div>
+        <h3 class="text-xl">A good fit for</h3>
+        <ul class="mt-5 border-t border-ink" role="list">
+          {
+            goodFit.map((g) => (
+              <li class="flex gap-3 border-b border-rule py-4 text-[1.0625rem] leading-7">
+                <Check className="mt-1.5 size-[18px] shrink-0 text-signal" strokeWidth={2} aria-hidden="true" />
+                <span>{g}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl">Probably not the right fit</h3>
+        <ul class="mt-5 border-t border-ink" role="list">
+          {
+            notFit.map((n) => (
+              <li class="flex gap-3 border-b border-rule py-4 text-[1.0625rem] leading-7 text-ink-2">
+                <Minus className="mt-1.5 size-[18px] shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>{n}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

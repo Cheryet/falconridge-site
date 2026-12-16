@@ -1,0 +1,58 @@
+---
+/**
+ * A pair of plans under one head. Two layouts so the neighbours differ:
+ * "side": the head block held on four columns, the two plans on eight.
+ * "above": the head split across the top (head on five columns, lead on six), the plans across all twelve.
+ * Three plans (above only) sit three across from 64rem and stack below it, so no card is left alone on a row.
+ * The plans share one grid and each spans six subgrid rows, so price lines and actions align.
+ */
+import PlanCard from "./PlanCard.astro";
+import type { Plan } from "@/content/pricing";
+
+interface Props {
+  id: string;
+  title: string;
+  lead: string;
+  plans: Plan[];
+  /** A small line under the lead. */
+  note?: string;
+  layout?: "side" | "above";
+  class?: string;
+}
+const { id, title, lead, plans, note, layout = "side", class: className } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section id={id} aria-labelledby={headingId} class:list={[className]}>
+  <div class="container-page grid-12 gap-y-12">
+    {
+      layout === "side" ? (
+        <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <h2 id={headingId} class="max-w-[11ch]">{title}</h2>
+          <p class="lead mt-5 text-ink-2">{lead}</p>
+          {note && <p class="mt-6 max-w-[40ch] border-t border-rule pt-5 text-base leading-6 text-ink-2">{note}</p>}
+        </div>
+      ) : (
+        <div class="col-span-12 grid-12 items-end gap-y-5">
+          <h2 id={headingId} class="col-span-12 max-w-[14ch] lg:col-span-6">{title}</h2>
+          <div class="col-span-12 lg:col-span-5 lg:col-start-8">
+            <p class="lead text-ink-2">{lead}</p>
+            {note && <p class="mt-5 max-w-[48ch] text-base leading-6 text-ink-2">{note}</p>}
+          </div>
+        </div>
+      )
+    }
+    <div data-reveal-group class:list={["col-span-12 grid gap-x-8 gap-y-6", plans.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2", layout === "side" && "lg:col-span-8"]}>
+      {plans.map((plan) => <PlanCard plan={plan} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

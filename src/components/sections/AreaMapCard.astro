@@ -1,0 +1,389 @@
+---
+/**
+ * The service area as a hero object: a real map of southern Alberta set in perspective like HeroScreens, with a
+ * place card in front of it. Roads, rivers and lakes are OpenStreetMap geometry (src/data/area-map.ts, generated,
+ * ODbL, credited in the caption); towns sit at their coordinates from site.ts. Highways are drawn in the brand gold,
+ * Lethbridge carries the only pin. References (structure only): 21st "Location Picker" (kokonutd) and "Map
+ * Placeholder" (chatcn) for a drawn map with a place card; nothing here is a fake control.
+ */
+import { MapPin } from "lucide-react";
+import { site, townCoords, hansens } from "@/config/site";
+import { areaMap, mapX, mapY } from "@/data/area-map";
+
+interface Props {
+  caption?: string;
+  /** hero: tilted with the place card in front (page heroes). flat: square-on, no place card (sections lower on a page). */
+  variant?: "hero" | "flat";
+}
+const {
+  caption = "The towns we serve on southern Alberta's real highways and rivers. Map data © OpenStreetMap contributors.",
+  variant = "hero",
+} = Astro.props;
+const flat = variant === "flat";
+const haloId = `area-halo-${variant}`;
+
+const { width: W, height: H } = areaMap;
+const pctX = (x: number) => `${((x / W) * 100).toFixed(2)}%`;
+const pctY = (y: number) => `${((y / H) * 100).toFixed(2)}%`;
+
+type Side = "left" | "right" | "above" | "below";
+const side: Record<string, Side> = {
+  Coaldale: "right",
+  Taber: "right",
+  Raymond: "right",
+  Cardston: "right",
+  "Fort Macleod": "left",
+  "Pincher Creek": "below",
+  "Medicine Hat": "left",
+};
+
+const home = townCoords.Lethbridge;
+const homeX = mapX(home.lng);
+const homeY = mapY(home.lat);
+const towns = site.areaServed
+  .filter((name) => townCoords[name] && name !== "Lethbridge")
+  .map((name) => ({ name, x: mapX(townCoords[name].lng), y: mapY(townCoords[name].lat), side: side[name] ?? "right" }));
+
+const borderY = mapY(49);
+const pxPerKm = areaMap.scale / 111.32;
+const scaleKm = 50;
+const lat = `${home.lat.toFixed(2)}° N`;
+const lng = `${Math.abs(home.lng).toFixed(2)}° W`;
+
+const labelPos: Record<Side, string> = {
+  right: "translate-x-2.5 -translate-y-1/2",
+  left: "-translate-x-[calc(100%+10px)] -translate-y-1/2",
+  above: "-translate-x-1/2 -translate-y-[calc(100%+8px)]",
+  below: "-translate-x-1/2 translate-y-2",
+};
+---
+
+<figure class:list={["m-0 min-w-0", flat && "is-flat"]}>
+  <div class="stage">
+    <div class="tilt">
+      <div class="map">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          class="absolute inset-0 h-full w-full"
+          role="img"
+          aria-label={`Map of southern Alberta around Lethbridge, showing the towns we serve: ${site.areaServed.filter((n) => townCoords[n]).join(", ")}`}
+        >
+          <defs>
+            <radialGradient id={haloId}>
+              <stop offset="0" class="halo-a" />
+              <stop offset="1" class="halo-b" />
+            </radialGradient>
+          </defs>
+          <rect x="0" y={borderY} width={W} height={H - borderY} class="us" />
+          <circle cx={homeX} cy={homeY} r="300" fill={`url(#${haloId})`} />
+          <path d={areaMap.lakes} class="lake" />
+          <path d={areaMap.creeks} class="creek" />
+          <path d={areaMap.rivers} class="river" />
+          <path d={areaMap.streets} class="street" />
+          <line x1="0" x2={W} y1={borderY} y2={borderY} class="border" />
+          <path d={areaMap.highways} class="road-edge" />
+          <path d={areaMap.highways} class="road" />
+          {areaMap.shields.map((s) => (
+            <g transform={`translate(${s.x} ${s.y})`}>
+              <rect
+                x={s.ref.length > 1 ? -15 : -11}
+                y="-10"
+                width={s.ref.length > 1 ? 30 : 22}
+                height="20"
+                rx="5"
+                class="shield"
+              />
+              <text y="5" text-anchor="middle" class="shield-text">
+                {s.ref}
+              </text>
+            </g>
+          ))}
+          {towns.map((t) => (
+            <circle cx={t.x} cy={t.y} r="6.5" class="town" />
+          ))}
+        </svg>
+
+        <span aria-hidden="true" class="region hidden sm:block" style={`left: 93%; top: calc(${pctY(borderY)} - 26px)`}>
+          Alberta
+        </span>
+        <span aria-hidden="true" class="region hidden sm:block" style={`left: 93%; top: calc(${pctY(borderY)} + 8px)`}>
+          Montana
+        </span>
+
+        {towns.map((t) => (
+          <span
+            aria-hidden="true"
+            class:list={[
+              "label absolute hidden whitespace-nowrap text-xs leading-tight font-semibold text-ink sm:block",
+              labelPos[t.side],
+            ]}
+            style={`left: ${pctX(t.x)}; top: ${pctY(t.y)}`}
+          >
+            {t.name}
+            {t.name === hansens.town && <span class="block font-normal text-ink-2">Hansen’s Excavating</span>}
+          </span>
+        ))}
+
+        <span aria-hidden="true" class="pin" style={`left: ${pctX(homeX)}; top: ${pctY(homeY)}`}>
+          <svg viewBox="0 0 32 42" width="32" height="42">
+            <ellipse cx="16" cy="40" rx="7" ry="2.2" class="pin-shadow" />
+            <g class="pin-drop">
+              <path d="M16 1C8 1 2 7 2 14.6 2 25 16 39 16 39s14-14 14-24.4C30 7 24 1 16 1Z" class="pin-body" />
+              <circle cx="16" cy="14.5" r="5.5" class="pin-dot" />
+            </g>
+          </svg>
+          <span class="label absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 font-display text-base font-bold whitespace-nowrap text-ink sm:text-lg">
+            Lethbridge
+          </span>
+        </span>
+
+        <div aria-hidden="true" class="scale">
+          <span
+            class="block h-1.5 border-x-2 border-b-2 border-ink-2"
+            style={`width: ${((scaleKm * pxPerKm) / W) * 100}cqw`}
+          ></span>
+          <span class="mt-1 block text-xs text-ink-2">{scaleKm} km</span>
+        </div>
+      </div>
+
+      {!flat && (
+        <div class="place bg-card">
+          <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-field text-gold">
+            <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span class="min-w-0">
+            <span class="block font-display text-base leading-snug font-bold text-ink">Lethbridge, Alberta</span>
+            <span class="block text-xs text-ink-2 tabular-nums">
+              {lat}, {lng}
+            </span>
+            <span class="mt-2 block border-t border-rule pt-2 text-sm text-ink-2">{site.serviceAreaText}</span>
+          </span>
+        </div>
+      )}
+    </div>
+  </div>
+  {caption && <figcaption class:list={["caption text-sm text-ink-2", flat ? "mt-3" : "mt-8"]}>{caption}</figcaption>}
+</figure>
+
+<style>
+  .stage {
+    perspective: 1800px;
+    padding-block: 2.5rem 0.5rem;
+  }
+  .tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg) rotateX(6deg) rotateZ(0.5deg);
+    transform-origin: left center;
+  }
+  .map {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1200 / 760;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-map-land);
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+  }
+  .us {
+    fill: var(--color-map-land-us);
+  }
+  .halo-a {
+    stop-color: var(--color-field);
+    stop-opacity: 0.09;
+  }
+  .halo-b {
+    stop-color: var(--color-field);
+    stop-opacity: 0;
+  }
+  .lake {
+    fill: var(--color-map-water);
+    stroke: var(--color-map-river);
+    stroke-width: 0.8;
+  }
+  .river,
+  .creek,
+  .street,
+  .road,
+  .road-edge {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .river {
+    stroke: var(--color-map-river);
+    stroke-width: 2;
+  }
+  .creek {
+    stroke: var(--color-map-river);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .street {
+    stroke: var(--color-map-street);
+    stroke-width: 1.4;
+  }
+  .border {
+    stroke: var(--color-ink-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 10 6 2 6;
+  }
+  .road-edge {
+    stroke: var(--color-map-road-edge);
+    stroke-width: 5;
+  }
+  .road {
+    stroke: var(--color-map-road);
+    stroke-width: 3;
+  }
+  .shield {
+    fill: var(--color-card, var(--color-paper));
+    stroke: var(--color-map-road-edge);
+    stroke-width: 1.5;
+  }
+  .shield-text {
+    fill: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .town {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 3;
+  }
+  .label {
+    text-shadow:
+      0 0 3px var(--color-map-land),
+      0 0 3px var(--color-map-land),
+      0 0 6px var(--color-map-land);
+  }
+  .region {
+    position: absolute;
+    translate: -100% 0;
+    font-size: var(--text-xs);
+    color: var(--color-ink-2);
+  }
+  .pin {
+    position: absolute;
+    width: 32px;
+    height: 42px;
+    translate: -50% -93%;
+  }
+  .pin svg {
+    overflow: visible;
+  }
+  .pin-shadow {
+    fill: var(--color-ink);
+    opacity: 0.22;
+  }
+  .pin-body {
+    fill: var(--color-field);
+    stroke: var(--color-paper);
+    stroke-width: 2;
+  }
+  .pin-dot {
+    fill: var(--color-gold);
+  }
+  .scale {
+    position: absolute;
+    right: 4%;
+    top: 5%;
+  }
+  .place {
+    position: absolute;
+    left: -1.5rem;
+    top: -1.75rem;
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    width: min(19rem, 70%);
+    padding: 1rem 1.125rem;
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+    transform: translateZ(70px);
+  }
+  /* First view (hero variant only; see motion.css, motion-first): on desktop the map starts nearly flat and eases
+     into its tilt with the place card a beat behind; at every width the Lethbridge pin drops in once. Transform only. */
+  @media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) figure:not(.is-flat) .tilt {
+      animation: frm-settle-map var(--dur-settle) var(--ease-out) backwards;
+    }
+    :global(.motion-first) figure:not(.is-flat) .place {
+      animation: frm-settle-place var(--dur-settle) var(--ease-out) 140ms backwards;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) figure:not(.is-flat) .pin-drop {
+      animation: frm-pin-drop 520ms var(--ease-out) 360ms backwards;
+    }
+    :global(.motion-first) figure:not(.is-flat) .pin-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: frm-pin-shadow 520ms var(--ease-out) 360ms backwards;
+    }
+  }
+  @keyframes frm-settle-map {
+    from {
+      transform: rotateY(-3deg) rotateX(1deg) rotateZ(0deg);
+    }
+  }
+  @keyframes frm-settle-place {
+    from {
+      transform: translateZ(30px) translateY(10px);
+    }
+  }
+  @keyframes frm-pin-drop {
+    from {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes frm-pin-shadow {
+    from {
+      transform: scale(0.5);
+    }
+  }
+  .caption {
+    max-width: 34rem;
+  }
+  .is-flat .stage {
+    perspective: none;
+    padding-block: 0;
+  }
+  .is-flat .tilt {
+    transform: none;
+  }
+  .is-flat .map {
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-card);
+  }
+  @media (max-width: 64rem) {
+    .tilt {
+      transform: rotateY(-8deg) rotateX(4deg);
+    }
+    .place {
+      left: 0.75rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .tilt {
+      transform: none;
+    }
+    .stage {
+      padding-block: 0;
+    }
+    .place {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      margin: 0.75rem 0 0;
+      transform: none;
+    }
+  }
+</style>

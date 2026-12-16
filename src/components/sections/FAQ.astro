@@ -1,0 +1,38 @@
+---
+/**
+ * FAQ as rows of FaqRow (native <details>, zero JS, keyboard accessible): the head block on four columns, the rows on eight.
+ * Add FAQPage schema yourself by passing `faqPage(items)` to BaseLayout's `schema` prop,
+ * once per page (do not add two FAQPage nodes on one page).
+ */
+import type { FaqItem } from "@/lib/schema";
+import FaqRow from "@/components/faq/FaqRow.astro";
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  lead?: string;
+  /** Opens the first answer by default. */
+  openFirst?: boolean;
+  class?: string;
+}
+const { items, title = "Questions we often hear", lead, openFirst = false, class: className } = Astro.props;
+---
+
+<section class:list={["section-l", className]}>
+  <div class="container-page grid-12 gap-y-10">
+    <div class="col-span-12 lg:col-span-4">
+      <h2 class="max-w-[14ch]">{title}</h2>
+      {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
+      <div class="mt-8 empty:hidden"><slot name="aside" /></div>
+    </div>
+    <div class="col-span-12 border-t border-ink lg:col-span-8">
+      {
+        items.map((item, i) => (
+          <FaqRow question={item.question} open={openFirst && i === 0}>
+            <p class="max-w-[62ch]">{item.answer}</p>
+          </FaqRow>
+        ))
+      }
+    </div>
+  </div>
+</section>

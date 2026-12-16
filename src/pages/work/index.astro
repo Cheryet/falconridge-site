@@ -1,0 +1,55 @@
+---
+/**
+ * /work: the studio’s proof. PageHero carries the Hansen’s phone capture (the card below shows desktop). The head is split (the h2 on five columns, the honest note on six),
+ * then the one real project shown across the twelve columns with its facts beneath. No invented projects.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import HeroScreens from "@/components/sections/HeroScreens.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import CaseStudyCard from "@/components/work/CaseStudyCard.astro";
+import { workPage, caseStudies, hansensCase } from "@/content/work";
+import type { Crumb } from "@/lib/schema";
+
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: "Work", href: "/work" },
+];
+---
+
+<BaseLayout title={workPage.title} description={workPage.description} breadcrumbs={crumbs}>
+  <!-- The phone alone here: the project card just below shows the same site at desktop width. -->
+  <PageHero title={workPage.heroTitle} lead={workPage.heroLead} breadcrumbs={crumbs}>
+    <!-- Capped so the tall phone-only stage stays inside a 1080px-high screen. -->
+    <div slot="object" class="mx-auto max-w-[30rem]">
+      <HeroScreens
+        phone={hansensCase.screens.mobile}
+        phoneAlt={hansensCase.screens.mobileAlt}
+        caption="Hansen’s Excavating in Taber on a phone, a site we built."
+      />
+    </div>
+  </PageHero>
+
+  <section class="section-l" aria-labelledby="projects-heading">
+    <div class="container-page">
+      <div class="grid-12 items-end gap-y-5 pb-12 lg:pb-16">
+        <h2 id="projects-heading" class="col-span-12 lg:col-span-5">{workPage.gridTitle}</h2>
+        <p class="col-span-12 max-w-[48ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-6 lg:col-start-7">{workPage.moreNote}</p>
+      </div>
+      <div class="flex flex-col gap-24">
+        {caseStudies.map((s) => <CaseStudyCard study={s} headingLevel="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <CTABand title={workPage.cta.title} lead={workPage.cta.lead} />
+</BaseLayout>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

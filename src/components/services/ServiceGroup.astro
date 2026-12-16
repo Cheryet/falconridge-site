@@ -1,0 +1,66 @@
+---
+/**
+ * One group of services on /services (Build and care, or Grow and save time), read like a studio's menu: each service's name
+ * at title size with its summary, the whole row linking to its page.
+ * - "proof": a Split, the group name, blurb and rows on seven columns, the real Hansen's site on a phone on four.
+ * - "top": the group name and blurb split across the top, the rows full width.
+ * The rows are the shared ServiceList at its large size.
+ */
+import { Image } from "astro:assets";
+import ServiceList from "@/components/sections/ServiceList.astro";
+import hansensMobile from "@/assets/work/hansens-mobile.png";
+import { services, serviceGroups, type ServiceGroup as Group } from "@/config/site";
+
+interface Props {
+  group: Group;
+  variant?: "proof" | "top";
+  class?: string;
+}
+const { group, variant = "proof", class: className } = Astro.props;
+const meta = serviceGroups[group];
+const items = services.filter((s) => s.group === group);
+const headingId = `group-${group}`;
+const proof = variant === "proof";
+---
+
+<section class:list={["section-l", className]} aria-labelledby={headingId}>
+  <div class:list={["container-page", proof && "grid-12 items-center gap-y-14"]}>
+    <div class:list={proof ? "col-span-12 lg:col-span-7" : "grid-12 items-end gap-y-5"}>
+      <h2 id={headingId} class:list={["max-w-[10ch]", !proof && "col-span-12 lg:col-span-6"]}>{meta.title}</h2>
+      <p class:list={["lead text-ink-2", proof ? "mt-5" : "col-span-12 lg:col-span-5 lg:col-start-8"]}>{meta.blurb}</p>
+    </div>
+
+    <ServiceList
+      items={items}
+      size="large"
+      class={proof ? "col-span-12 lg:col-span-7 lg:row-start-2 lg:-mt-6" : "mt-12 lg:mt-14"}
+    />
+
+    {
+      proof && (
+        <figure class="col-span-12 m-0 justify-self-center sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
+          <div data-slot="services-phone" data-kind="product" data-alt="The Hansen's Excavating site on a phone" class="mx-auto aspect-[780/1558] w-[16rem] rounded-[1.75rem] lg:w-[18rem]">
+            <Image
+              src={hansensMobile}
+              alt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
+              widths={[288, 576]}
+              sizes="288px"
+              format="webp"
+              class="rounded-[1.75rem]"
+            />
+          </div>
+          <figcaption class="mx-auto mt-4 max-w-[18rem] text-sm text-ink-2">Hansen’s Excavating, a site we designed and built.</figcaption>
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

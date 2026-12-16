@@ -1,0 +1,131 @@
+/*
+ * Motion system: tokens use, page transition, reveals, hero settle, link and button feel. Rules: docs/design.md, Motion.
+ * Durations and curves come only from tokens.css (--dur-micro/short/long/settle, --ease-out, --ease-in for exits).
+ *
+ * REVEAL CONTRACT (any component may use it):
+ *   data-reveal         on a block below the hero: it fades in and rises 12px over --dur-long when scrolled to.
+ *   data-reveal-group   on a parent: its children reveal in turn, 70ms apart, capped at the 4th child.
+ *   Use on blocks (a section head, a grid, a figure), never on every paragraph, never in the hero, header, footer,
+ *   forms, FAQ rows or legal prose. Don't nest one inside the other. Don't put data-reveal on an element that has its
+ *   own animation. The inline script in BaseLayout opts in by adding html.js-reveal, and only hides blocks that start
+ *   below the fold (class rv-wait, swapped for rv-in on entry). With JS off, under reduced motion or in print,
+ *   nothing is hidden. Only opacity and the translate property move, so no layout shift.
+ *
+ * First view: BaseLayout's head script adds html.motion-first when the visitor arrives from outside the site (or
+ * reloads), under no-preference only. Hero settles, the pin drop and the route draw run only then; arriving from
+ * another page of the site, the page fade is the only motion. JS off: everything rests in its final state.
+ */
+
+/* Buttons: colours on --dur-short, the 1px press on --dur-micro. */
+@utility transition-press {
+  transition-property: color, background-color, border-color, text-decoration-color, transform, translate;
+  transition-duration: var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-micro), var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Focus rings appear instantly: nothing eases outline-color in. */
+:focus-visible {
+  transition-property: none;
+}
+
+/* Text links: the underline fades rather than snapping on and off. The utilities keep the line drawn and only
+   its colour changes, so hover:no-underline and (group-)hover:underline both ease on --dur-short. */
+@media (hover: hover) {
+  a.hover\:no-underline:hover {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+  }
+  .hover\:underline,
+  .group-hover\:underline {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    transition-property: color, text-decoration-color;
+    transition-duration: var(--dur-short);
+    transition-timing-function: var(--ease-out);
+  }
+  .hover\:underline:hover,
+  .group:hover .group-hover\:underline {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Page transitions: a cross-document fade with an 8px rise; the header holds still. Chrome and Safari 18.2+;
+   other browsers navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: frm-vt-out 160ms var(--ease-in) both;
+  }
+  ::view-transition-new(root) {
+    animation: frm-vt-in var(--dur-short) var(--ease-out) both;
+  }
+}
+body > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+@keyframes frm-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes frm-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Scroll reveals (see the contract above). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal].rv-wait,
+  .js-reveal [data-reveal-group].rv-wait > * {
+    opacity: 0;
+  }
+  .js-reveal [data-reveal].rv-in,
+  .js-reveal [data-reveal-group].rv-in > * {
+    animation: frm-reveal var(--dur-long) var(--ease-out) backwards;
+  }
+  .js-reveal [data-reveal-group].rv-in > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .js-reveal [data-reveal-group].rv-in > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .js-reveal [data-reveal-group].rv-in > :nth-child(n + 4) {
+    animation-delay: 210ms;
+  }
+}
+@keyframes frm-reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* The gold route in the heroes draws in once, through a mask so its dots stay round and evenly spaced. The mask
+   path is solid and covers the whole route at rest; only on first view does its dash sweep from 1 to 0. */
+.route-mask {
+  fill: none;
+  stroke: var(--color-paper); /* any light value: a mask only reads luminance */
+  stroke-width: 24;
+}
+@media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+  .motion-first .route-mask {
+    stroke-dasharray: 1 2;
+    animation: frm-route-draw var(--dur-settle) var(--ease-out) 120ms backwards;
+  }
+}
+@keyframes frm-route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

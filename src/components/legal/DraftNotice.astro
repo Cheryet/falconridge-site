@@ -1,0 +1,28 @@
+---
+/**
+ * The draft note for a legal page, set as a quiet card in the light hero (it sits over the route line, so it carries
+ * its own paper): when it was last updated, and that it awaits review.
+ * Remove the draft line once Corbin has had the text reviewed.
+ */
+import Tbd from "@/components/Tbd.astro";
+
+interface Props {
+  /** Shown as a TBD marker until the reviewed version is dated. */
+  lastUpdated?: string;
+}
+const { lastUpdated } = Astro.props;
+---
+
+<dl class="relative mt-10 grid max-w-[64rem] gap-x-8 gap-y-6 rounded-lg border border-rule bg-card px-6 py-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:px-8">
+  <div>
+    <dt class="text-sm text-ink-2">Last updated</dt>
+    <dd class="mt-1 text-[1.0625rem] font-semibold text-ink">{lastUpdated ? lastUpdated : <Tbd>date of reviewed version</Tbd>}</dd>
+  </div>
+  <div>
+    <dt class="text-sm text-ink-2">Status</dt>
+    <dd class="mt-1 max-w-[56ch] text-[1.0625rem] leading-7 text-ink">
+      <strong class="font-semibold">Draft.</strong> This page is written in plain language and is waiting on a legal review.
+      The wording may change before it is final.
+    </dd>
+  </div>
+</dl>

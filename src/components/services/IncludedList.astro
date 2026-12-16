@@ -1,0 +1,58 @@
+---
+/**
+ * What's included, as a two-column checklist table: the head block split across the top, then a real table,
+ * each row the item (with a check, in the heavier weight) and what it means for you. Zero JS.
+ */
+import { Check } from "lucide-react";
+import type { Point } from "@/content/services";
+
+interface Props {
+  title: string;
+  lead?: string;
+  items: Point[];
+  class?: string;
+}
+const { title, lead, items, class: className } = Astro.props;
+---
+
+<section class:list={["section-l", className]} aria-labelledby="included-title">
+  <div class="container-page" data-reveal-group>
+    <div class="grid-12 items-end gap-y-6">
+      <h2 id="included-title" class="col-span-12 max-w-[12ch] lg:col-span-6">{title}</h2>
+      {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
+    </div>
+    <table class="mt-14 w-full border-collapse text-left lg:mt-16">
+      <caption class="visually-hidden">{title}</caption>
+      <thead>
+        <tr class="border-b border-ink">
+          <th scope="col" class="w-[46%] pb-3 text-sm font-semibold text-ink-2">What you get</th>
+          <th scope="col" class="pb-3 text-sm font-semibold text-ink-2">What it means</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          items.map((item) => (
+            <tr class="border-b border-rule align-baseline">
+              <th scope="row" class="py-6 pr-6 font-normal sm:py-7">
+                <span class="flex gap-3 sm:gap-4">
+                  <Check className="mt-1 size-5 shrink-0 self-start text-signal" strokeWidth={2} aria-hidden="true" />
+                  <span class="font-display text-lg font-semibold tracking-[-0.01em] sm:text-xl">{item.title}</span>
+                </span>
+              </th>
+              <td class="py-6 text-[1.0625rem] leading-7 text-ink-2 sm:py-7 sm:text-lg">{item.body}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  h1,
+  h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

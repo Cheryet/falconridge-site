@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/sections/PageHero.astro";
+import HeroMark from "@/components/sections/HeroMark.astro";
+import CTABand from "@/components/sections/CTABand.astro";
+import StorySection from "@/components/about/StorySection.astro";
+import NameSection from "@/components/about/NameSection.astro";
+import ValuesSection from "@/components/about/ValuesSection.astro";
+import AreaSection from "@/components/about/AreaSection.astro";
+import { site } from "@/config/site";
+import { meta, hero, cta } from "@/content/about";
+import type { Crumb } from "@/lib/schema";
+
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+];
+
+const aboutPage = {
+  "@type": "AboutPage",
+  "@id": `${site.url}/about#webpage`,
+  url: `${site.url}/about`,
+  name: meta.title,
+  description: meta.description,
+  about: { "@id": `${site.url}/#organization` },
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${site.url}/about#corbin`,
+    name: site.owner,
+    jobTitle: "Owner and software developer",
+    worksFor: { "@id": `${site.url}/#organization` },
+    workLocation: {
+      "@type": "Place",
+      name: `${site.address.locality}, ${site.address.regionName}`,
+    },
+  },
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description} breadcrumbs={crumbs} schema={[aboutPage]}>
+  <PageHero title={hero.title} lead={hero.lead} breadcrumbs={crumbs}>
+    <HeroMark slot="object" caption="The falcon from the Falcon Ridge Media logo." />
+  </PageHero>
+  <StorySection />
+  <NameSection />
+  <ValuesSection />
+  <AreaSection />
+  <CTABand title={cta.title} lead={cta.lead} />
+</BaseLayout>

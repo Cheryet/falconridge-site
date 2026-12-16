@@ -1,0 +1,34 @@
+---
+/**
+ * One FAQ row, shared by sections/FAQ.astro and faq/FaqGroup.astro (option F1, "finished ledger rows").
+ * A native <details>: zero JS, keyboard accessible, and find-in-page can open it. The plus turns a quarter turn and
+ * folds into a minus, the answer fades in with a 6px rise, and where the browser supports `::details-content`
+ * with `interpolate-size` the row height eases open too. Styles live in src/styles/faq-forms.css.
+ * FAQPage JSON-LD is built from data (lib/schema.ts), so this markup can change without touching it.
+ * References (structure only): https://21st.dev/community/sites?site=documenso.com&section=09-section,
+ * https://21st.dev/@cnippet-dev/components/v-accordion-5
+ */
+interface Props {
+  question: string;
+  open?: boolean;
+  /** Heading level of the question. Defaults to 3 (the rows sit under a section h2). */
+  headingLevel?: 2 | 3 | 4;
+}
+const { question, open = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+---
+
+<details class="faq border-b border-rule" open={open}>
+  <summary class="faq-q -mx-3 flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 rounded-md px-3 py-5 [&::-webkit-details-marker]:hidden">
+    <Heading class="text-xl [text-wrap:pretty]">{question}</Heading>
+    <span class="faq-icon grid size-8 shrink-0 place-items-center rounded-full border border-rule text-ink-2" aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path class="faq-v" d="M6 1v10"></path>
+        <path d="M1 6h10"></path>
+      </svg>
+    </span>
+  </summary>
+  <div class="faq-a pb-8 text-[1.0625rem] leading-7 text-ink-2 sm:pr-14">
+    <slot />
+  </div>
+</details>

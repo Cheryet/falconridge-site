@@ -1,0 +1,204 @@
+---
+/**
+ * The services overview hero object: the studio's menu board. Every service from src/config/site.ts on one sheet,
+ * numbered, with its icon and group, set in perspective like the other hero objects, and a small card in front with
+ * the count. Built from the config, so a new service appears here on its own. No screenshot: Home already leads with
+ * the Hansen's capture.
+ */
+import ServiceIcon from "@/components/sections/ServiceIcon.astro";
+import { services, serviceGroups, site } from "@/config/site";
+
+const count = services.length;
+---
+
+<figure class="m-0 min-w-0">
+  <div class="stage">
+    <div class="tilt">
+      <div class="board">
+        <p class="board-head">
+          <span class="font-display text-lg font-bold text-ink">Services</span>
+          <span class="text-sm text-ink-2">{site.name}</span>
+        </p>
+        <ol class="rows" role="list">
+          {
+            services.map((s, i) => (
+              <li class="row">
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="icon">
+                  <ServiceIcon name={s.icon} class="size-[18px]" />
+                </span>
+                <span class="title">{s.shortTitle}</span>
+                <span class="group">{serviceGroups[s.group].title}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <p class="note bg-card">
+        <span class="count">{count}</span>
+        <span class="min-w-0 text-sm leading-snug text-ink-2">
+          <span class="block font-display text-base font-bold text-ink">services, one studio</span>
+          Lethbridge, Alberta
+        </span>
+      </p>
+    </div>
+  </div>
+  <figcaption class="caption mt-8 text-sm text-ink-2">Everything we do for local businesses, from one studio in Lethbridge.</figcaption>
+</figure>
+
+<style>
+  .stage {
+    perspective: 1800px;
+    padding-block: 0.5rem 2.5rem;
+  }
+  .tilt {
+    position: relative;
+    max-width: 32rem;
+    margin-inline: auto;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg) rotateX(6deg) rotateZ(0.5deg);
+    transform-origin: left center;
+  }
+  .board {
+    padding: 1.25rem 1.5rem 3.25rem;
+    border-radius: 1.25rem;
+    background: var(--color-card, var(--color-paper));
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+  }
+  .board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding-bottom: 0.875rem;
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1.75rem 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+  }
+  .row + .row {
+    border-top: 1px solid var(--color-rule);
+  }
+  .num {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold-ink);
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-field);
+    color: var(--color-gold);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .group {
+    font-size: var(--text-xs);
+    color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+  .note {
+    position: absolute;
+    left: -1.5rem;
+    bottom: -1.75rem;
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.875rem 1.125rem;
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px var(--color-rule),
+      var(--shadow-object);
+    transform: translateZ(70px);
+  }
+  .count {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-gold-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .caption {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  /* First view (motion.css, motion-first): on desktop the board starts nearly flat and eases into its tilt, the note
+     a beat behind, as AreaMapCard does. Transform only. */
+  @media (width > 64rem) and (prefers-reduced-motion: no-preference) {
+    :global(.motion-first) .tilt {
+      animation: frm-settle-board var(--dur-settle) var(--ease-out) backwards;
+    }
+    :global(.motion-first) .note {
+      animation: frm-settle-board-note var(--dur-settle) var(--ease-out) 140ms backwards;
+    }
+  }
+  @keyframes frm-settle-board {
+    from {
+      transform: rotateY(-3deg) rotateX(1deg) rotateZ(0deg);
+    }
+  }
+  @keyframes frm-settle-board-note {
+    from {
+      transform: translateZ(30px) translateY(10px);
+    }
+  }
+  @media (max-width: 64rem) {
+    .tilt {
+      transform: rotateY(-8deg) rotateX(4deg);
+    }
+    .note {
+      left: 0.75rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .tilt {
+      transform: none;
+    }
+    .stage {
+      padding-block: 0;
+    }
+    .board {
+      padding: 1rem 1rem 0.5rem;
+    }
+    .group {
+      display: none;
+    }
+    .row {
+      grid-template-columns: 1.5rem 2.25rem minmax(0, 1fr);
+    }
+    .note {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin: 0.75rem 0 0;
+      transform: none;
+    }
+  }
+</style>
