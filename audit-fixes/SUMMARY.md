@@ -89,7 +89,7 @@ Read from the form on 2026-12-16 at 12:30 p.m. These are your answers, put into 
 
 **To launch:**
 
-1. **Form inbox.** Your form says `hello@falconridgemedia.com`, ending in **.com**, while the site's address is `.ca`. Which inbox should receive form emails? It goes in the `FORM_TO_EMAIL` variable on Vercel, not in the code.
+1. **Form inbox:** confirmed as `hello@falconridgemedia.ca` (the `.com` was a typo). Set `FORM_TO_EMAIL` to it on Vercel.
 2. **Resend.** Add and verify the domain (DNS records at Namecheap), then create an API key. Steps are in `docs/launch.md`.
 3. **Turnstile.** You asked to be walked through it: the step-by-step is in `docs/launch.md`, under "One-time setup → Turnstile". It takes about five minutes in a free Cloudflare account.
 4. **Vercel.** Import the repo, set the 7 environment variables, deploy a preview, and run the checklist below. Make sure `TURNSTILE_SECRET_KEY` is set: without it the functions skip the spam check rather than fail.

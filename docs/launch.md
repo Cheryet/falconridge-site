@@ -18,15 +18,15 @@ Nothing here is live until Corbin gives the go-ahead to deploy and connect the d
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 
-| Name                           | Value                                                   | Secret?                     |
-| ------------------------------ | ------------------------------------------------------- | --------------------------- |
-| `PUBLIC_FORM_ENDPOINT_AUDIT`   | `/api/audit`                                            | No (it ends up in the page) |
-| `PUBLIC_FORM_ENDPOINT_CONTACT` | `/api/contact`                                          | No                          |
-| `PUBLIC_TURNSTILE_SITE_KEY`    | Turnstile site key                                      | No (public by design)       |
-| `TURNSTILE_SECRET_KEY`         | Turnstile secret key                                    | **Yes**                     |
-| `RESEND_API_KEY`               | Resend API key, with "Sending access" only              | **Yes**                     |
-| `FORM_TO_EMAIL`                | the inbox that receives enquiries                       | No                          |
-| `FORM_FROM_EMAIL`              | e.g. `Falcon Ridge website <forms@falconridgemedia.ca>` | No                          |
+| Name                           | Value                                                                                 | Secret?                     |
+| ------------------------------ | ------------------------------------------------------------------------------------- | --------------------------- |
+| `PUBLIC_FORM_ENDPOINT_AUDIT`   | `/api/audit`                                                                          | No (it ends up in the page) |
+| `PUBLIC_FORM_ENDPOINT_CONTACT` | `/api/contact`                                                                        | No                          |
+| `PUBLIC_TURNSTILE_SITE_KEY`    | Turnstile site key                                                                    | No (public by design)       |
+| `TURNSTILE_SECRET_KEY`         | Turnstile secret key                                                                  | **Yes**                     |
+| `RESEND_API_KEY`               | Resend API key, with "Sending access" only                                            | **Yes**                     |
+| `FORM_TO_EMAIL`                | the inbox that receives enquiries: `hello@falconridgemedia.ca` (confirmed 2026-12-16) | No                          |
+| `FORM_FROM_EMAIL`              | e.g. `Falcon Ridge website <forms@falconridgemedia.ca>`                               | No                          |
 
 `PUBLIC_` values are baked in at build time, so **redeploy after changing them**. Never put any of these in the repo or in `.env` files that get committed. `.env` is already ignored.
 
