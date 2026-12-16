@@ -7,7 +7,7 @@
  * 21st.dev references: see form-kit.tsx; step pattern from the uiable questionnaire
  * (https://21st.dev/@uiable/components/questionnaire), rebuilt on our tokens with a plain text step line.
  *
- * ── Backend contract (backend not built yet; provider TBD) ────────────────────────────────
+ * ── Backend contract (implemented in api/; see docs/launch.md) ──────────────────────────
  * Endpoint: PUBLIC_FORM_ENDPOINT_CONTACT (passed in as `endpoint`).
  *
  * With JavaScript: POST, Content-Type: application/json, Accept: application/json
@@ -23,7 +23,7 @@
  *     "fax_number": string,        // honeypot: must be "". If not empty, return 200 and drop it.
  *     "page": string,              // pathname the form was sent from
  *     "submittedAt": string        // ISO 8601, from the browser
- *     // TODO(turnstile): "turnstileToken": string, verify server-side before sending email
+ *     "turnstileToken": string,    // Cloudflare Turnstile token ("" when no site key); verified server-side
  *   }
  *   Respond 2xx (ideally {"ok": true}) on success, 4xx/5xx on failure. The island only checks res.ok.
  *   (The old "budget" field was removed on 2026-12-16 at Corbin's request; the endpoint should not expect it.)
@@ -59,11 +59,15 @@ import {
   normaliseUrl,
   sendForm,
   useFormBasics,
+  useTurnstile,
+  TurnstileSlot,
   type Errors,
 } from "./form-kit";
 
 type Props = {
   endpoint?: string;
+  /** PUBLIC_TURNSTILE_SITE_KEY; when absent no spam widget loads. */
+  turnstileSiteKey?: string;
   submitLabel: string;
   successTitle: string;
   successBody: string;
@@ -123,8 +127,9 @@ function validate(v: Values): Errors<Key> {
 
 type Step = 1 | 2;
 
-export default function ContactForm({ endpoint, submitLabel, successTitle, successBody }: Props) {
+export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, successTitle, successBody }: Props) {
   const { hydrated, state, setState, attempts, setAttempts, sends, setSends, formRef, submitRef, retry } = useFormBasics();
+  const turnstile = useTurnstile(turnstileSiteKey);
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors<Key>>({});
   const [step, setStep] = useState<Step>(1);
@@ -183,10 +188,12 @@ export default function ContactForm({ endpoint, submitLabel, successTitle, succe
       services: values.services,
       message: values.message.trim(),
       fax_number: values.fax_number,
+      turnstileToken: turnstile.token,
       page: window.location.pathname,
       submittedAt: new Date().toISOString(),
     });
     setState(result);
+    turnstile.reset();
   }
 
   if (state === "sent")
@@ -382,6 +389,7 @@ export default function ContactForm({ endpoint, submitLabel, successTitle, succe
         {/* TODO(turnstile): render the Cloudflare Turnstile widget here once the backend exists. */}
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <TurnstileSlot turnstile={turnstile} className="mt-6" />
           <SubmitButton ref={submitRef} label={submitLabel} sending={state === "sending"} className="w-full sm:w-auto" />
           {hydrated && (
             <button

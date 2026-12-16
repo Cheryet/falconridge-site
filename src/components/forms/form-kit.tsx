@@ -372,9 +372,7 @@ export function SuccessPanel({
  * POSTs JSON to the endpoint. Returns the resulting state.
  * No endpoint configured => "not-connected" (never pretend it sent).
  * Any non-2xx response, network error or 15 s timeout => "failed".
- * TODO(turnstile): once Cloudflare Turnstile is added, render the widget above the submit button,
- * read its token here and include it as `turnstileToken` in the payload; the backend must verify it
- * with Turnstile's siteverify API before sending any email.
+ * Spam check: forms add `turnstileToken` (see useTurnstile below); api/_lib/forms.ts verifies it before sending.
  */
 export async function sendForm(endpoint: string | undefined, payload: Record<string, unknown>): Promise<SendState> {
   if (!endpoint) return "not-connected";
@@ -436,3 +434,74 @@ export const checkboxClass = "mt-0.5 size-5 shrink-0 accent-[var(--color-signal)
 /** Navy primary, width locked, no opacity fade while sending so the label keeps its contrast. */
 export const submitClass =
   "h-12 min-w-[13rem] bg-none px-7 text-base transition-[background-color] duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-progress aria-disabled:bg-primary-hover aria-disabled:opacity-100";
+
+/* ── Cloudflare Turnstile (spam check) ─────────────────────────────────────────────────────
+ * Only active when PUBLIC_TURNSTILE_SITE_KEY is set at build time; with no key nothing loads.
+ * "interaction-only": most visitors never see a widget; a box appears only when Cloudflare wants a click.
+ * The token goes in the payload as `turnstileToken`; the server (api/_lib/forms.ts) verifies it with
+ * TURNSTILE_SECRET_KEY before sending any email. A token is single-use, so reset() runs after every send.
+ */
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+let turnstileScript: Promise<void> | null = null;
+function loadTurnstile(): Promise<void> {
+  turnstileScript ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => {
+      turnstileScript = null;
+      reject(new Error("turnstile failed to load"));
+    };
+    document.head.appendChild(s);
+  });
+  return turnstileScript;
+}
+
+export function useTurnstile(siteKey?: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  const id = useRef<string | null>(null);
+  const [token, setToken] = useState("");
+  useEffect(() => {
+    if (!siteKey || !ref.current) return;
+    let cancelled = false;
+    loadTurnstile()
+      .then(() => {
+        if (cancelled || !ref.current || !window.turnstile) return;
+        id.current = window.turnstile.render(ref.current, {
+          sitekey: siteKey,
+          appearance: "interaction-only",
+          callback: (t: string) => setToken(t),
+          "expired-callback": () => setToken(""),
+          "error-callback": () => setToken(""),
+        });
+      })
+      // If the script can't load, the server rejects the send and the form shows its failed note with direct contact details.
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (id.current) window.turnstile?.remove(id.current);
+      id.current = null;
+    };
+  }, [siteKey]);
+  const reset = () => {
+    if (id.current) window.turnstile?.reset(id.current);
+    setToken("");
+  };
+  return { ref, token, reset, enabled: !!siteKey };
+}
+
+/** Where the Turnstile box appears when Cloudflare needs a click. Renders nothing without a site key. */
+export function TurnstileSlot({ turnstile, className }: { turnstile: ReturnType<typeof useTurnstile>; className?: string }) {
+  if (!turnstile.enabled) return null;
+  return <div ref={turnstile.ref} className={className} />;
+}

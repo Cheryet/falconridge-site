@@ -89,9 +89,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "When you send a form, the details are passed to a transactional email service (",
-            { tbd: "email provider" },
-            "), which delivers them as an email to Corbin's business inbox. That inbox is hosted on Google Workspace. The website itself does not keep a database of form submissions.",
+            "When you send a form, our website host (Vercel) checks it and passes the details to a transactional email service (Resend), which delivers them as an email to Corbin's business inbox. That inbox is hosted on Google Workspace. The website itself does not keep a database of form submissions.",
           ],
         },
         {
@@ -148,7 +146,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "To keep automated spam out of our forms, we plan to use Cloudflare Turnstile. When you load a form, Turnstile runs a short check in your browser to tell people from bots. To do this, Cloudflare processes technical details such as your IP address and browser information. Cloudflare says it does not use this data for advertising. You can read ",
+            "To keep automated spam out of our forms, we use Cloudflare Turnstile. When you load a form, Turnstile runs a short check in your browser to tell people from bots. To do this, Cloudflare processes technical details such as your IP address and browser information. Cloudflare says it does not use this data for advertising. You can read ",
             { href: "https://www.cloudflare.com/privacypolicy/", text: "Cloudflare's privacy policy", external: true },
             ".",
           ],

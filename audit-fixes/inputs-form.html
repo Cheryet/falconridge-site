@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon Ridge launch details</title>
+<meta name="claude:search" content="A form for filling in the business details a small web studio's website needs before launch: contact details, hosting and email choices, prices and payment terms, About page story, case study facts and privacy policy details. Sections can be filled in any order, answers save as you type, and a progress count shows what is left. Navy and gold, plain and calm, like a client intake questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fa,#0d1424);--card:light-dark(#fff,#141d31);--ink:light-dark(#141b2d,#e9edf5);--ink2:light-dark(#4a5368,#a9b2c6);
+--rule:light-dark(#dde1ea,#26314a);--navy:light-dark(#1b2a52,#e9edf5);--navyInk:light-dark(#fff,#0d1424);--gold:#d8a23f;--goldInk:light-dark(#8a5d12,#e7b85c);
+--focus:light-dark(#2f4ea0,#9db4ff);--ok:light-dark(#1d7a4a,#5fd39a);--warn:light-dark(#9a3b16,#ff9f7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:120px}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em}
+h2{font-size:24px;letter-spacing:-.01em}
+a{color:var(--focus)}
+.top{background:#1b2a52;color:#fff;border-bottom:4px solid var(--gold)}
+.top .in{max-width:900px;margin:auto;padding:36px 20px 28px;display:grid;gap:12px}
+.top p{margin:0;color:#cdd5e6;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:6px}
+.meter{flex:1 1 220px;height:10px;background:#33436d;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#count,#status{font-size:14px;color:#e9edf5}
+#status.err{color:#ffb39a}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{max-width:900px;margin:auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav a b{font-weight:500;font-size:12px;color:var(--goldInk)}
+main{max-width:900px;margin:auto;padding:24px 20px 80px;display:grid;gap:24px}
+section{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:24px}
+section>header{display:grid;gap:6px;margin-bottom:18px}
+section>header p{margin:0;color:var(--ink2);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 20px}
+.f{display:grid;gap:6px;align-content:start}
+.f.wide{grid-column:1/-1}
+label,.lab{font-weight:500;font-size:15px}
+.hint{font-size:13.5px;color:var(--ink2);margin:0}
+.why{font-size:13px;color:var(--goldInk);margin:0}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--navy);background:light-dark(#eef1f8,#1a2540)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:#1b2a52;flex:none}
+.opt span{display:grid}.opt small{color:var(--ink2);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{padding:8px 12px}
+.note{font-size:14px;padding:12px 14px;border-radius:8px;background:light-dark(#fff6e5,#2a2212);border:1px solid light-dark(#f0d9a8,#5a4520);margin:0}
+.done{color:var(--ok);font-size:13px;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:var(--navyInk);cursor:pointer;box-shadow:inset 0 -3px 0 var(--gold)}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1>Launch details for falconridgemedia.ca</h1>
+  <p>Everything the site still needs from you, in one place. Fill in what you know, in any order. Answers save as you type, and Claude reads them from here. Leave anything blank that isn't decided yet.</p>
+  <div class="bar"><div class="meter" aria-hidden="true"><i id="fill"></i></div><span id="count">0 answered</span><span id="status" role="status">Loading saved answers…</span></div>
+</div></div>
+<nav aria-label="Sections"><div class="scroll" id="toc"></div></nav>
+<main id="form"></main>
+<main style="padding-top:0"><section>
+  <header><h2>All done for now?</h2><p>There's no send button: everything is already saved. Tell Claude in the chat when you've filled in what you can.</p></header>
+  <div class="actions"><button type="button" id="copy">Copy all answers as text</button><span id="copied" class="hint" role="status"></span></div>
+</section></main>
+
+<script>
+{
+const S = [
+ {id:"contact",t:"Contact details",d:"These show in the footer of every page, on the contact page, in the form's fallback message and in Google's business data. They must match your Google Business Profile exactly.",f:[
+  {k:"email",l:"Business email",type:"email",ph:"hello@falconridgemedia.ca",why:"Fixes the blocker: right now visitors have no way to reach you."},
+  {k:"phone",l:"Business phone",type:"tel",ph:"(403) 555-0123",h:"Written the way you want it shown."},
+  {k:"booking",l:"Booking link",type:"url",ph:"https://calendar.app.google/…",h:"Your Google Calendar appointment schedule. When it's set, \"Book a call\" opens it directly."},
+  {k:"gbp",l:"Google Business Profile link",type:"url",ph:"https://maps.app.goo.gl/…",h:"Leave blank if the profile doesn't exist yet."},
+  {k:"address",l:"What should the site show for location?",opts:[["area","Service area only (Lethbridge and southern Alberta)","Usual for a home-based business"],["street","A street address","Only if clients visit you there"]]},
+  {k:"street",l:"Street address, if shown",ph:"Street, Lethbridge, AB",wide:true},
+ ]},
+ {id:"area",t:"Service area",d:"Listed on the home, about and contact pages, and in the data Google and AI tools read.",f:[
+  {k:"towns",l:"Towns you serve",multi:["Lethbridge","Coaldale","Taber","Raymond","Cardston","Fort Macleod","Pincher Creek","Medicine Hat"],wide:true,h:"Untick any you don't want listed."},
+  {k:"towns_more",l:"Other towns to add",ph:"e.g. Picture Butte, Magrath",wide:true},
+  {k:"outside",l:"Do you take clients outside southern Alberta?",opts:[["yes","Yes, anywhere (work is mostly online)"],["case","Case by case"],["no","No, southern Alberta only"]]},
+ ]},
+ {id:"hosting",t:"Hosting and the contact forms",d:"The forms need a small server function that emails you. These choices decide where it runs and what sends the email.",note:"Never paste passwords or secret keys into this page. Keys go into the hosting dashboard as environment variables; Claude will tell you where.",f:[
+  {k:"host",l:"Where the site is hosted",opts:[["cloudflare","Cloudflare Pages (recommended)","Free tier allows commercial use; includes forms functions, spam protection and analytics"],["vercel","Vercel Pro","US$20 a month per seat"],["other","Something else","Say which in the notes"]]},
+  {k:"mail",l:"Service that sends the form emails",opts:[["resend","Resend (recommended)","Free up to 3,000 emails a month; simple setup"],["postmark","Postmark","Paid from about US$15 a month; very reliable delivery"],["ses","Amazon SES","Cheapest at volume; more setup"],["pick","Pick for me"]]},
+  {k:"inbox",l:"Inbox that receives enquiries",type:"email",ph:"you@falconridgemedia.ca",h:"Can be the same as the business email."},
+  {k:"turnstile",l:"Spam protection (Cloudflare Turnstile, free)",opts:[["self","I'll create the keys myself"],["guide","Walk me through it when we get there"]]},
+  {k:"registrar",l:"Where is falconridgemedia.ca registered?",ph:"e.g. Cloudflare, GoDaddy, Namecheap",h:"Needed later to connect the domain. Nothing changes until you say go."},
+ ]},
+ {id:"analytics",t:"Visitor analytics",d:"Shows how many people visit and how many send a form, without cookies, so no cookie banner is needed.",f:[
+  {k:"analytics",l:"Which analytics?",opts:[["cfwa","Cloudflare Web Analytics (recommended)","Free, cookieless, works best if hosting on Cloudflare"],["plausible","Plausible","Paid from about US$9 a month; nicer reports"],["none","None for now"]]},
+  {k:"analytics_ok",l:"Permission",multi:["Yes, add the analytics script and track form sends and button clicks as conversions"],wide:true},
+ ]},
+ {id:"decisions",t:"Design decisions",d:"Two calls the fixes need from you.",f:[
+  {k:"photos",l:"The four stand-in industry photos on the home page",opts:[["drop","Drop the photos and the footer credit line (recommended)","The industries stay, as text with icons"],["send","I'll send local photos","Say roughly when in the notes"]]},
+  {k:"tbdrows",l:"Trust rows that are still empty (case-study results and testimonial, About photo)",opts:[["hide","Hide them until I have real content (recommended)","The page is laid out to look complete without them"],["keep","Keep the TBD markers showing"]]},
+ ]},
+ {id:"pricing",t:"Prices",d:"\"Starting at\" figures in Canadian dollars. A range is fine for now, e.g. \"1,800 to 2,400\".",f:[
+  {k:"p_starter",l:"Starter site, one-time",ph:"e.g. 1,500"},
+  {k:"p_business",l:"Business site, one-time",ph:"e.g. 3,000"},
+  {k:"p_care",l:"Care plan, per month",ph:"e.g. 50"},
+  {k:"p_grow",l:"Grow plan, per month",ph:"e.g. 250"},
+  {k:"p_auto1",l:"One automation, one-time setup",ph:""},
+  {k:"p_bundle",l:"Office bundle, one-time setup",ph:""},
+  {k:"p_autocare",l:"Monthly care for automations",ph:""},
+  {k:"care_edits",l:"Small edits a Care plan covers each month",ph:"e.g. up to 1 hour"},
+ ]},
+ {id:"terms",t:"Payment terms and timelines",d:"Shown on the pricing page and in the FAQ.",f:[
+  {k:"t_quote",l:"Written quote before work starts?",ph:"e.g. Yes, always, free"},
+  {k:"t_deposit",l:"Deposit to start a build",ph:"e.g. 50% when you approve the quote"},
+  {k:"t_balance",l:"When the balance is due",ph:"e.g. At launch"},
+  {k:"t_monthly",l:"Monthly plans: billing date and minimum term",ph:"e.g. 1st of the month, no minimum"},
+  {k:"t_cancel",l:"Notice to cancel a monthly plan",ph:"e.g. 30 days"},
+  {k:"t_pay",l:"Payment methods",ph:"e.g. e-Transfer, credit card"},
+  {k:"t_gst",l:"Is GST added to listed prices?",opts:[["added","Yes, GST is added"],["incl","Prices include GST"],["none","Not registered for GST yet"]]},
+  {k:"contract",l:"Contract length, if any",ph:"e.g. No contract for builds; monthly plans are month to month"},
+  {k:"weeks",l:"Typical timeline",ph:"e.g. 2 to 3 weeks for a small site, 4 to 6 for a larger one"},
+  {k:"audit_time",l:"Free audit turnaround",ph:"e.g. 3 business days"},
+  {k:"handover",l:"If a client leaves: what they get and the notice period",ph:"e.g. All site files and domain access within 7 days",wide:true},
+ ]},
+ {id:"about",t:"About you",d:"For the About page. Two honest sentences do more for a sceptical owner than any design. Write it the way you'd say it.",f:[
+  {k:"years",l:"Years writing software",ph:"e.g. 6"},
+  {k:"background",l:"Your background",ta:1,wide:true,ph:"Where you've worked, or what you've built"},
+  {k:"why",l:"Why you started Falcon Ridge Media",ta:1,wide:true},
+  {k:"name",l:"The story behind the name Falcon Ridge",ta:1,wide:true},
+  {k:"photo",l:"Photo of you",opts:[["have","I have one and will send it in the chat"],["later","I'll get one taken; launch without it"]],h:"Ideally in or around Lethbridge, at least 1200 px wide."},
+ ]},
+ {id:"case",t:"Hansen's case study",d:"Only real, checkable facts. Leave anything blank you can't back up; the page will look complete without it.",f:[
+  {k:"brief",l:"What Hansen's asked for, in your or their words",ta:1,wide:true},
+  {k:"results",l:"Results you can back up, with dates",ta:1,wide:true,ph:"e.g. More calls from the site since launch in March 2026, per the owner",h:"No estimates or projections."},
+  {k:"quote",l:"Testimonial from Hansen's, word for word",ta:1,wide:true},
+  {k:"quote_who",l:"Who said it, as it should be credited",ph:"e.g. Devin Hansen, owner"},
+  {k:"quote_ok",l:"Permission",multi:["Hansen's agreed to be quoted and named on the site"]},
+  {k:"liveurl",l:"Hansen's live site address",type:"url",ph:"https://www.hansenexcavating.ca/",h:"Confirm this is right."},
+ ]},
+ {id:"privacy",t:"Privacy policy",d:"Alberta's privacy law (PIPA) requires saying where form data goes and who to contact.",f:[
+  {k:"retention",l:"How long you keep enquiries that don't become clients",ph:"e.g. 12 months, then deleted"},
+  {k:"privacy_email",l:"Privacy contact email",type:"email",ph:"Can be the business email"},
+  {k:"effective",l:"Policy effective date",ph:"e.g. the launch date"},
+ ]},
+ {id:"notes",t:"Anything else",d:"Questions, corrections, or things you'd like changed.",f:[
+  {k:"notes",l:"Notes for Claude",ta:1,wide:true},
+ ]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const field = (s, f) => {
+  const id = "f_" + f.k, cls = "f" + (f.wide || f.ta || f.opts || f.multi ? " wide" : "");
+  const extra = (f.h ? `<p class="hint">${f.h}</p>` : "") + (f.why ? `<p class="why">${f.why}</p>` : "");
+  if (f.opts) return `<fieldset class="${cls}" style="border:0;padding:0;margin:0"><legend class="lab">${f.l}</legend>${extra}<div class="opts">${f.opts.map(([v, l, d]) => `<label class="opt"><input type="radio" name="${f.k}" id="${id}_${v}" value="${v}"><span>${l}${d ? `<small>${d}</small>` : ""}</span></label>`).join("")}</div></fieldset>`;
+  if (f.multi) return `<fieldset class="${cls}" style="border:0;padding:0;margin:0"><legend class="lab">${f.l}</legend>${extra}<div class="${f.multi.length > 2 ? "chips" : "opts"}">${f.multi.map((v, i) => `<label class="opt"><input type="checkbox" name="${f.k}" id="${id}_${i}" value="${esc(v)}"><span>${v}</span></label>`).join("")}</div></fieldset>`;
+  const ctl = f.ta ? `<textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph || "")}"></textarea>` : `<input id="${id}" name="${f.k}" type="${f.type || "text"}" placeholder="${esc(f.ph || "")}" autocomplete="off">`;
+  return `<div class="${cls}"><label for="${id}">${f.l}</label>${ctl}${extra}</div>`;
+};
+document.getElementById("form").innerHTML = S.map(s => `<section id="${s.id}"><header><h2>${s.t}</h2><p>${s.d}</p>${s.note ? `<p class="note">${s.note}</p>` : ""}<span class="done" id="d_${s.id}"></span></header><div class="grid">${s.f.map(f => field(s, f)).join("")}</div></section>`).join("");
+document.getElementById("toc").innerHTML = S.map(s => `<a href="#${s.id}">${s.t}<b id="n_${s.id}"></b></a>`).join("");
+
+const form = document.getElementById("form");
+const read = () => {
+  const o = {};
+  for (const s of S) for (const f of s.f) {
+    if (f.opts) o[f.k] = form.querySelector(`input[name="${f.k}"]:checked`)?.value || "";
+    else if (f.multi) o[f.k] = [...form.querySelectorAll(`input[name="${f.k}"]:checked`)].map(e => e.value);
+    else o[f.k] = form.querySelector(`[name="${f.k}"]`).value.trim();
+  }
+  return o;
+};
+const write = o => {
+  for (const s of S) for (const f of s.f) {
+    const v = o[f.k]; if (v == null) continue;
+    if (f.opts) form.querySelectorAll(`input[name="${f.k}"]`).forEach(e => e.checked = e.value === v);
+    else if (f.multi) form.querySelectorAll(`input[name="${f.k}"]`).forEach(e => e.checked = Array.isArray(v) && v.includes(e.value));
+    else { const e = form.querySelector(`[name="${f.k}"]`); if (document.activeElement !== e) e.value = v; }
+  }
+};
+const filled = v => Array.isArray(v) ? v.length > 0 : !!v;
+const progress = () => {
+  const o = read(); let all = 0, got = 0;
+  for (const s of S) {
+    const n = s.f.length, g = s.f.filter(f => filled(o[f.k])).length; all += n; got += g;
+    document.getElementById("n_" + s.id).textContent = g ? `${g}/${n}` : "";
+    document.getElementById("d_" + s.id).textContent = g === n ? "All answered" : "";
+  }
+  document.getElementById("count").textContent = `${got} of ${all} answered`;
+  document.getElementById("fill").style.width = (got / all * 100) + "%";
+};
+// default ticks for towns on first visit
+form.querySelectorAll('input[name="towns"]').forEach(e => e.checked = true);
+
+const status = document.getElementById("status");
+const say = (t, err) => { status.textContent = t; status.classList.toggle("err", !!err); };
+const LS = "frm-launch-draft-v1";
+try { const d = JSON.parse(localStorage.getItem(LS) || "null"); if (d) write(d); } catch {}
+progress();
+
+let db = null, ref = null, loaded = false, timer = 0, busy = false, again = false;
+const save = async () => {
+  const o = read();
+  try { localStorage.setItem(LS, JSON.stringify(o)); } catch {}
+  progress();
+  if (!db || !loaded) { say(db === null && loaded ? "Saved in this browser only" : "Saved on this device; syncing soon"); return; }
+  if (busy) { again = true; return; }
+  busy = true; say("Saving…");
+  try { await ref.set({ ...o, savedAt: new Date().toLocaleString("en-CA") }); say("Saved"); }
+  catch (e) { say("Couldn't save online. Your answers are kept in this browser; try again shortly.", true); }
+  busy = false; if (again) { again = false; save(); }
+};
+const queue = () => { clearTimeout(timer); progress(); say("Unsaved changes…"); timer = setTimeout(save, 900); };
+form.addEventListener("input", queue); form.addEventListener("change", queue);
+
+(async () => {
+  const to = setTimeout(() => { if (!loaded) { loaded = true; say("Couldn't reach online storage. Answers are kept in this browser.", true); } }, 10000);
+  try {
+    db = await window.claude?.use?.("db") ?? null;
+    if (!db) { clearTimeout(to); loaded = true; say("Online saving isn't available here. Answers are kept in this browser only.", true); return; }
+    ref = db.doc("answers/launch");
+    const snap = await ref.get();
+    clearTimeout(to);
+    if (snap.exists) { write(snap.data()); try { localStorage.setItem(LS, JSON.stringify(read())); } catch {} say("Saved answers loaded"); }
+    else say("Nothing saved yet");
+    loaded = true; progress();
+  } catch (e) { clearTimeout(to); loaded = true; db = null; say("Couldn't load saved answers. Answers are kept in this browser.", true); }
+})();
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const o = read();
+  const txt = S.map(s => `## ${s.t}\n` + s.f.map(f => `${f.l}: ${Array.isArray(o[f.k]) ? o[f.k].join(", ") : (o[f.k] || "—")}`).join("\n")).join("\n\n");
+  const out = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(txt); out.textContent = "Copied"; } catch { out.textContent = "Copying isn't allowed here. Your answers are saved, so Claude can read them anyway."; }
+});
+}
+</script>
+</body>
+</html>

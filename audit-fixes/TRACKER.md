@@ -20,9 +20,9 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 
 | ID | Sev | Finding | Merged from | Batch | Status | Notes |
 |---|---|---|---|---|---|---|
-| D-B1 | Blocker | No working way for a lead to reach the business: forms not connected; email, phone and booking link TBD | D-B1 | A | Needs input | The endpoint needs a host, an email provider and Turnstile keys. The contact details are yours to give. I can write the function code once the provider is picked. |
-| D-H3 | High | Trust claims with nothing behind them, and TBD rows at trust points ("real person you can call", "Emails and calls get a reply quickly", empty photo frame, Results and testimonial rows) | D-H3, M-M8 (photo frame part) | A | Open | Reword the claims, and lay the sections out so they look complete without the missing items |
-| M-M7 | High (raised by desktop) | "Book a call" (23 pages, header area, footer) goes to `/contact`, where the booking link is TBD | M-M7, D CTA table | A | Open | Label becomes "Ask a question" until `bookingUrl` exists, then switches to the booking link automatically |
+| D-B1 | Blocker | No working way for a lead to reach the business: forms not connected; email, phone and booking link TBD | D-B1 | A | Partly fixed | **Done:** email and phone are live on every page; form functions built (`api/`, Resend, Turnstile, honeypot, server checks), tested end to end with delivery mocked at 390, 1440 and keyboard (`screenshots/batch-A/e2e-*.png`). **Left:** Corbin sets up Resend, Turnstile and the Vercel env vars (`docs/launch.md`); booking link still blank. |
+| D-H3 | High | Trust claims with nothing behind them, and TBD rows at trust points | D-H3, M-M8 (photo frame part) | A | Fixed | Home strip says "Local, real person you can call" now that a phone exists (it falls back automatically if the phone is removed). About says "reply within one business day" (confirmed). Case-study brief, results and testimonial rows and the About photo frame render only when real content exists (Corbin chose "hide"). Rendered check: 0 TBD markers on home and case study. |
+| M-M7 | High (raised by desktop) | "Book a call" goes to `/contact`, where the booking link is TBD | M-M7, D CTA table | A | Fixed | `secondaryCta` in `site.ts` says "Ask a question" → `/contact` until `bookingUrl` is set, then "Book a call" → booking link. Pricing card buttons relabelled. Contact-page booking block hidden until the link exists. Rendered: 0 "Book a call" left in `dist/`. |
 | D-H1 | High | Forms sit below decorative hero visuals on `/free-audit` and `/contact` | D-H1, M-H1, M-H2, D-L4 | C | Open | **One fix for both sizes:** the form goes in the hero's right column from `lg`, and right after the hero sentence below `lg`. Removes the preview card and the contact map from these heroes. |
 | D-H2 | High | Canonical and og:url point to `.html` addresses | D-H2 | E (done first in the run) | Open | One change in BaseLayout |
 | M-H3 | High | Pricing is 17 screens long on a phone | M-H3, D pricing notes | D | Open | Desktop is unaffected; the collapse applies below `sm` only |
@@ -50,3 +50,35 @@ Mobile has no Critical findings and desktop has one Blocker (D-B1), so the top l
 | D-L2 | Low | Copyright year set at build time | D-L2 | F | Won't fix | Rebuild in January; a client-side script isn't worth it |
 | D-L3 | Low | `/work` has a single project | D-L3 | F | Won't fix | Honest as written; fixed by shipping more work |
 | M-content | Low | Service pages' "What's included" is long on phones | M section 4 | F | Deferred | After launch; it sits inside a calm list and is not blocking |
+
+## Batch log
+
+### Batch A: blockers (commit `batch A`)
+**Files:**
+- `src/config/site.ts`: NAP, Picture Butte, `secondaryCta`
+- `src/content/{home,about,faq,pricing,privacy,services,work}.ts`
+- `src/components/about/{StorySection,AreaSection}.astro`
+- `src/pages/{contact,free-audit}.astro`
+- `src/pages/work/hansens-excavating.astro`
+- `src/components/forms/{form-kit,AuditForm,ContactForm}.tsx`
+- `src/env.d.ts`
+- new: `api/_lib/forms.ts`, `api/audit.ts`, `api/contact.ts`, `docs/launch.md`
+- `CLAUDE.md`: hosting and forms decided
+
+**Also applied from the launch details form:**
+- the Starter site price ($1,500)
+- the out-of-area FAQ answer ("yes")
+- the privacy policy now names Vercel and Resend, and says Turnstile is in use
+- the service-area TBD marker removed
+
+**Evidence:**
+- build: 0 errors, 0 warnings; lint clean
+- 13 server cases passed with mocked Resend and Turnstile:
+  - valid, invalid and honeypot submissions
+  - the no-JS 303 redirect
+  - Turnstile pass and fail
+  - the provider failing, which returns 502 so the form shows its fallback
+  - email not configured
+- end-to-end success panel at 390 touch, 1440 mouse and 1440 keyboard, through the real handlers on a local mock server
+
+**Open question for Corbin:** the form's inbox answer was `hello@falconridgemedia.com`, but the business email is `.ca`. That's probably a typo. It only matters for the `FORM_TO_EMAIL` env var, which is set in Vercel, not in code.

@@ -6,7 +6,7 @@
  * drops the [TBD] marker. Keep prices as "starting at" figures in CAD.
  * Do not add Offer/price schema until real prices are set.
  */
-import { TBD, primaryCta } from "@/config/site";
+import { TBD, primaryCta, secondaryCta } from "@/config/site";
 import type { FaqItem } from "@/lib/schema";
 
 export type Billing = "one-time" | "setup" | "monthly";
@@ -43,7 +43,7 @@ export const pricingPage = {
     lead: "Website builds, monthly care and office automations, all on one page.",
     /** Shown under the builds head block, beside the first prices. */
     note: "Every price is a “starting at” figure in Canadian dollars, so you know the ballpark before we talk.",
-    secondary: { label: "Book a call", href: "/contact" },
+    secondary: secondaryCta,
   },
   build: {
     id: "builds",
@@ -86,7 +86,7 @@ export const buildPlans: Plan[] = [
     name: "Starter site",
     bestFor:
       "For a business that needs a clean, professional site up quickly: a new trade, a small shop, or anyone without a website yet.",
-    price: TBD,
+    price: "1,500",
     billing: "one-time",
     included: [
       "One to five pages",
@@ -116,7 +116,7 @@ export const buildPlans: Plan[] = [
       "Local SEO foundations: a page for each main service, local keywords and structured data",
       "Content written or edited so AI search tools can understand and quote it",
     ],
-    cta: { label: "Book a call", href: "/contact", primary: false },
+    cta: { label: "Ask about the Business site", href: "/contact", primary: false },
     more: { label: "More about website design", href: "/services/web-design" },
   },
 ];
@@ -173,7 +173,7 @@ export const automationPlans: Plan[] = [
       "Testing on past emails or jobs before it goes live",
       "Error alerts, an off switch and handover notes",
     ],
-    cta: { label: "Book a call", href: "/contact", primary: true },
+    cta: { label: "Ask about One automation", href: "/contact", primary: true },
     more: { label: "More about business automations", href: "/services/business-automations" },
     emphasis: "Start here",
   },

@@ -84,7 +84,8 @@ export const hansensCase = {
   challengeIntro:
     "Hansen’s has been family owned and operated since 1976, and the second generation now runs the business. For a contractor like this, a website has to answer two questions quickly:",
   challengeQuestions: ["Does this company do the job I need?", "How do I reach them?"],
-  challengeTbd: "the original brief and goals in Corbin's or Hansen’s own words",
+  /** The original brief in Corbin's or Hansen's own words. Shown only once Corbin supplies it. */
+  brief: undefined as string | undefined,
   builtTitle: "What we built",
   builtLead:
     "A single scrolling page where each section has one job: show the work, tell the story, and make it easy to call or ask for a quote.",
@@ -120,11 +121,15 @@ export const hansensCase = {
       body: "On small screens the menu folds behind one button and the call and quote buttons go full width, easy to hit with a thumb.",
     },
   ] satisfies Feature[],
+  // Results and testimonial: real, verifiable ones only, supplied by Corbin. Each row is hidden until it exists,
+  // so the section reads complete without them (Corbin, 2026-12-16).
   resultsTitle: "Results",
   resultsLead: "We only publish results we can back up. We haven't measured any for this project yet.",
-  resultsTbd: "results from Corbin (only real, verifiable ones)",
+  resultsTitleEmpty: "See it live",
+  measuredLabel: "Measured results",
+  results: undefined as string | undefined,
   testimonialTitle: "In their words",
-  testimonialTbd: "testimonial, only if Hansen’s provides one",
+  testimonial: undefined as { quote: string; by: string } | undefined,
   liveTitle: "See the live site",
   cta: {
     title: "Run a trade in southern Alberta?",

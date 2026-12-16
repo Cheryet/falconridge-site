@@ -3,7 +3,6 @@
  * Where Corbin works: the head, the towns as a plain list and the area note on five columns,
  * the shared AreaMapCard, flat (real roads, towns by their coordinates) on seven. The list itself is still marked confirm in config.
  */
-import Tbd from "@/components/Tbd.astro";
 import AreaMapCard from "@/components/sections/AreaMapCard.astro";
 import { site } from "@/config/site";
 import { area } from "@/content/about";
@@ -19,7 +18,6 @@ const towns = site.areaServed.filter((t) => t !== "Southern Alberta");
       <ul class="mt-8 grid grid-cols-2 gap-x-8 border-t border-ink" role="list">
         {towns.map((t) => <li class="border-b border-rule py-3 text-[0.9375rem] font-semibold">{t}</li>)}
       </ul>
-      <p class="mt-4 text-sm"><Tbd>confirm service area list</Tbd></p>
       <p class="mt-6 max-w-[48ch] text-[1.0625rem] leading-7">{area.note}</p>
     </div>
     <div class="col-span-12 lg:col-span-7">

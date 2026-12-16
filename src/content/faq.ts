@@ -87,7 +87,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Do you work with businesses outside Lethbridge?",
         answer: [
           `Yes. We are based in Lethbridge and work with businesses across southern Alberta, including ${townList}. `,
-          { lead: "Further away:", tbd: "whether we take on clients outside southern Alberta" },
+          "Further away is fine too. Most of the work happens online, so we take on clients anywhere.",
         ],
       },
     ],

@@ -19,12 +19,12 @@ export const site = {
   owner: "Corbin",
   locale: "en-CA",
 
-  // NAP: TBD until Corbin confirms. Must match the Google Business Profile.
-  email: TBD as string, // e.g. hello@falconridgemedia.ca [TBD]
-  phone: TBD as string, // display format, e.g. "403-555-0100" [TBD]
-  phoneHref: TBD as string, // tel: format, e.g. "+14035550100" [TBD]
+  // NAP: confirmed by Corbin 2026-12-16 (launch details form). Must match the Google Business Profile.
+  email: "hello@falconridgemedia.ca" as string,
+  phone: "587-220-4888" as string, // display format
+  phoneHref: "+15872204888" as string, // tel: format
   address: {
-    // Service-area business: no street address shown unless Corbin decides otherwise. [TBD]
+    // Service-area business: no street address shown (Corbin, 2026-12-16).
     locality: "Lethbridge",
     region: "AB",
     regionName: "Alberta",
@@ -34,7 +34,7 @@ export const site = {
   },
   serviceAreaText: "Serving Lethbridge and southern Alberta",
   // Signature detail: small mono location tags. City centre coordinates (public), not a street address.
-  // [TBD: confirm service area] from docs/sitemap.md Phase 2 list.
+  // Confirmed by Corbin 2026-12-16, with Picture Butte added.
   areaServed: [
     "Lethbridge",
     "Coaldale",
@@ -44,6 +44,7 @@ export const site = {
     "Fort Macleod",
     "Pincher Creek",
     "Medicine Hat",
+    "Picture Butte",
     "Southern Alberta",
   ],
   // Social / profile URLs for schema sameAs. [TBD] Add the Google Business Profile URL once it exists.
@@ -65,7 +66,13 @@ export const nav: NavItem[] = [
 ];
 
 export const primaryCta = { label: "Get a free website audit", href: "/free-audit" } as const;
-export const secondaryCta = { label: "Book a call", href: "/contact" } as const;
+/**
+ * The second action beside the free audit. It only says "Book a call" once a real booking link exists;
+ * until then it says what actually happens on /contact, so the label never promises a calendar we don't have.
+ */
+export const secondaryCta: { label: string; href: string } = isTBD(site.bookingUrl)
+  ? { label: "Ask a question", href: "/contact" }
+  : { label: "Book a call", href: site.bookingUrl };
 
 export type ServiceGroup = "build" | "grow";
 export type Service = {
@@ -186,4 +193,5 @@ export const townCoords: Record<string, { lat: number; lng: number }> = {
   "Fort Macleod": { lat: 49.725, lng: -113.408 },
   "Pincher Creek": { lat: 49.487, lng: -113.95 },
   "Medicine Hat": { lat: 50.041, lng: -110.677 },
+  "Picture Butte": { lat: 49.883, lng: -112.78 },
 };

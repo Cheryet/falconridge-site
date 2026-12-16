@@ -1,29 +1,27 @@
 ---
 /**
  * Corbin's story as a letter from one person: the portrait slot on five columns (held in view on wide screens),
- * the letter on seven at a reading size, closed by a signature. The photo is still TBD, so the 4:5 slot shows its marker.
+ * the letter on seven at a reading size, closed by a signature.
+ * Until Corbin supplies the photo (story.photo), the slot is left out and the letter sits centred on eight columns,
+ * so the section reads complete without an empty frame (Corbin, 2026-12-16).
  */
-import Tbd from "@/components/Tbd.astro";
+import { Image } from "astro:assets";
 import Rich from "./Rich.astro";
 import { story } from "@/content/about";
+const photo = story.photo;
 ---
 
 <section class="section-l" aria-labelledby="story-heading">
   <div class="container-page grid-12 items-start gap-y-12" data-reveal-group>
-    <figure class="col-span-12 m-0 sm:col-span-8 sm:col-start-3 lg:sticky lg:top-24 lg:col-span-5 lg:col-start-1">
-      <div
-        data-slot="corbin"
-        data-kind="photo"
-        data-alt="Corbin, in Lethbridge"
-        class="flex aspect-[4/5] items-end rounded-lg p-6 sm:p-8"
-        role="img"
-        aria-label="Photo of Corbin to come"
-      >
-        <Tbd>photo of Corbin, in Lethbridge</Tbd>
-      </div>
-    </figure>
+    {
+      photo && (
+        <figure class="col-span-12 m-0 sm:col-span-8 sm:col-start-3 lg:sticky lg:top-24 lg:col-span-5 lg:col-start-1">
+          <Image src={photo} alt={story.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 90vw" class="aspect-[4/5] w-full rounded-lg object-cover" />
+        </figure>
+      )
+    }
 
-    <article class="col-span-12 lg:col-span-6 lg:col-start-7">
+    <article class:list={["col-span-12", photo ? "lg:col-span-6 lg:col-start-7" : "lg:col-span-8 lg:col-start-3"]}>
       <h2 id="story-heading" class="max-w-[14ch]">{story.heading}</h2>
       <p class="mt-10 font-display text-[1.625rem] leading-tight font-semibold tracking-[-0.015em]">{story.greeting}</p>
       <div class="mt-6 space-y-6 text-[1.375rem] leading-[1.65]">

@@ -44,6 +44,8 @@ export const story = {
   ] satisfies RichParagraph[],
   signature: { name: "Corbin", role: "Owner and developer, Falcon Ridge Media" },
   photoAlt: "Corbin, owner of Falcon Ridge Media",
+  /** Corbin's portrait (import it from src/assets). Left undefined until he supplies one; the section lays out without it. */
+  photo: undefined as ImageMetadata | undefined,
 };
 
 export const name = {
@@ -68,7 +70,7 @@ export const values = {
     {
       icon: "message",
       title: "Fast responses",
-      body: "You deal with me directly, not a ticket queue. Emails and calls get a reply quickly, in plain language.",
+      body: "You deal with me directly, not a ticket queue. Every message gets a plain-language reply within one business day.",
     },
     {
       icon: "unlock",

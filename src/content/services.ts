@@ -375,7 +375,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: ["web-design", "local-seo", "ai-search-visibility"],
     cta: {
       title: "Want someone looking after your site?",
-      lead: "Book a call and tell us what you have now. We will tell you plainly whether a care plan makes sense.",
+      lead: "Tell us what you have now. We will tell you plainly whether a care plan makes sense.",
     },
   },
 
@@ -880,7 +880,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: ["web-design", "google-business-profile", "hosting-maintenance"],
     cta: {
       title: "What would you hand off first?",
-      lead: "Book a call and tell us about the task you repeat most. We will tell you plainly whether an automation would help.",
+      lead: "Tell us about the task you repeat most. We will tell you plainly whether an automation would help.",
     },
   },
 };

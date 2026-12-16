@@ -39,12 +39,12 @@ Decided 2026-12-15:
 - Node 24 (`.nvmrc`). Astro 7 needs Node 22.23+.
 - Minimal client JS. React islands only where interaction is needed (the two forms). The mobile menu and Services menu are native `<dialog>` and `popover`, with tiny inline scripts.
 - Images through Astro's `<Image>` (AVIF/WebP, explicit width and height).
-- Forms: server endpoint (Cloudflare Function or Vercel Function) that emails the Google Workspace inbox via a transactional email API, with honeypot and Turnstile spam protection. **[TBD: provider]**
+- Forms: Vercel Functions in `api/` (`/api/audit`, `/api/contact`) that email the inbox through Resend, with honeypot and Cloudflare Turnstile spam protection. Decided 2026-12-16; setup and env vars in `docs/launch.md`.
 - Analytics: privacy-friendly and cookieless (Cloudflare Web Analytics or Plausible). No cookie banner needed if cookieless.
 - Booking: link to a Google Calendar appointment schedule (Corbin has Workspace).
 
 ## Hosting
-**[TBD, proposed]** Cloudflare (Pages, or Workers with static assets), free tier, which allows commercial use. Alternative: Vercel Pro (US$20/month per seat), since Vercel Hobby is non-commercial only. Keep the build platform-agnostic (static output, functions isolated in one folder) so switching is cheap.
+**Vercel Pro** (chosen by Corbin 2026-12-16; Vercel Hobby is non-commercial only). Domain registered at Namecheap. Keep the build platform-agnostic (static output, functions isolated in `api/`, Web-standard Request/Response, no SDKs) so switching is cheap.
 
 ## Quality bar (treat as acceptance criteria)
 - Lighthouse 95+ on Performance, Accessibility, Best Practices, SEO, on mobile.

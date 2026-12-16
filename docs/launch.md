@@ -1,0 +1,54 @@
+# Launch guide
+
+How the contact and audit forms are connected, and what to set up before the site goes live.
+Hosting is **Vercel Pro**, form email goes through **Resend**, and spam protection is **Cloudflare Turnstile** (Corbin, 2026-12-16).
+Nothing here is live until Corbin gives the go-ahead to deploy and connect the domain.
+
+## How a form submission travels
+
+1. The visitor submits the form on `/free-audit` or `/contact`.
+2. The React island sends it as JSON to `/api/audit` or `/api/contact`. Those are Vercel Functions in `api/`, and the shared logic is in `api/_lib/forms.ts`.
+3. The function:
+   - drops honeypot hits (bots fill the hidden field)
+   - re-checks every field
+   - verifies the Turnstile token
+   - emails the enquiry through Resend, with **reply-to set to the visitor**, so pressing Reply in your inbox answers them
+4. The visitor sees the success panel. If anything fails, they see "this wasn't sent" with your email and phone, and what they typed stays in the form, so no enquiry is lost silently.
+5. Without JavaScript, the browser posts the form directly and gets redirected to `?sent=1`.
+
+## Environment variables (Vercel → Project → Settings → Environment Variables)
+
+| Name                           | Value                                                   | Secret?                     |
+| ------------------------------ | ------------------------------------------------------- | --------------------------- |
+| `PUBLIC_FORM_ENDPOINT_AUDIT`   | `/api/audit`                                            | No (it ends up in the page) |
+| `PUBLIC_FORM_ENDPOINT_CONTACT` | `/api/contact`                                          | No                          |
+| `PUBLIC_TURNSTILE_SITE_KEY`    | Turnstile site key                                      | No (public by design)       |
+| `TURNSTILE_SECRET_KEY`         | Turnstile secret key                                    | **Yes**                     |
+| `RESEND_API_KEY`               | Resend API key, with "Sending access" only              | **Yes**                     |
+| `FORM_TO_EMAIL`                | the inbox that receives enquiries                       | No                          |
+| `FORM_FROM_EMAIL`              | e.g. `Falcon Ridge website <forms@falconridgemedia.ca>` | No                          |
+
+`PUBLIC_` values are baked in at build time, so **redeploy after changing them**. Never put any of these in the repo or in `.env` files that get committed. `.env` is already ignored.
+
+Until the `PUBLIC_FORM_ENDPOINT_*` values are set, the forms show "Online sending isn't connected yet" and give your email and phone instead.
+
+## One-time setup
+
+1. **Resend**
+   1. Create an account and add the domain `falconridgemedia.ca`.
+   2. Add the DNS records it shows (SPF, DKIM, and optionally DMARC) at Namecheap. These are email records only and don't move the website.
+   3. Wait for "Verified", then create an API key with sending access.
+2. **Turnstile**
+   1. In a free Cloudflare account, go to Turnstile → Add widget.
+   2. Add the hostnames `falconridgemedia.ca`, `www.falconridgemedia.ca` and your Vercel preview domain.
+   3. Choose Managed mode. Copy the site key and the secret key.
+   4. For testing, Cloudflare publishes always-pass test keys: site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
+3. **Vercel**
+   1. Import the GitHub repo. The framework preset is Astro, the build command is `npm run build` and the output folder is `dist`.
+   2. Add the variables above and deploy to a preview URL first.
+4. **Test on the preview URL** before connecting the domain. Use the checklist in `audit-fixes/SUMMARY.md`.
+
+## Before the domain is connected (needs Corbin's go-ahead)
+
+- Point `falconridgemedia.ca` at Vercel (Namecheap DNS), and make the apex domain primary, with `www` redirecting to it.
+- Check that `http://`, `www.` and `/about.html` all end at `https://falconridgemedia.ca/about` in one redirect.

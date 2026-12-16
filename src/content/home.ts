@@ -3,6 +3,7 @@
  * Rules: no invented stats, results, testimonials or prices. Anything undecided is rendered with <Tbd>.
  */
 import type { FaqItem } from "@/lib/schema";
+import { site, isTBD } from "@/config/site";
 
 export const meta = {
   // 55 chars
@@ -26,7 +27,12 @@ export const trust: { label: string; items: TrustItem[] } = {
   label: "Why local businesses work with us",
   items: [
     { icon: "map-pin", title: "Based in Lethbridge", text: "We live and work here, not in another province." },
-    { icon: "phone", title: "Local, real person you can call", text: "You talk to the person building your site." },
+    {
+      icon: "phone",
+      // Only promise a call once a phone number is published (see site.phone).
+      title: isTBD(site.phone) ? "A local person, not a call centre" : "Local, real person you can call",
+      text: "You talk to the person building your site.",
+    },
     { icon: "gauge", title: "Fast, mobile-first sites", text: "Built for phones first, because that's where your customers are." },
     { icon: "receipt", title: "Plain-language pricing", text: "Clear starting prices, and we explain what you get." },
   ],
