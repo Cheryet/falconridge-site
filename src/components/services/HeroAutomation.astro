@@ -10,15 +10,40 @@
  *   connectors, the branches listed inside the sort step.
  * Motion (first view only, see motion.css): the canvas eases into its tilt on desktop, the nodes settle by transform,
  * and the wires draw in along the flow once by stroke-dashoffset. Reduced motion or JS off: the finished graph.
+ *
+ * Demo (`demo` prop, the Automations page; Corbin, 2026-12-17): a panel under the graph plays one made-up enquiry
+ * through the steps. The visitor presses "Play the example"; the enquiry arrives, is sorted and a reply is drafted
+ * (about a second each), then it waits at "You approve" for Approve or Edit. Then it is "sent", logged and the
+ * summary appears, with Replay. It sends and stores nothing. Every view is in the HTML, stacked in one grid cell, so
+ * the panel's height is fixed by its tallest view and nothing shifts. Real buttons; a polite live region reads each
+ * step. Reduced motion: the same steps, switched instantly. JS off: the panel is not shown (html.js), the static
+ * diagram is. Script: src/scripts/automation-demo.ts.
  * References (structure only, nothing copied): 21st "Flowchart" (shehryarali8709) for a top-down trigger with
  * labelled branches on soft curves, and Baserow's "Workflow automation" section for node cards on one canvas.
  */
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 import { Mail, Split, PenLine, UserCheck, Send, MessageSquareText, Workflow, type LucideIcon } from "lucide-react";
 
 interface Props {
   caption?: string;
+  /** Adds the interactive example under the graph. */
+  demo?: boolean;
 }
-const { caption = "An example of how a new email enquiry could be handled. You approve every reply." } = Astro.props;
+const { caption = "An example of how a new email enquiry could be handled. You approve every reply.", demo = false } = Astro.props;
+
+const primary = cn(buttonVariants({ variant: "default" }));
+const outline = cn(buttonVariants({ variant: "outline" }));
+
+// The made-up example the demo plays. Not a real customer or business.
+const example = {
+  from: "Sam (example customer)",
+  subject: "Fence quote?",
+  body: "Hi, could you give me a price on a cedar fence for my backyard in Coaldale? Thanks, Sam",
+  draft: "Hi Sam, thanks for getting in touch. I’d be glad to quote your fence. Could I come by Thursday afternoon to measure?",
+  log: "Sam · Quote request · Coaldale",
+  text: "New quote request from Sam in Coaldale. Your reply has gone out.",
+};
 
 type Step = { icon: LucideIcon; title: string; detail: string; x: number; y: number; approve?: boolean; branches?: boolean };
 const steps: Step[] = [
@@ -52,7 +77,7 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
   dir === "right" ? `M${x - 11} ${y - 8} L${x} ${y} L${x - 11} ${y + 8}` : `M${x - 8} ${y - 11} L${x} ${y} L${x + 8} ${y - 11}`;
 ---
 
-<figure class="m-0 min-w-0">
+<figure class="m-0 min-w-0" data-auto-demo={demo ? "" : undefined} data-step="0">
   <div class="stage">
     <div class="tilt">
       <div class="canvas bg-card">
@@ -79,7 +104,8 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
           <ol class="flow" aria-label="Steps in the example automation">
             {
               steps.map((s, i) => (
-                <li class:list={["node", { approve: s.approve }]} style={`--x: ${s.x}; --y: ${s.y}; --i: ${i}`}>
+                <li class:list={["node", { approve: s.approve }]} style={`--x: ${s.x}; --y: ${s.y}; --i: ${i}`} data-node={i + 1}>
+                  {demo && <span class="ring" aria-hidden="true" />}
                   <span class="chip" aria-hidden="true">
                     <s.icon strokeWidth={1.75} />
                   </span>
@@ -89,7 +115,7 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
                     {s.branches && (
                       <ul class="branches" aria-label="Types">
                         {branches.map((b) => (
-                          <li style={`--bx: ${b.x - s.x}; --by: ${214 - s.y}`}>
+                          <li style={`--bx: ${b.x - s.x}; --by: ${214 - s.y}`} data-branch={b.label === "Quote request" ? "match" : undefined}>
                             {b.label}
                             {b.note && (
                               <span class="note text-ink-2">
@@ -110,8 +136,71 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
       </div>
     </div>
   </div>
-  {caption && <figcaption class="caption mt-6 text-sm text-ink-2">{caption}</figcaption>}
+  {
+    demo && (
+      <div class="demo" data-demo-panel>
+        <p class="demo-label">
+          <span class="font-semibold text-ink">Try it.</span> An example with made-up details. Nothing is sent or stored.
+        </p>
+        <div class="views" tabindex="-1" data-views>
+          <div class="view on" data-view="0">
+            <p class="text-ink-2">Watch one enquiry go through the steps above. You approve every reply.</p>
+            <div class="actions">
+              <button type="button" class={outline} data-act="play">Play the example</button>
+            </div>
+          </div>
+          <div class="view" data-view="1" data-say={`Step 1 of 6, new email arrives. From ${example.from}: ${example.body}`}>
+            <p class="meta">Step 1 of 6: new email arrives</p>
+            <p class="from">From {example.from}, “{example.subject}”</p>
+            <p class="mail">{example.body}</p>
+          </div>
+          <div class="view" data-view="2" data-say="Step 2 of 6, sorted as a quote request.">
+            <p class="meta">Step 2 of 6: sort by type</p>
+            <p><span class="tag">Quote request</span></p>
+            <p class="text-ink-2">A question or anything else would go its own way.</p>
+          </div>
+          <div class="view" data-view="3" data-say={`Step 3 of 6, a reply is drafted: ${example.draft}`}>
+            <p class="meta">Step 3 of 6: draft a reply</p>
+            <p class="mail">{example.draft}</p>
+          </div>
+          <div class="view" data-view="4" data-say="Step 4 of 6, waiting for you. Approve the reply, or edit it first.">
+            <p class="meta">Step 4 of 6: you approve</p>
+            <p class="mail" data-draft-text>{example.draft}</p>
+            <div class="actions">
+              <button type="button" class={primary} data-act="approve">Approve and send</button>
+              <button type="button" class={outline} data-act="edit">Edit</button>
+            </div>
+          </div>
+          <div class="view" data-view="edit" data-say="Edit the reply, then approve it.">
+            <label class="meta" for="demo-draft">Step 4 of 6: edit the reply</label>
+            <textarea id="demo-draft" class="draft" rows="2" maxlength="400" data-draft>{example.draft}</textarea>
+            <div class="actions">
+              <button type="button" class={primary} data-act="approve">Approve and send</button>
+            </div>
+          </div>
+          <div class="view" data-view="5" data-say={`Step 5 of 6, reply sent and lead logged: ${example.log}.`}>
+            <p class="meta">Step 5 of 6: send and log it</p>
+            <p>Reply sent to Sam <span class="text-ink-2">(not really, this is an example)</span></p>
+            <p class="log">Lead sheet: {example.log}</p>
+          </div>
+          <div class="view" data-view="6" data-say={`Step 6 of 6, a text to you: ${example.text} The example is finished.`}>
+            <p class="meta">Step 6 of 6: text you a summary</p>
+            <p class="sms">{example.text}</p>
+            <div class="actions">
+              <button type="button" class={outline} data-act="replay">Replay</button>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" role="status" data-live />
+      </div>
+    )
+  }
+  {caption && <figcaption class:list={["caption mt-6 text-sm text-ink-2", { "no-js-only": demo }]}>{caption}</figcaption>}
 </figure>
+
+<script>
+  import "@/scripts/automation-demo.ts";
+</script>
 
 <style>
   .stage {
@@ -380,6 +469,177 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
   }
   .caption {
     max-width: 34rem;
+  }
+
+  /* The demo panel (demo prop). Shown only when scripts run (html.js is set before first paint), so it never pops in
+     and never offers buttons that do nothing; JS off keeps today's static diagram. */
+  .demo {
+    display: none;
+    container: demo / inline-size;
+    margin-top: 1.25rem;
+    padding: 1rem 1.125rem 1.125rem;
+    border-radius: 1rem;
+    background: var(--color-card, var(--color-paper));
+    box-shadow: 0 0 0 1px var(--color-rule);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  :global(html.js) .demo {
+    display: block;
+  }
+  :global(html.js) .no-js-only {
+    display: none;
+  }
+  .demo-label {
+    margin: 0 0 0.75rem;
+    color: var(--color-ink-2);
+  }
+  /* Every view sits in one grid cell, so the panel is as tall as its tallest view from the start: no layout shift
+     between steps. Hidden views are visibility: hidden, so they are neither focusable nor read. Visibility is never
+     transitioned (the old step goes at once, the new one fades in), so a step's button can take focus the moment it
+     opens, also under reduced motion, where base.css turns every transition into a 0.01ms one. */
+  .views {
+    display: grid;
+    border-radius: 0.75rem;
+  }
+  /* The views box only holds focus while a step plays (nothing to operate there), so it shows no ring. */
+  .views:focus {
+    outline: none;
+  }
+  .view {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 6px;
+  }
+  .view.on {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: var(--dur-long);
+    transition-timing-function: var(--ease-out);
+  }
+  .view p {
+    margin: 0;
+  }
+  .meta {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .from {
+    color: var(--color-ink-2);
+  }
+  .mail,
+  .sms,
+  .log {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    background: var(--color-paper-2);
+    box-shadow: 0 0 0 1px var(--color-rule);
+    overflow-wrap: anywhere;
+  }
+  .sms {
+    max-width: 22rem;
+    border-radius: 0.875rem 0.875rem 0.875rem 0.25rem;
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-gold-ink);
+    border-radius: var(--radius-pill);
+    background: var(--color-card, var(--color-paper));
+  }
+  .draft {
+    width: 100%;
+    min-height: 5.5rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-ink-3);
+    border-radius: 0.625rem;
+    background: var(--color-card, var(--color-paper));
+    color: var(--color-ink);
+    font: inherit;
+    resize: vertical;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  /* Wide panel: the step's text on the left, its buttons on the right, so the strip stays short. */
+  @container demo (width >= 34rem) {
+    .view {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-auto-rows: min-content;
+      align-content: start;
+      column-gap: 1.25rem;
+      row-gap: 0.5rem;
+    }
+    .view > :not(.actions) {
+      grid-column: 1;
+    }
+    .view > .actions {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: start;
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+    .draft {
+      min-height: 4.25rem;
+    }
+  }
+
+  /* While the demo runs: steps not reached yet fade back, the current one gets a gold ring, the matching branch
+     pill turns gold. Opacity only; nothing moves. */
+  .ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: calc(0.75rem + 5px);
+    box-shadow: 0 0 0 2px var(--color-gold-ink); /* 5.4:1 on paper */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  @container flow (width >= 35rem) {
+    .ring {
+      border-radius: calc(1.6cqw + 5px);
+    }
+  }
+  [data-auto-demo] .node {
+    transition: opacity var(--dur-long) var(--ease-out);
+  }
+  [data-auto-demo] .node[data-state="next"] {
+    opacity: 0.4;
+  }
+  [data-auto-demo] .node[data-state="now"] .ring {
+    opacity: 1;
+  }
+  [data-auto-demo] .branches li {
+    transition: border-color var(--dur-short) var(--ease-out);
+  }
+  [data-auto-demo][data-sorted] [data-branch="match"] {
+    border-color: var(--color-gold-ink);
+  }
+  /* Reduced motion: each step switches instantly. base.css gives every element a 0.01ms transition here, and an
+     element with no transition list then transitions all properties, inherited visibility included, which would keep
+     a new step's buttons hidden for a frame and refuse focus. So nothing in a step view transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .view,
+    .view.on,
+    .view *,
+    .ring,
+    [data-auto-demo] .node {
+      transition: none;
+      translate: none;
+    }
   }
   @media (max-width: 64rem) {
     .tilt {

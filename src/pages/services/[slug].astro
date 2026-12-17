@@ -81,7 +81,7 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
     {hero === "website-redesign" && <HeroSheet slot="object" class="max-lg:hidden" variant="steps" title={c.process.title} rows={c.process.steps} caption="The six steps of a redesign, from this page." />}
     {hero === "google-business-profile" && <HeroGbp slot="object" />}
     {hero === "local-seo" && <HeroMap slot="object" />}
-    {hero === "business-automations" && <HeroAutomation slot="object" />}
+    {hero === "business-automations" && <HeroAutomation slot="object" demo />}
     {hero === "ai-search-visibility" && <HeroSheet slot="object" class="max-lg:hidden" variant="file" title="falconridgemedia.ca/llms.txt" lines={llmsLines} caption="The start of this site’s own llms.txt, the plain summary AI assistants can read." />}
   </PageHero>
 
