@@ -89,7 +89,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "When you send a form, our website host (Vercel) checks it and passes the details to a transactional email service (Resend), which delivers them as an email to Corbin's business inbox. That inbox is hosted on Google Workspace. The website itself does not keep a database of form submissions.",
+            "When you send a form, our website host (Vercel) checks it and passes the details to a transactional email service (Resend), which delivers them as an email to Corbin's business inbox. That inbox is hosted on Google Workspace (Gmail). The website itself does not keep a database of form submissions.",
           ],
         },
         {
