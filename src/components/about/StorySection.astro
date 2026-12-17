@@ -29,7 +29,7 @@ const photo = story.photo;
         {story.paragraphs.filter(isFinished).map((p) => <Rich parts={p} class="max-w-[60ch]" />)}
       </div>
       <footer class="mt-12 border-t border-ink pt-6">
-        <p class="font-display text-[2.5rem] leading-none font-extrabold tracking-[-0.02em]">{story.signature.name}</p>
+        <p class="font-display text-[2.5rem] leading-none font-(--display-weight) tracking-[-0.02em]">{story.signature.name}</p>
         <p class="mt-3 text-base text-ink-2">{story.signature.role}</p>
       </footer>
       <InlineCta lead="Want to talk about your website?" class="mt-10" />

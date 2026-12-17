@@ -354,7 +354,7 @@ export function SuccessPanel({
         {steps.map((s) => (
           <li
             key={s.title}
-            className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 border-b border-rule py-4 [counter-increment:next] before:text-[0.9375rem] before:font-semibold before:text-gold-ink before:tabular-nums before:content-[counter(next)]"
+            className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 border-b border-rule py-4 [counter-increment:next] before:text-[0.9375rem] before:font-semibold before:text-ink-2 before:tabular-nums before:content-[counter(next)]"
           >
             <span className="min-w-0">
               <span className="block font-semibold text-ink">{s.title}</span>

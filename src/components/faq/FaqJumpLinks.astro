@@ -19,7 +19,7 @@ const { groups } = Astro.props;
         <li class="border-b border-rule [counter-increment:topic]">
           <a
             href={`#${g.id}`}
-            class="group grid min-h-14 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-4 before:text-[0.9375rem] before:font-semibold before:text-gold-ink before:tabular-nums before:content-[counter(topic)]"
+            class="group grid min-h-14 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-4 before:text-[0.9375rem] before:font-semibold before:text-ink-2 before:tabular-nums before:content-[counter(topic)]"
           >
             <span class="font-heading text-lg leading-snug font-semibold text-ink underline-offset-4 group-hover:underline">{g.title}</span>
             <span class="text-sm text-ink-2 tabular-nums">
