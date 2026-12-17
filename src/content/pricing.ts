@@ -94,8 +94,8 @@ export const buildCompare: CompareRow[] = [
     label: "Design",
     cells: ["Template-based design, set up with your logo, colours and photos", "Custom design, made for your business rather than adapted from a template"],
   },
-  // [TBD] Corbin to confirm whether the Business site includes writing the words, as Starter does.
-  { label: "The words", cells: ["The words written for you, ready for you to change anything you like", TBD] },
+  // Corbin, 2026-12-17: both packages include writing the words.
+  { label: "The words", cells: ["The words written for you, ready for you to change anything you like", "The words written for you, ready for you to change anything you like"] },
   { label: "Phones and computers", cells: ["Works well on phones, tablets and computers", "Works well on phones, tablets and computers"] },
   { label: "Contact form", cells: ["Contact form that sends enquiries to your inbox", "Contact form that sends enquiries to your inbox"] },
   { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup"] },

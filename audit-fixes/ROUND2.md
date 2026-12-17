@@ -32,10 +32,7 @@ Screenshots: `round2/before/` and `round2/after/` (9 pages × 390, 1024, 1280, 1
 The privacy policy is about this website, which has no analytics, so it already matched and was not changed.
 
 ## Still waiting on Corbin
-- Does the Business site include writing the words, as Starter does? The Pricing table shows a visible [TBD] in that cell.
+- ~~Business site words~~: confirmed included (2026-12-17).
 - Portrait photo (4:5, at least 1000 × 1250 px), set once in `src/content/about.ts`.
 - A quote from the Hansen's client (questions in the report).
-- Delete the unused files: `src/components/home/WhyLocal.astro`, `src/components/home/Industries.astro`,
-  `src/components/pricing/PlanStack.astro`, `src/components/sections/HeroMark.astro` (if nothing else uses it), and
-  the block marked UNUSED at the end of `src/content/home.ts`.
 - Domain connection (steps in the report), then the URL checks and the vercel.app redirect.
