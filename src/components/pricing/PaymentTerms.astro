@@ -2,7 +2,10 @@
 /**
  * Payment terms as a real table across the width: the term on five columns, the detail on seven,
  * horizontal rules only, sentence-case heads. A TBD value renders as a visible <Tbd> marker.
+ * The table sits in one disclosure, closed by default, with every term and its full wording inside. The summary
+ * names the terms so a visitor knows what's there before opening it.
  */
+import { ChevronDown } from "lucide-react";
 import Tbd from "@/components/Tbd.astro";
 import { isTBD } from "@/config/site";
 import type { Term } from "@/content/pricing";
@@ -19,37 +22,74 @@ const { title, lead, terms, class: className } = Astro.props;
 <section aria-labelledby="terms-title" class:list={[className]}>
   <div class="container-page">
     <div class="grid-12 items-end gap-y-5">
-      <h2 id="terms-title" class="col-span-12 lg:col-span-6">{title}</h2>
+      <h2 id="terms-title" class="col-span-12 lg:col-span-6">
+        {title}
+      </h2>
       {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
     </div>
-    <div class="mt-12 overflow-x-auto lg:mt-16">
-      <table class="w-full border-collapse text-left">
-        <caption class="visually-hidden">{title}</caption>
-        <thead>
-          <tr class="border-b border-ink">
-            <th scope="col" class="w-[42%] pr-8 pb-4 text-[0.9375rem] font-semibold text-ink-2">Term</th>
-            <th scope="col" class="pb-4 text-[0.9375rem] font-semibold text-ink-2">What it is</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            terms.map((t) => (
+    <details class="terms mt-8 border-y border-ink lg:mt-12">
+      <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3">
+        <span>
+          <span class="block text-[1.0625rem] font-semibold text-ink">See all {terms.length} payment terms</span>
+          <span class="mt-1 block text-[0.9375rem] text-ink-2">{terms.map((t) => t.label).join(", ")}</span>
+        </span>
+        <ChevronDown aria-hidden="true" className="terms__chev size-5 shrink-0 text-ink-2" strokeWidth={2.25} />
+      </summary>
+      <div class="overflow-x-auto border-t border-rule pt-6">
+        <table class="w-full border-collapse text-left">
+          <caption class="visually-hidden">{title}</caption>
+          <thead>
+            <tr class="border-b border-ink">
+              <th scope="col" class="w-[42%] pr-8 pb-4 text-[0.9375rem] font-semibold text-ink-2">
+                Term
+              </th>
+              <th scope="col" class="pb-4 text-[0.9375rem] font-semibold text-ink-2">
+                What it is
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {terms.map((t) => (
               <tr class="border-b border-rule">
                 <th scope="row" class="py-5 pr-8 align-top text-[1.0625rem] font-semibold">
                   {t.label}
                 </th>
-                <td class="py-5 align-top text-ink-2">{isTBD(t.value) ? <Tbd>{t.tbdNote ?? t.label}</Tbd> : t.value}</td>
+                <td class="py-5 align-top text-ink-2">
+                  {isTBD(t.value) ? <Tbd>{t.tbdNote ?? t.label}</Tbd> : t.value}
+                </td>
               </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
 </section>
 
 <style>
   /* The shared TBD marker, padded so its text clears the dashed edge. */
+  .terms summary {
+    list-style: none;
+  }
+  .terms summary::-webkit-details-marker {
+    display: none;
+  }
+  .terms summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .terms :global(.terms__chev) {
+    transition: transform var(--dur-micro) var(--ease-out);
+  }
+  .terms[open] :global(.terms__chev) {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .terms :global(.terms__chev) {
+      transition: none;
+    }
+  }
   td :global([data-tbd]) {
     display: inline-block;
     padding: 4px 8px;

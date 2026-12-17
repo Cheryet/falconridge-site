@@ -1,45 +1,52 @@
 ---
 /**
- * What the studio does, as rows: the head block held on four columns, the six services in their two groups on eight.
+ * What I do: the seven services as three groups, each a card with one line and its "starting at" price. Prices are
+ * read from src/content/pricing.ts so this never drifts from the pricing page. One action: See all services.
+ * Every service page stays in the menu, the footer and /services.
  */
-import ServiceList from "@/components/sections/ServiceList.astro";
+import { ArrowRight } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink.astro";
-import { services, serviceGroups, type ServiceGroup } from "@/config/site";
 import { servicesSection } from "@/content/home";
+import { buildPlans, monthlyPlans, automationPlans } from "@/content/pricing";
 
-const groups = (Object.keys(serviceGroups) as ServiceGroup[]).map((key) => ({
-  key,
-  ...serviceGroups[key],
-  items: services.filter((s) => s.group === key),
-}));
+const plan = (list: { id: string; price: string }[], id: string) => list.find((p) => p.id === id)?.price ?? "";
+const prices: Record<string, { price: string; unit: string; note?: string }> = {
+  websites: { price: plan(buildPlans, "starter"), unit: "one-time", note: `Care plan from $${plan(monthlyPlans, "care")} a month` },
+  found: { price: plan(monthlyPlans, "grow"), unit: "a month" },
+  automations: { price: plan(automationPlans, "one-automation"), unit: "setup" },
+};
 ---
 
-<section class="section-l border-t border-rule bg-card" aria-labelledby="services-title">
-  <div class="container-page grid-12 gap-y-12" data-reveal-group>
-    <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-      <h2 id="services-title" class="max-w-[11ch]">{servicesSection.title}</h2>
-      <p class="lead mt-5 text-ink-2">{servicesSection.lead}</p>
-      <ButtonLink href={servicesSection.linkHref} variant="outline" class="mt-8">{servicesSection.linkLabel}</ButtonLink>
+<section class="section-l bg-card" aria-labelledby="services-title">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+      <h2 id="services-title">{servicesSection.title}</h2>
+      <ButtonLink href={servicesSection.linkHref} variant="outline" class="max-sm:hidden">{servicesSection.linkLabel}</ButtonLink>
     </div>
-
-    <div class="col-span-12 grid gap-16 lg:col-span-8">
+    <ul class="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-6">
       {
-        groups.map((g) => (
-          <div>
-            <h3 class="mb-3 text-base font-semibold tracking-normal text-ink">{g.title}</h3>
-            <ServiceList items={g.items} headingLevel="h4" />
-          </div>
-        ))
+        servicesSection.groups.map((g) => {
+          const p = prices[g.id];
+          return (
+            <li class="flex flex-col rounded-xl border border-rule bg-paper p-6 lg:p-8">
+              <h3 class="text-xl">
+                <a href={g.href} class="inline-flex min-h-11 items-center gap-2 rounded-sm underline-offset-4 hover:underline">
+                  {g.title}
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+                </a>
+              </h3>
+              <p class="mt-1 text-base leading-6 text-ink-2">{g.text}</p>
+              <p class="mt-auto pt-5 text-ink">
+                <span class="text-sm text-ink-2">From </span>
+                <span class="font-display text-2xl font-(--display-weight) tabular-nums">${p.price}</span>
+                <span class="text-sm text-ink-2"> {p.unit}</span>
+              </p>
+              {p.note && <p class="mt-1 text-sm text-ink-2">{p.note}</p>}
+            </li>
+          );
+        })
       }
-    </div>
+    </ul>
+    <ButtonLink href={servicesSection.linkHref} variant="outline" class="mt-6 w-full sm:hidden">{servicesSection.linkLabel}</ButtonLink>
   </div>
 </section>
-
-<style>
-  h1,
-  h2 {
-    overflow-wrap: break-word;
-    min-width: 0;
-    text-wrap: balance;
-  }
-</style>

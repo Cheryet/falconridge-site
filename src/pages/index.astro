@@ -7,8 +7,8 @@ import HomeHero from "@/components/home/HomeHero.astro";
 import ServicesOverview from "@/components/home/ServicesOverview.astro";
 import FeaturedWork from "@/components/home/FeaturedWork.astro";
 import HowItWorks from "@/components/home/HowItWorks.astro";
-import WhyLocal from "@/components/home/WhyLocal.astro";
-import Industries from "@/components/home/Industries.astro";
+import AuditStrip from "@/components/home/AuditStrip.astro";
+import MeetCorbin from "@/components/home/MeetCorbin.astro";
 import { faqPage } from "@/lib/schema";
 import { meta, faq, cta } from "@/content/home";
 ---
@@ -17,11 +17,11 @@ import { meta, faq, cta } from "@/content/home";
   <HomeHero />
   <FeaturedWork />
   <ServicesOverview />
+  <AuditStrip />
+  <MeetCorbin />
   <HowItWorks />
-  <Industries />
-  <WhyLocal />
-  <FAQ items={faq.items} title={faq.title} lead={faq.lead}>
+  <FAQ items={faq.items} title={faq.title}>
     <ButtonLink slot="aside" href={faq.linkHref} variant="outline">{faq.linkLabel}</ButtonLink>
   </FAQ>
-  <CTABand title={cta.title} lead={cta.lead} />
+  <CTABand title={cta.title} lead={null} call />
 </BaseLayout>

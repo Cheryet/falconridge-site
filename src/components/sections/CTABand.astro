@@ -21,7 +21,10 @@ import ButtonLink from "@/components/ButtonLink.astro";
 
 interface Props {
   title?: string;
-  lead?: string;
+  /** Pass null for a shorter panel with no lead line. */
+  lead?: string | null;
+  /** Adds a tap-to-call button as the second action (in place of `secondary`), when the phone number is set. */
+  call?: boolean;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string } | null;
 }
@@ -29,12 +32,16 @@ const {
   title = "Not sure where your website stands?",
   lead = "Get a free, plain-language review of your site's speed, how it works on phones, your Google listing and whether AI search tools can find you. No obligation.",
   primary = primaryCta,
-  secondary = secondaryCta,
+  secondary: secondaryProp = secondaryCta,
+  call = false,
 } = Astro.props;
+const callable = call && !isTBD(site.phone) && !isTBD(site.phoneHref);
+const secondary = callable ? { label: `Call ${site.phone}`, href: `tel:${site.phoneHref}` } : secondaryProp;
 
 // Only facts already in config: the audit's "free, no obligation" when the band offers it, the reply promise, the area.
 const offersAudit = primary.href === primaryCta.href || secondary?.href === primaryCta.href;
-const reassurance = [
+// The short panel (lead: null) drops the reassurance list too.
+const reassurance = lead === null ? [] : [
   offersAudit ? "Free audit, no obligation" : null,
   isTBD(site.responseTime) ? null : `We reply ${site.responseTime}`,
   site.serviceAreaText,
@@ -54,9 +61,9 @@ const reassurance = [
       </svg>
       <div class="grid-12 items-center gap-y-10">
         <div class="col-span-12 lg:col-span-8">
-          <h2 class="cta-title max-w-[18ch]">{title}</h2>
-          <p class="lead mt-6 max-w-[54ch] text-deep-muted">{lead}</p>
-          <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <h2 class:list={["cta-title max-w-[18ch]", lead === null && "max-lg:pr-24 sm:max-lg:pr-32"]}>{title}</h2>
+          {lead && <p class="lead mt-6 max-w-[54ch] text-deep-muted">{lead}</p>}
+          <div class:list={["flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center", lead ? "mt-10" : "mt-8"]}>
             <ButtonLink href={primary.href} size="xl" class="w-full sm:w-auto">{primary.label}</ButtonLink>
             {
               secondary && (
@@ -79,7 +86,13 @@ const reassurance = [
             )
           }
         </div>
-        <div class="col-span-12 -mt-4 justify-self-end lg:col-span-4 lg:col-start-9 lg:mt-0" aria-hidden="true">
+        <div
+          class:list={[
+            "col-span-12 justify-self-end lg:col-span-4 lg:col-start-9 lg:mt-0",
+            lead === null ? "max-lg:absolute max-lg:top-6 max-lg:right-6" : "-mt-4",
+          ]}
+          aria-hidden="true"
+        >
           <svg class="cta-mark w-20 max-w-full sm:w-28 lg:w-[16rem]" viewBox="10 10 80 80" focusable="false">
             <path
               d="M83.3,45.5v-9.7c0-1.4,1.1-2.5,2.5-2.5h1.7c1.4,0,2.5-1.1,2.5-2.5v-3.6C90,17.9,82.6,10,73.4,10c-8.9,0-16.2,6.9-16.7,15.7 c0,0.6-0.3,1.2-0.7,1.7c-5.1,5.1-36.4,36.4-44.2,44.2c-1,1-1,2.6,0,3.5l1.2,1.2c1,1,2.6,1,3.5,0l5.6-5.6c0.5-0.5,1.1-0.7,1.8-0.7 h10.4c1.4,0,2.5,1.1,2.5,2.5v8.3c0,1.4-1.1,2.5-2.5,2.5H12.5c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h75 c1.4,0,2.5-1.1,2.5-2.5v-1.7c0-1.4-1.1-2.5-2.5-2.5H63c-0.9,0-1.8-0.5-2.2-1.4l-4.2-8.3C55.8,72,57,70,58.9,70h0 C72.4,70,83.3,59,83.3,45.5z M63.3,22.9c0-0.6,0.2-1.2,0.7-1.7c7.9-8.3,17.6-3.9,19.1,3.4c0.2,1.1-0.6,2.1-1.7,2.1 c-2.4,0-6.4,0-8.9,0c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h1.7c1.4,0,2.5,1.1,2.5,2.5v6.4c0,11.6-9.4,21.1-21.1,21.1h0 c-1.9,0-2.8-2.3-1.5-3.6c5.7-6,9.3-14.1,9.3-23L63.3,22.9z M33.7,59.1l18.7-18.7c1.6-1.6,4.3-0.5,4.3,1.8v0 c0,11.7-9.5,21.2-21.2,21.2h0C33.2,63.3,32.1,60.6,33.7,59.1z M50,83.3h-4.2c-1.4,0-2.5-1.1-2.5-2.5v-8.3c0-1.4,1.1-2.5,2.5-2.5h0 c0.9,0,1.8,0.5,2.2,1.4l4.2,8.3C53.1,81.4,51.9,83.3,50,83.3z"

@@ -38,54 +38,110 @@ export const trust: { label: string; items: TrustItem[] } = {
   ],
 };
 
+/**
+ * The seven services as three groups. Prices come from src/content/pricing.ts (see ServicesOverview), never typed here.
+ * Every service page stays linked from the menu, the footer and /services.
+ */
 export const servicesSection = {
-  title: "A site first, then getting found",
-  lead: "A website that works on a phone, then the work that keeps it found: Google, Maps and AI answers.",
+  title: "What I do",
   linkLabel: "See all services",
   linkHref: "/services",
-};
-
-export const featuredWork = {
-  title: "Hansen’s Excavating",
-  lead: "Real work for a real southern Alberta business, shown as it is.",
-  client: "Hansen’s Excavating",
-  industry: "Excavation and trucking, southern Alberta",
-  summary:
-    "A one-page website for a family-run excavation and trucking company. It lays out their services, tells their story and gives visitors a clear way to get in touch.",
-  imageAlt: "The home page of the Hansen’s Excavating website, with the company name and a link to get in touch",
-  linkLabel: "Read the Hansen’s case study",
-  allWorkLabel: "See all work",
-};
-
-export type Step = { icon: "phone-call" | "pen-tool" | "rocket" | "sprout"; title: string; text: string };
-
-export const howItWorks: { title: string; lead: string; steps: Step[] } = {
-  title: "From first call to live site",
-  lead: "Four stages, and you always know which one you're in.",
-  steps: [
+  groups: [
     {
-      icon: "phone-call",
-      title: "Discovery call",
-      text: "A short chat about your business, your customers and what you need the website to do. No pressure.",
+      id: "websites",
+      title: "Websites",
+      text: "A fast, phone-first site built around your business, with hosting and care after launch if you want it.",
+      href: "/services/web-design",
     },
     {
-      icon: "pen-tool",
-      title: "Design",
-      text: "We plan your pages and design how they look. You see it and give feedback before anything is built.",
+      id: "found",
+      title: "Get found on Google",
+      text: "Your Google Business Profile, local search and AI answers, kept up every month.",
+      href: "/services/local-seo",
     },
     {
-      icon: "rocket",
-      title: "Build and launch",
-      text: "We build a fast, mobile-friendly site, set up the basics for Google, and put it live on your domain.",
-    },
-    {
-      icon: "sprout",
-      title: "Care and grow",
-      text: "We keep it updated, backed up and secure, and help more local customers find you over time.",
+      id: "automations",
+      title: "Automations",
+      text: "Repeat office jobs, like sorting enquiries and drafting replies for you to approve, set up for you.",
+      href: "/services/business-automations",
     },
   ],
 };
 
+/** The compact audit band between the services and Corbin. */
+export const auditStrip = {
+  text: "Not sure where your website stands? I’ll review your site and Google listing for free, in plain language.",
+};
+
+/** Meet Corbin. Built from the About page; the photo is the About page's (story.photo in src/content/about.ts). */
+export const meetCorbin = {
+  title: "Meet Corbin",
+  paragraphs: [
+    "I’m Corbin. I run Falcon Ridge Media on my own, so the person you talk to on the first call is the person who designs, builds and looks after your site.",
+    "If you’re near Lethbridge, we can meet in person. Farther out, a phone or video call works just as well.",
+  ],
+  area: "Based in Lethbridge, working with businesses across southern Alberta.",
+  linkLabel: "More about me",
+  linkHref: "/about",
+};
+
+export const featuredWork = {
+  title: "Hansen’s Excavating",
+  /** One sentence: the hero already shows the site, so this section only says what the job was. */
+  summary: "My first client project: a one-page site for a family excavation and trucking company in Taber.",
+  imageAlt: "The home page of the Hansen’s Excavating website, with the company name and a link to get in touch",
+  linkLabel: "Read the Hansen’s case study",
+};
+
+export type Step = { icon: "phone-call" | "pen-tool" | "rocket" | "sprout"; title: string; text: string };
+
+export const howItWorks: { title: string; steps: Step[] } = {
+  title: "How it works",
+  steps: [
+    { icon: "phone-call", title: "Call", text: "A short chat about your business and what the site needs to do." },
+    { icon: "pen-tool", title: "Design", text: "I plan the pages and show you the design before I build anything." },
+    { icon: "rocket", title: "Build and launch", text: "I build it, set up the Google basics and put it live." },
+    { icon: "sprout", title: "Care", text: "If you want, I keep it updated, backed up and easy to find." },
+  ],
+};
+
+
+
+export const faq: { title: string; lead: string; linkLabel: string; linkHref: string; items: FaqItem[] } = {
+  title: "Questions owners ask first",
+  lead: "Short answers to what local business owners ask me most.",
+  linkLabel: "Read all FAQs",
+  linkHref: "/faq",
+  items: [
+    {
+      question: "How much does a website cost?",
+      answer:
+        "It depends on how many pages you need and what the site has to do. My prices are published on the pricing page, so you can see the starting point before we talk.",
+    },
+    {
+      question: "Do I own my website and domain?",
+      answer:
+        "Yes. Your domain and your content belong to you. If you ever decide to move on, you can take them with you.",
+    },
+    {
+      question: "Do you only work with businesses in Lethbridge?",
+      answer:
+        "I’m based in Lethbridge and work with businesses across southern Alberta. I’m happy to meet in person where I can, or talk by phone or video call.",
+    },
+    {
+      question: "What is AI search visibility?",
+      answer:
+        "More people now ask tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews for recommendations. AI search visibility is the work of making your business clear and easy for those tools to find and name.",
+    },
+  ],
+};
+
+export const cta = {
+  title: "Ready to talk about your website?",
+};
+
+/* UNUSED since 2026-12-17: the home page no longer shows these sections. Delete them together with
+   src/components/home/WhyLocal.astro and src/components/home/Industries.astro (left for Corbin to remove). */
 export const whyLocal = {
   title: "Lethbridge, and the towns around it",
   lead: "You can meet the person building your website, and they know where your customers live.",
@@ -132,37 +188,3 @@ export const industries = {
     },
   ],
 } as const;
-
-export const faq: { title: string; lead: string; linkLabel: string; linkHref: string; items: FaqItem[] } = {
-  title: "Questions owners ask first",
-  lead: "Short answers to what local business owners ask us most.",
-  linkLabel: "Read all FAQs",
-  linkHref: "/faq",
-  items: [
-    {
-      question: "How much does a website cost?",
-      answer:
-        "It depends on how many pages you need and what the site has to do. Our prices are published on our pricing page, so you can see the starting point before we talk.",
-    },
-    {
-      question: "Do I own my website and domain?",
-      answer:
-        "Yes. Your domain and your content belong to you. If you ever decide to move on, you can take them with you.",
-    },
-    {
-      question: "Do you only work with businesses in Lethbridge?",
-      answer:
-        "We're based in Lethbridge and work with businesses across southern Alberta. We're happy to meet in person where we can, or talk by phone or video call.",
-    },
-    {
-      question: "What is AI search visibility?",
-      answer:
-        "More people now ask tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews for recommendations. AI search visibility is the work of making your business clear and easy for those tools to find and name.",
-    },
-  ],
-};
-
-export const cta = {
-  title: "Not sure where your website stands?",
-  lead: "A free, plain-language review of your site, your Google listing and your AI search visibility.",
-};

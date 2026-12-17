@@ -1,14 +1,14 @@
 ---
 /**
- * One plan: the emphasis strip (if any), name, who it suits, the price line large, what's included as a checklist,
- * and the actions. On phones it's a single column (a subgrid of six rows). From 48rem it's a row: name, who it suits,
- * price and actions on the left, what's included on the right, so the whole card fits on a laptop screen.
- * The suggested plan (the one with the primary action) gets a 2px ink frame; its emphasis text is a strip
- * attached to the top of the card. Two rules per card: above the price and above the actions.
- * Structure from 21st.dev Sites, Cap pricing section (cap.so) and "Two-Plan Pricing Cards" (21st.dev/@ln-dev7/components/pricing-16),
- * rebuilt on our tokens with no JS. A TBD price renders as a visible <Tbd> marker at price size.
+ * One plan, shown short: the emphasis strip (if any), the name, who it suits, the "starting at" price and one button.
+ * Everything else (what's included and the link to the related service page) sits in one disclosure below, closed by
+ * default at every width, so a visitor can compare packages at a glance and open only the one they care about.
+ * Phones: one column. From 48rem: name and who it suits on the left, price and button on the right, the disclosure
+ * across the full width under both.
+ * The suggested plan (the one with the primary action) gets a 2px ink frame and the filled button.
+ * A TBD price renders as a visible <Tbd> marker at price size.
  */
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink.astro";
 import Tbd from "@/components/Tbd.astro";
 import { isTBD } from "@/config/site";
@@ -20,65 +20,46 @@ interface Props {
 const { plan } = Astro.props;
 const headingId = `plan-${plan.id}`;
 const featured = Boolean(plan.cta.primary);
-// Phones see the first three items and a toggle for the rest (mobile audit M-H3); wider screens see the whole list.
-const shown = plan.included.slice(0, 3);
-const rest = plan.included.slice(3);
 ---
 
-<article aria-labelledby={headingId} data-featured={featured ? "" : undefined} class="plan-card row-span-6 grid grid-rows-subgrid gap-y-0 rounded-lg bg-card md:row-span-1 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:grid-rows-[auto_auto_auto_auto_auto_1fr] md:gap-x-12">
-  {plan.emphasis ? <p class="plan-strip text-[0.9375rem] font-semibold text-ink md:col-span-2">{plan.emphasis}</p> : <div aria-hidden="true" class="md:col-span-2"></div>}
+<article aria-labelledby={headingId} data-featured={featured ? "" : undefined} class="plan-card grid rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12">
+  {plan.emphasis && <p class="plan-strip text-[0.9375rem] font-semibold text-ink md:col-span-2">{plan.emphasis}</p>}
 
-  <h3 id={headingId} class="text-[1.75rem] leading-tight md:col-start-1">{plan.name}</h3>
-
-  <p class="mt-3 max-w-[40ch] text-base leading-6 text-ink-2 md:col-start-1">{plan.bestFor}</p>
-
-  <div class="mt-5 border-t border-ink pt-5 sm:mt-8 sm:pt-6 md:col-start-1">
-    <p class="text-base text-ink-2">Starting at</p>
-    <p class="price mt-2">
-      {isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}
-    </p>
-    <p class="mt-1.5 text-base text-ink-2 sm:mt-3">{billingLabel[plan.billing]}</p>
+  <div>
+    <h3 id={headingId} class="text-[1.75rem] leading-tight">{plan.name}</h3>
+    <p class="mt-3 max-w-[44ch] text-base leading-6 text-ink-2">{plan.bestFor}</p>
   </div>
 
-  <div class="mt-6 sm:mt-10 md:col-start-2 md:row-span-5 md:row-start-2 md:mt-0">
-    <h4 class="text-[0.9375rem]">What’s included</h4>
-    <ul class="mt-2 sm:mt-3" role="list">
+  <div class="mt-5 flex flex-col gap-5 border-t border-ink pt-5 md:mt-0 md:border-t-0 md:pt-0">
+    <p>
+      <span class="block text-base text-ink-2">Starting at</span>
+      <span class="price mt-2 block">{isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}</span>
+      <span class="mt-1.5 block text-base text-ink-2">{billingLabel[plan.billing]}</span>
+    </p>
+    <ButtonLink href={plan.cta.href} variant={featured ? "default" : "outline"} size="lg" class="w-full sm:w-auto md:self-start">
+      {plan.cta.label}
+    </ButtonLink>
+  </div>
+
+  <details class="plan-more mt-5 border-t border-rule md:col-span-2 md:mt-7">
+    <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 pt-1 text-[0.9375rem] font-semibold text-ink">
+      What’s included ({plan.included.length})
+      <ChevronDown aria-hidden="true" className="plan-more__chev size-4.5 shrink-0 text-ink-2" strokeWidth={2.25} />
+    </summary>
+    <ul role="list" class="mt-1 md:columns-2 md:gap-x-12">
       {
-        shown.map((item) => (
-          <li class="flex items-start gap-3 py-2 text-[0.9375rem] leading-6">
+        plan.included.map((item) => (
+          <li class="flex break-inside-avoid items-start gap-3 py-2 text-[0.9375rem] leading-6">
             <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
             <span>{item}</span>
           </li>
         ))
       }
     </ul>
-    {
-      rest.length > 0 && (
-        <details class="more">
-          <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
-            Show all {plan.included.length} included
-          </summary>
-          <ul role="list">
-            {rest.map((item) => (
-              <li class="flex items-start gap-3 py-2 text-[0.9375rem] leading-6">
-                <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )
-    }
-  </div>
-
-  <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 self-end border-t border-rule pt-5 sm:mt-6 sm:gap-y-4 sm:pt-7 md:col-start-1 md:row-start-5">
-    <ButtonLink href={plan.cta.href} variant={featured ? "default" : "outline"} size="lg" class="w-full sm:w-auto">
-      {plan.cta.label}
-    </ButtonLink>
-    <a href={plan.more.href} class="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
+    <a href={plan.more.href} class="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
       {plan.more.label}
     </a>
-  </div>
+  </details>
 </article>
 
 <style>
@@ -90,27 +71,26 @@ const rest = plan.included.slice(3);
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  /* The rest of "What's included". Phones get the toggle. From sm the list is simply open: the summary is hidden and
-     the content shown, but only where the browser can style ::details-content, so older browsers keep a working toggle. */
-  .more summary::-webkit-details-marker {
-    display: none;
-  }
-  .more summary {
+  .plan-more summary {
     list-style: none;
   }
-  .more summary:focus-visible {
+  .plan-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .plan-more summary:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
+    border-radius: 2px;
   }
-  @supports selector(::details-content) {
-    @media (min-width: 40rem) {
-      .more summary {
-        display: none;
-      }
-      .more::details-content {
-        content-visibility: visible;
-        display: contents;
-      }
+  .plan-more :global(.plan-more__chev) {
+    transition: transform var(--dur-micro) var(--ease-out);
+  }
+  .plan-more[open] :global(.plan-more__chev) {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan-more :global(.plan-more__chev) {
+      transition: none;
     }
   }
   /* The shared TBD marker, set at price size so the open price reads as the price line. */

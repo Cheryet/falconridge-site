@@ -16,6 +16,9 @@ interface Props {
   class?: string;
 }
 const { items, title = "Questions we often hear", lead, openFirst = false, class: className } = Astro.props;
+// The aside (usually "Read all FAQs") sits under the head on desktop, and after the questions below 64rem so the
+// questions come first on a phone. Rendered once, placed twice, each copy shown at one width only.
+const aside = Astro.slots.has("aside") ? await Astro.slots.render("aside") : "";
 ---
 
 <section class:list={["section-l", className]}>
@@ -23,7 +26,7 @@ const { items, title = "Questions we often hear", lead, openFirst = false, class
     <div class="col-span-12 lg:col-span-4">
       <h2 class="max-w-[14ch]">{title}</h2>
       {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
-      <div class="mt-8 empty:hidden"><slot name="aside" /></div>
+      {aside && <div class="mt-8 max-lg:hidden" set:html={aside} />}
     </div>
     <div class="col-span-12 border-t border-ink lg:col-span-8">
       {
@@ -33,6 +36,7 @@ const { items, title = "Questions we often hear", lead, openFirst = false, class
           </FaqRow>
         ))
       }
+      {aside && <div class="mt-8 lg:hidden" set:html={aside} />}
     </div>
   </div>
 </section>
