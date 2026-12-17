@@ -1,23 +1,25 @@
 ---
 /**
  * Two plans side by side as one real table (shown from 64rem; phones get the PlanCard stack instead). The column
- * heads hold each plan's name, its "Best for" line, the price and its one button; the rows below line up the same
- * thing for both plans, so the differences are easy to see. A dash means "not included" (read out as such);
+ * heads hold each plan's name, its "Best for" line, the price and its one button. Then one "Both include" row lists
+ * what the two have in common, once, and the rows below compare only what differs. A dash means "not included" (read out as such);
  * an open [TBD] cell shows the visible marker. The suggested plan's column (the one with the primary action) sits
  * on the white card surface with a 2px ink rule on top.
  */
 import ButtonLink from "@/components/ButtonLink.astro";
 import Tbd from "@/components/Tbd.astro";
 import { isTBD } from "@/config/site";
-import { billingLabel, type CompareRow, type Plan } from "@/content/pricing";
+import { Check } from "lucide-react";
+import { billingLabel, type Comparison, type Plan } from "@/content/pricing";
 
 interface Props {
   plans: Plan[];
-  rows: CompareRow[];
+  compare: Comparison;
   caption: string;
   class?: string;
 }
-const { plans, rows, caption, class: className } = Astro.props;
+const { plans, compare, caption, class: className } = Astro.props;
+const rows = compare.rows;
 ---
 
 <div class:list={["compare-wrap", className]}>
@@ -47,6 +49,22 @@ const { plans, rows, caption, class: className } = Astro.props;
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <th scope="row" class="cell align-top text-[0.9375rem] font-semibold text-ink">{plans.length === 2 ? "Both include" : "All include"}</th>
+        <td colspan={plans.length} class="cell shared">
+          <!-- One list across both columns, tinted, so it reads as shared rather than as one column per plan. -->
+          <ul class="grid gap-y-1 rounded-lg bg-paper-2 px-5 py-3" role="list">
+            {
+              compare.shared.map((item) => (
+                <li class="flex items-start gap-3 py-1 text-[0.9375rem] leading-6">
+                  <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </td>
+      </tr>
       {
         rows.map((row) => (
           <tr>

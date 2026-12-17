@@ -167,7 +167,8 @@
     }
   }
   .cta-title {
-    font-size: var(--text-display-s);
+    /* A closing banner is a key section, never larger than the page's H1. */
+    font-size: var(--text-section);
     line-height: 1.02;
   }
   .cta-route path,

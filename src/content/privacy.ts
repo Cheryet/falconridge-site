@@ -224,6 +224,6 @@ export const privacy: LegalDocument = {
   ],
   cta: {
     title: "Questions about your information?",
-    lead: "Send us a note and Corbin will reply personally. No forms you don't need, no mailing lists.",
+    lead: "Send a note and I’ll reply personally. No forms you don't need, no mailing lists.",
   },
 };

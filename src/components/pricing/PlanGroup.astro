@@ -2,15 +2,15 @@
 /**
  * A group of plans under one head. Three head layouts, so neighbouring groups never look the same:
  * "above": the head split across the top (head on six columns, lead on five), the plans across all twelve.
- * "center": the head and lead centred over the plans.
+ * "stack": the head with the lead under it, left-aligned in a narrow column over the plans.
  * "side": the head block held on four columns (sticky on desktop), the plans on eight.
  * With `compare` rows, a pair of plans shows as one side-by-side table from 64rem (PlanCompare) and as stacked
  * cards below that (PlanCard). Without them, the cards show at every width.
- * The default slot renders after the plans (used for the reassurance lines under the website builds).
+ * The default slot renders after the plans (the reassurance lines).
  */
 import PlanCard from "./PlanCard.astro";
 import PlanCompare from "./PlanCompare.astro";
-import type { CompareRow, Plan } from "@/content/pricing";
+import type { Comparison, Plan } from "@/content/pricing";
 
 interface Props {
   id: string;
@@ -19,8 +19,8 @@ interface Props {
   plans: Plan[];
   /** A small line under the lead. */
   note?: string;
-  compare?: CompareRow[];
-  layout?: "side" | "above" | "center";
+  compare?: Comparison;
+  layout?: "side" | "above" | "stack";
   class?: string;
 }
 const { id, title, lead, plans, note, compare, layout = "side", class: className } = Astro.props;
@@ -51,11 +51,11 @@ const hasAfter = Astro.slots.has("default");
       )
     }
     {
-      layout === "center" && (
-        <div class="col-span-12 mx-auto max-w-[44rem] text-center">
-          <h2 id={headingId} class="mx-auto max-w-[18ch]">{title}</h2>
+      layout === "stack" && (
+        <div class="col-span-12 max-w-[44rem]">
+          <h2 id={headingId} class="max-w-[18ch]">{title}</h2>
           <p class="lead mt-5 text-ink-2">{lead}</p>
-          {note && <p class="mx-auto mt-5 max-w-[48ch] text-base leading-6 text-ink-2">{note}</p>}
+          {note && <p class="mt-5 max-w-[48ch] text-base leading-6 text-ink-2">{note}</p>}
         </div>
       )
     }
@@ -63,7 +63,7 @@ const hasAfter = Astro.slots.has("default");
       <div data-reveal-group class:list={["grid gap-y-6", compare && "lg:hidden"]}>
         {plans.map((plan) => <PlanCard plan={plan} />)}
       </div>
-      {compare && <PlanCompare plans={plans} rows={compare} caption={`${title}: the packages compared`} class="max-lg:hidden" />}
+      {compare && <PlanCompare plans={plans} compare={compare} caption={`${title}: the packages compared`} class="max-lg:hidden" />}
       {hasAfter && <div class="mt-10 lg:mt-14"><slot /></div>}
     </div>
   </div>

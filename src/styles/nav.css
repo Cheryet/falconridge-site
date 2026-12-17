@@ -75,9 +75,10 @@
     align-self: center;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
+    /* 44 x 44 target (WCAG 2.5.5); the negative start margin keeps the arrow beside "Services". */
+    width: 2.75rem;
     height: 2.75rem;
-    margin-inline-end: 0.5rem;
+    margin-inline: -0.5rem 0;
     border-radius: var(--radius-card);
     color: var(--color-ink-2);
     cursor: pointer;

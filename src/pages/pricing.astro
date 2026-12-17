@@ -4,6 +4,7 @@ import PageHero from "@/components/sections/PageHero.astro";
 import FAQ from "@/components/sections/FAQ.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import PlanGroup from "@/components/pricing/PlanGroup.astro";
+import Reassurance from "@/components/pricing/Reassurance.astro";
 import IncludedGrid from "@/components/pricing/IncludedGrid.astro";
 import PaymentTerms from "@/components/pricing/PaymentTerms.astro";
 import { primaryCta } from "@/config/site";
@@ -15,7 +16,8 @@ import {
   automationPlans,
   buildCompare,
   monthlyCompare,
-  reassurance,
+  buildReassurance,
+  monthlyReassurance,
   includedEverywhere,
   paymentTerms,
   pricingFaqs,
@@ -38,18 +40,11 @@ const crumbs: Crumb[] = [
   </PageHero>
 
   <PlanGroup id={p.build.id} title={p.build.title} lead={p.build.lead} plans={buildPlans} compare={buildCompare} note={p.hero.note} layout="above" class="section-l">
-    <ul class="grid gap-x-10 gap-y-6 border-t border-ink pt-8 md:grid-cols-3" aria-label="Before you choose">
-      {
-        reassurance.map((r) => (
-          <li>
-            <p class="font-semibold text-ink">{r.title}</p>
-            <p class="mt-1 text-base leading-6 text-ink-2">{r.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <Reassurance items={buildReassurance} label="Before you choose a website package" />
   </PlanGroup>
-  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} compare={monthlyCompare} layout="center" class="band border-y border-rule bg-paper-2" />
+  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} compare={monthlyCompare} layout="stack" class="band border-y border-rule bg-paper-2">
+    <Reassurance items={monthlyReassurance} label="Before you choose a monthly plan" />
+  </PlanGroup>
   <PlanGroup
     id={p.automations.id}
     title={p.automations.title}

@@ -20,7 +20,7 @@ export const contactForm = {
   intro: "Your name, a way to reply and a line about what you need. That’s it.",
   submitLabel: "Send message",
   successTitle: "Thanks, your message is on its way",
-  successBody: "I've got it. You'll hear back by email",
+  successBody: "I've got it. You'll hear back by email or phone",
 };
 
 /** The contact form's fields: one step (Corbin, 2026-12-17). */
@@ -32,8 +32,9 @@ export const contactFields = {
   messageHint: "A sentence or two is plenty.",
   servicesLegend: "What it’s about",
   servicesHint: "Tick any that fit, or skip it.",
+  planLabel: "Package you’re asking about",
   notSure: "Not sure yet",
-  more: "Add business details (optional)",
+  more: "More details (optional)",
   businessLabel: "Business name",
   websiteLabel: "Current website",
 };
@@ -60,7 +61,7 @@ export const contactNext = {
   steps: [
     {
       title: "I read it properly",
-      body: "Corbin reads every message himself. No sales team, no auto-generated quote.",
+      body: "I read every message myself. No sales team, no auto-generated quote.",
     },
     {
       title: "You get a plain reply",
@@ -90,7 +91,9 @@ export const contactSuccess = {
  * matching service and starts the message, so the visitor doesn't have to say again which plan they meant.
  */
 export const planEnquiries: Record<string, { name: string; service: string }> = {
+  "starter-site": { name: "Starter site", service: "web-design" },
   "business-site": { name: "Business site", service: "web-design" },
+  "grow-plan": { name: "Grow plan", service: "local-seo" },
   "care-plan": { name: "Care plan", service: "hosting-maintenance" },
   "one-automation": { name: "One automation", service: "business-automations" },
   "office-bundle": { name: "Office bundle", service: "business-automations" },

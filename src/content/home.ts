@@ -17,7 +17,7 @@ export const hero = {
   title: "Websites built to get Lethbridge businesses called",
   lead: "A Lethbridge studio for fast, phone-first sites people find on Google.",
   primary: { label: "Get a free website audit", href: "/free-audit" },
-  secondary: { label: "See the Hansen’s site", href: "/work/hansens-excavating" },
+  secondary: { label: "See the Hansen’s case study", href: "/work/hansens-excavating" },
   note: "Serving Lethbridge and southern Alberta",
 };
 

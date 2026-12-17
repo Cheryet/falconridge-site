@@ -19,7 +19,7 @@ const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
 ---
 
 <details class="faq border-b border-rule" open={open}>
-  <summary class="faq-q -mx-3 flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 rounded-md px-3 py-5 [&::-webkit-details-marker]:hidden">
+  <summary class="faq-q -mx-3 flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-6 rounded-md px-3 py-3 sm:min-h-[4.5rem] sm:py-5 [&::-webkit-details-marker]:hidden">
     <Heading class="text-xl [text-wrap:pretty]">{question}</Heading>
     <span class="faq-icon grid size-8 shrink-0 place-items-center rounded-full border border-rule text-ink-2" aria-hidden="true">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">

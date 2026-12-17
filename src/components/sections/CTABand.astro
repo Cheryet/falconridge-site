@@ -27,6 +27,8 @@ interface Props {
   call?: boolean;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string } | null;
+  /** How the service is priced: one line and a link to /pricing, closing a service page (it replaced a separate band). */
+  pricing?: { body: string; href?: string };
 }
 const {
   title = "Not sure where your website stands?",
@@ -34,6 +36,7 @@ const {
   primary = primaryCta,
   secondary: secondaryProp = secondaryCta,
   call = false,
+  pricing,
 } = Astro.props;
 const callable = call && !isTBD(site.phone) && !isTBD(site.phoneHref);
 const secondary = callable ? { label: `Call ${site.phone}`, href: `tel:${site.phoneHref}` } : secondaryProp;
@@ -83,6 +86,16 @@ const reassurance = lead === null ? [] : [
                   </li>
                 ))}
               </ul>
+            )
+          }
+          {
+            pricing && (
+              <p class="mt-8 max-w-[62ch] border-t border-deep-rule pt-6 text-[0.9375rem] leading-6 text-deep-muted">
+                {pricing.body}{" "}
+                <a href={pricing.href ?? "/pricing"} class="font-semibold whitespace-nowrap text-deep-foreground underline underline-offset-4 hover:no-underline">
+                  See pricing
+                </a>
+              </p>
             )
           }
         </div>

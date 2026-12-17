@@ -59,12 +59,14 @@ const itemList = {
   </section>
 
   <section class="band border-y border-rule bg-paper-2" aria-labelledby="not-sure-title">
-    <!-- Centred, so it doesn't repeat the heading-left layout of the section above. -->
-    <div class="container-page">
-      <div class="mx-auto max-w-[44rem] text-center">
-        <h2 id="not-sure-title" class="mx-auto">{c.notSure.title}</h2>
-        <p class="mt-5 text-[1.0625rem] leading-7 text-ink">{c.notSure.body}</p>
-        <ButtonLink href={primaryCta.href} size="lg" variant="outline" class="mt-8">{primaryCta.label}</ButtonLink>
+    <!-- Left-aligned: the heading and text on the left, the action on the right, on a tinted band. -->
+    <div class="container-page grid-12 items-center gap-y-6">
+      <div class="col-span-12 lg:col-span-8">
+        <h2 id="not-sure-title" class="h2-s">{c.notSure.title}</h2>
+        <p class="mt-4 max-w-[60ch] text-[1.0625rem] leading-7 text-ink">{c.notSure.body}</p>
+      </div>
+      <div class="col-span-12 lg:col-span-4 lg:justify-self-end">
+        <ButtonLink href={primaryCta.href} size="lg" variant="outline">{primaryCta.label}</ButtonLink>
       </div>
     </div>
   </section>

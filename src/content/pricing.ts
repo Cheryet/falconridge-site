@@ -5,7 +5,7 @@
  * renders as a visible [TBD] marker instead of a number.
  * Do not add Offer/price schema until real prices are set.
  */
-import { primaryCta, secondaryCta, TBD } from "@/config/site";
+import { secondaryCta, TBD } from "@/config/site";
 import type { FaqItem } from "@/lib/schema";
 
 export type Billing = "one-time" | "setup" | "monthly";
@@ -80,64 +80,60 @@ export const pricingPage = {
 };
 
 /**
- * Comparison rows for a pair of plans. One source for both views: the desktop table shows every row side by side,
- * and each phone card lists its own non-empty cells under "What's included". A cell is the full line as it should
- * read in that list; null means "not included" (shown as a dash in the table); TBD shows a visible [TBD] marker.
+ * What a pair of plans has in common, and where they differ. One source for both views:
+ *   - desktop: a "Both include" list (`shared`), then a table of only the rows that differ (`rows`);
+ *   - phones: each card's "What's included" lists everything, the shared items first, then its own cells.
+ * A row cell is the full line as it should read in that list; null means "not included" (a dash in the table).
  */
 export type CompareRow = { label: string; cells: (string | null)[] };
+export type Comparison = { shared: string[]; rows: CompareRow[] };
 
-/** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded. */
-export const buildCompare: CompareRow[] = [
-  { label: "Pages", cells: ["One to five pages", "Up to ten pages"] },
-  { label: "How it’s built", cells: ["Custom-coded", "Custom-coded"] },
-  {
-    label: "Design",
-    cells: ["Template-based design, set up with your logo, colours and photos", "Custom design, made for your business rather than adapted from a template"],
-  },
-  // Corbin, 2026-12-17: both packages include writing the words.
-  { label: "The words", cells: ["The words written for you, ready for you to change anything you like", "The words written for you, ready for you to change anything you like"] },
-  { label: "Phones and computers", cells: ["Works well on phones, tablets and computers", "Works well on phones, tablets and computers"] },
-  { label: "Contact form", cells: ["Contact form that sends enquiries to your inbox", "Contact form that sends enquiries to your inbox"] },
-  { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup"] },
-  {
-    label: "Search",
-    cells: [
-      "Basic on-page SEO: page titles, descriptions and business details search engines can read",
-      "Local SEO foundations: a page for each main service, local keywords and structured data",
-    ],
-  },
-  { label: "AI search", cells: [null, "Content written or edited so AI search tools can understand and quote it"] },
-];
+/** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded, and both include the words. */
+export const buildCompare: Comparison = {
+  shared: [
+    "Custom-coded",
+    "The words written for you, ready for you to change anything you like",
+    "Works well on phones, tablets and computers",
+    "Contact form that sends enquiries to your inbox",
+    "Google Business Profile setup",
+  ],
+  rows: [
+    { label: "Pages", cells: ["One to five pages", "Up to ten pages"] },
+    {
+      label: "Design",
+      cells: ["Template-based design, set up with your logo, colours and photos", "Custom design, made for your business rather than adapted from a template"],
+    },
+    {
+      label: "Search",
+      cells: [
+        "Basic on-page SEO: page titles, descriptions and business details search engines can read",
+        "Local SEO foundations: a page for each main service, local keywords and structured data",
+      ],
+    },
+    { label: "AI search", cells: [null, "Content written or edited so AI search tools can understand and quote it"] },
+  ],
+};
 
-/**
- * Care (cells[0]) and Grow (cells[1]). Grow is everything in Care plus the rows below the check-in.
- * Corbin, 2026-12-17: Google Business Profile setup is part of Care and Grow; analytics only on Grow.
- */
-export const monthlyCompare: CompareRow[] = [
-  { label: "Hosting", cells: ["Fast, secure hosting", "Fast, secure hosting"] },
-  { label: "Updates", cells: ["Software and security updates", "Software and security updates"] },
-  { label: "Backups", cells: ["Backups on every change, kept for 30 days", "Backups on every change, kept for 30 days"] },
-  {
-    label: "If the site goes down",
-    cells: ["Uptime monitoring, and a response within 24 hours, any day of the week", "Uptime monitoring, and a response within 24 hours, any day of the week"],
-  },
-  {
-    label: "Small edits",
-    cells: [
-      "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
-      "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
-    ],
-  },
-  { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup, then I post updates and new photos, and reply to your reviews"] },
-  { label: "Each month", cells: ["A monthly check-in on how the site is doing", "A short monthly report on calls, clicks and rankings, in plain language"] },
-  { label: "Local SEO", cells: [null, "I tune your pages and listings so you show up for searches like “plumber Lethbridge”"] },
-  { label: "AI search", cells: [null, "I check how ChatGPT and Google’s AI answers describe you, and fix the gaps"] },
-  { label: "Analytics", cells: [null, "Privacy-friendly, cookieless analytics on your site, for the monthly report"] },
-];
+/** Care (cells[0]) and Grow (cells[1]). Corbin, 2026-12-17: GBP setup is part of Care and Grow; analytics only on Grow. */
+export const monthlyCompare: Comparison = {
+  shared: [
+    "Fast, secure hosting",
+    "Software and security updates",
+    "Backups on every change, kept for 30 days",
+    "Uptime monitoring, and a response within 24 hours, any day of the week",
+    "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
+  ],
+  rows: [
+    { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup, then I post updates and new photos, and reply to your reviews"] },
+    { label: "Each month", cells: ["A monthly check-in on how the site is doing", "A short monthly report on calls, clicks and rankings, in plain language"] },
+    { label: "Local SEO", cells: [null, "I tune your pages and listings so you show up for searches like “plumber Lethbridge”"] },
+    { label: "AI search", cells: [null, "I check how ChatGPT and Google’s AI answers describe you, and fix the gaps"] },
+    { label: "Analytics", cells: [null, "Privacy-friendly, cookieless analytics on your site, for the monthly report"] },
+  ],
+};
 
-/** A plan's "What's included" list: its own non-empty cells, in row order. */
-// An open [TBD] cell stays out of the phone list (the desktop table shows it as a marker).
-const cellsFor = (rows: CompareRow[], i: number) => rows.map((r) => r.cells[i]).filter((c): c is string => c !== null && c !== TBD);
+/** A plan's full "What's included" list for its phone card: the shared items, then its own cells, in row order. */
+const cellsFor = (c: Comparison, i: number) => [...c.shared, ...c.rows.map((r) => r.cells[i]).filter((x): x is string => x !== null && x !== TBD)];
 
 export const buildPlans: Plan[] = [
   {
@@ -147,7 +143,7 @@ export const buildPlans: Plan[] = [
     price: "1,499",
     billing: "one-time",
     included: cellsFor(buildCompare, 0),
-    cta: { label: primaryCta.label, href: primaryCta.href, primary: true },
+    cta: { label: "Ask about the Starter site", href: "/contact?plan=starter-site", primary: true },
     more: { label: "More about website design", href: "/services/web-design" },
   },
   {
@@ -180,20 +176,24 @@ export const monthlyPlans: Plan[] = [
     price: "249",
     billing: "monthly",
     included: cellsFor(monthlyCompare, 1),
-    cta: { label: primaryCta.label, href: primaryCta.href, primary: true },
+    cta: { label: "Ask about the Grow plan", href: "/contact?plan=grow-plan", primary: true },
     more: { label: "More about local SEO", href: "/services/local-seo" },
   },
 ];
 
-/** Short reassurance lines under the website packages, from the FAQ answers Corbin gave (2026-12-16). */
-export const reassurance: { title: string; text: string }[] = [
-  {
-    title: "You own it",
-    text: "Once the build is paid, the site, the words and the photos are yours, and the domain is in your name.",
-  },
+/** Short reassurance lines, from the FAQ answers Corbin gave (2026-12-16). `buildReassurance` sits under the website
+ * packages, `monthlyReassurance` under the monthly plans (leaving is about the plans, not the one-time build). */
+export const monthlyReassurance: { title: string; text: string }[] = [
   {
     title: "Leaving is simple",
     text: "After the first 3 months, give 30 days’ notice. You get your files within 7 days, or I move the site for $99.",
+  },
+];
+
+export const buildReassurance: { title: string; text: string }[] = [
+  {
+    title: "You own it",
+    text: "Once the build is paid, the site, the words and the photos are yours, and the domain is in your name.",
   },
   {
     title: "If I’m away",
@@ -217,7 +217,7 @@ export const automationPlans: Plan[] = [
       "Testing on past emails or jobs before it goes live",
       "Error alerts, an off switch and handover notes",
     ],
-    cta: { label: "Ask about One automation", href: "/contact?plan=one-automation", primary: true },
+    cta: { label: "Ask about one automation", href: "/contact?plan=one-automation", primary: true },
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
   {

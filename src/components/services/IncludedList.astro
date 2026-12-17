@@ -1,7 +1,7 @@
 ---
 /**
- * What's included, as a two-column checklist table: the head block split across the top, then a real table,
- * each row the item (with a check, in the heavier weight) and what it means for you. Zero JS.
+ * What's included, as a compact checklist: the head block split across the top, then one list (two columns from
+ * 48rem), each line the item in bold followed by what it means for you. Zero JS.
  */
 import { Check } from "lucide-react";
 import type { Point } from "@/content/services";
@@ -21,30 +21,18 @@ const { title, lead, items, class: className } = Astro.props;
       <h2 id="included-title" class="col-span-12 max-w-[12ch] lg:col-span-6">{title}</h2>
       {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
     </div>
-    <table class="mt-14 w-full border-collapse text-left lg:mt-16">
-      <caption class="visually-hidden">{title}</caption>
-      <thead>
-        <tr class="border-b border-ink">
-          <th scope="col" class="w-[46%] pb-3 text-sm font-semibold text-ink-2">What you get</th>
-          <th scope="col" class="pb-3 text-sm font-semibold text-ink-2">What it means</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          items.map((item) => (
-            <tr class="border-b border-rule align-baseline">
-              <th scope="row" class="py-6 pr-6 font-normal sm:py-7">
-                <span class="flex gap-3 sm:gap-4">
-                  <Check className="mt-1 size-5 shrink-0 self-start text-ink-2" strokeWidth={2} aria-hidden="true" />
-                  <span class="font-display text-lg font-semibold tracking-[-0.01em] sm:text-xl">{item.title}</span>
-                </span>
-              </th>
-              <td class="py-6 text-[1.0625rem] leading-7 text-ink-2 sm:py-7 sm:text-lg">{item.body}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+    <ul class="mt-8 grid gap-x-10 border-t border-ink md:grid-cols-2 lg:mt-10" role="list">
+      {
+        items.map((item) => (
+          <li class="flex gap-3 border-b border-rule py-3.5 text-base leading-6">
+            <Check className="mt-1 size-4 shrink-0 text-ink-2" strokeWidth={2.25} aria-hidden="true" />
+            <span>
+              <strong class="font-semibold text-ink">{item.title}.</strong> <span class="text-ink-2">{item.body}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 

@@ -11,6 +11,7 @@ import { Check } from "lucide-react";
 type Row = { title: string; body?: string };
 
 interface Props {
+  class?: string;
   variant: "steps" | "checks" | "file";
   /** The sheet's own heading, set small at the top of the sheet. */
   title: string;
@@ -19,10 +20,10 @@ interface Props {
   lines?: string[];
   caption?: string;
 }
-const { variant, title, rows = [], lines = [], caption } = Astro.props;
+const { variant, title, rows = [], lines = [], caption, class: className } = Astro.props;
 ---
 
-<figure class="m-0 min-w-0">
+<figure class:list={["m-0 min-w-0", className]}>
   <div class="stage">
     <div class:list={["sheet", variant]}>
       <p class="sheet-title">{title}</p>

@@ -135,14 +135,21 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
 
   // Presets from the address: a pricing card (?plan=care-plan) or a service page (?service=business-automations).
   const [plan, setPlan] = useState("");
+  /** True once a plan came in the address, so its field stays shown even if the visitor clears it. */
+  const [planFromUrl, setPlanFromUrl] = useState(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const p = planEnquiries[params.get("plan") ?? ""];
     const s = serviceEnquiries[params.get("service") ?? ""];
     const service = p?.service ?? s?.service;
-    if (p) setPlan(p.name);
+    if (p) {
+      setPlan(p.name);
+      setPlanFromUrl(true);
+    }
     if (s?.hint) setMessageHint(s.hint);
     if (!service) return;
+    // Show what came in the address: the details open with the service ticked (and the package, if any).
+    setMoreOpen(true);
     setValues((v) => ({
       ...v,
       services: v.services.includes(service) ? v.services : [...v.services, service],
@@ -272,7 +279,7 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
         </div>
       </fieldset>
 
-      <Field id={idFor("message")} label={f.messageLabel} required hint={messageHint} error={errors.message}>
+      <Field id={idFor("message")} label={f.messageLabel} required hint={messageHint} error={errors.message} className="mt-5">
         <textarea
           {...input("message", true)}
           name="message"
@@ -284,31 +291,6 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
         />
       </Field>
 
-      <fieldset className="mt-5" aria-describedby="contact-services-hint">
-        <legend className={cn(labelClass, "mb-0")}>
-          {f.servicesLegend}
-          <span className="ml-1 font-normal text-ink-2">(optional)</span>
-        </legend>
-        <p id="contact-services-hint" className="mt-0.5 text-sm text-ink-2">
-          {f.servicesHint}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {serviceOptions.map((o) => (
-            <label key={o.value} className="fr-chip">
-              <input
-                type="checkbox"
-                name="services"
-                value={o.value}
-                checked={values.services.includes(o.value)}
-                onChange={(e) => toggleService(o.value, e.target.checked)}
-              />
-              <Plus aria-hidden="true" className="fr-chip-off size-4 shrink-0" strokeWidth={2} />
-              <Check aria-hidden="true" className="fr-chip-on size-4 shrink-0" strokeWidth={2.75} />
-              <span>{o.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <details className="fr-more mt-4" open={moreOpen} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
         <summary>
@@ -316,6 +298,41 @@ export default function ContactForm({ endpoint, turnstileSiteKey, submitLabel, s
           {f.more}
         </summary>
         <div className="grid gap-4 pt-2 pb-1 sm:grid-cols-2">
+          {plan !== "" || planFromUrl ? (
+            <Field id="contact-plan" label={f.planLabel} className="sm:col-span-2">
+              <Input
+                id="contact-plan"
+                name="plan"
+                className={inputClass}
+                value={plan}
+                onChange={(e) => setPlan(e.target.value)}
+              />
+            </Field>
+          ) : null}
+          <fieldset className="mt-2 sm:col-span-2" aria-describedby="contact-services-hint">
+            <legend className={cn(labelClass, "mb-0")}>
+              {f.servicesLegend}
+            </legend>
+            <p id="contact-services-hint" className="mt-0.5 text-sm text-ink-2">
+              {f.servicesHint}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {serviceOptions.map((o) => (
+                <label key={o.value} className="fr-chip">
+                  <input
+                    type="checkbox"
+                    name="services"
+                    value={o.value}
+                    checked={values.services.includes(o.value)}
+                    onChange={(e) => toggleService(o.value, e.target.checked)}
+                  />
+                  <Plus aria-hidden="true" className="fr-chip-off size-4 shrink-0" strokeWidth={2} />
+                  <Check aria-hidden="true" className="fr-chip-on size-4 shrink-0" strokeWidth={2.75} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <Field id="contact-business" label={f.businessLabel}>
             <Input
               id="contact-business"

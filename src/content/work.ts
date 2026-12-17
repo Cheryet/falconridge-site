@@ -81,7 +81,7 @@ export const hansensCase = {
   },
   challengeTitle: "The challenge",
   challengeIntro:
-    "Hansen’s has been family owned and operated since 1976, and the second generation now runs the business. For a contractor like this, a website has to answer two questions quickly:",
+    "Hansen’s has been family owned and operated since 1976. Three generations work in the business, and the second generation runs it. For a contractor like this, a website has to answer two questions quickly:",
   challengeQuestions: ["Does this company do the job I need?", "How do I reach them?"],
   /** The original brief in Corbin's or Hansen's own words. Shown only once Corbin supplies it. */
   brief: undefined as string | undefined,

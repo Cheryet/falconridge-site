@@ -67,8 +67,8 @@ export const auditSteps = {
       body: "Your business name, your website (if you have one) and your email.",
     },
     {
-      title: "I review it by hand",
-      body: "Corbin checks it himself, the way Google and AI tools do. No automated report.",
+      title: "I review it myself",
+      body: "I go through your site and listing by hand and check what Google and AI tools can read. No automated report.",
     },
     {
       title: "You get a short written review",

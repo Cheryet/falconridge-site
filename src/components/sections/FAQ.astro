@@ -24,7 +24,7 @@ const aside = Astro.slots.has("aside") ? await Astro.slots.render("aside") : "";
 <section class:list={["section-l", className]}>
   <div class="container-page grid-12 gap-y-10">
     <div class="col-span-12 lg:col-span-4">
-      <h2 class="max-w-[14ch]">{title}</h2>
+      <h2 class="h2-s max-w-[14ch]">{title}</h2>
       {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
       {aside && <div class="mt-8 max-lg:hidden" set:html={aside} />}
     </div>
