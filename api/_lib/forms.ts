@@ -1,7 +1,8 @@
 /**
  * Shared form handling for the two Vercel Functions in /api (audit.ts, contact.ts).
- * Files under /api/_lib are not routes. No dependencies: Web-standard Request/Response and fetch only,
- * so the same code moves to a Cloudflare Pages Function if hosting ever changes.
+ * Files under /api/_lib are not routes. Imports between these files keep the ".js" extension: Vercel runs each one
+ * as an ES module, and Node can't resolve an import without it. No dependencies: Web-standard Request/Response and
+ * fetch only, so the same code moves to a Cloudflare Pages Function if hosting ever changes.
  *
  * Flow for every submission:
  *   1. Accept JSON (the React islands) or urlencoded (the no-JS fallback).

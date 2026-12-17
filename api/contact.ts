@@ -2,7 +2,7 @@
  * POST /api/contact: the two-step contact form (src/components/forms/ContactForm.tsx).
  * Set PUBLIC_FORM_ENDPOINT_CONTACT=/api/contact in the build environment to connect the form.
  */
-import { formHandler, isEmail, lines, list, str } from "./_lib/forms";
+import { formHandler, isEmail, lines, list, str } from "./_lib/forms.js";
 
 const SLUG = /^[a-z0-9-]{2,40}$/;
 

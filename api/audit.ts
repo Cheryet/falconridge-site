@@ -2,7 +2,7 @@
  * POST /api/audit: the free website audit form (src/components/forms/AuditForm.tsx).
  * Set PUBLIC_FORM_ENDPOINT_AUDIT=/api/audit in the build environment to connect the form.
  */
-import { formHandler, isEmail, lines, str } from "./_lib/forms";
+import { formHandler, isEmail, lines, str } from "./_lib/forms.js";
 
 export const POST = formHandler({
   sentPath: "/free-audit",
