@@ -12,8 +12,9 @@
  * and the wires draw in along the flow once by stroke-dashoffset. Reduced motion or JS off: the finished graph.
  *
  * Demo (`demo` prop, the Automations page; Corbin, 2026-12-17): a panel under the graph plays one made-up enquiry
- * through the steps. The visitor presses "Play the example"; the enquiry arrives, is sorted and a reply is drafted
- * (about a second each), then it waits at "You approve" for Approve or Edit. Then it is "sent", logged and the
+ * through the steps. It starts on its own when the panel comes into view (Corbin: nobody would press Play): the
+ * enquiry arrives, is sorted and a reply is drafted (under 5 seconds in all), then it waits at "You approve" for
+ * Approve or Edit. Then it is "sent", logged and the
  * summary appears, with Replay. It sends and stores nothing. Every view is in the HTML, stacked in one grid cell, so
  * the panel's height is fixed by its tallest view and nothing shifts. Real buttons; a polite live region reads each
  * step. Reduced motion: the same steps, switched instantly. JS off: the panel is not shown (html.js), the static
@@ -144,10 +145,8 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
         </p>
         <div class="views" tabindex="-1" data-views>
           <div class="view on" data-view="0">
-            <p class="text-ink-2">Watch one enquiry go through the steps above. You approve every reply.</p>
-            <div class="actions">
-              <button type="button" class={outline} data-act="play">Play the example</button>
-            </div>
+            <p class="meta">An example enquiry is on its way</p>
+            <p class="text-ink-2">It goes through the steps above on its own, then waits for you to approve the reply.</p>
           </div>
           <div class="view" data-view="1" data-say={`Step 1 of 6, new email arrives. From ${example.from}: ${example.body}`}>
             <p class="meta">Step 1 of 6: new email arrives</p>

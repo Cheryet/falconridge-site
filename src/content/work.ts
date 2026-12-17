@@ -9,10 +9,6 @@ import { hansens } from "@/config/site";
 import hansensDesktop from "@/assets/work/hansens-desktop.png";
 import hansensMobile from "@/assets/work/hansens-mobile.png";
 import hansensServices from "@/assets/work/hansens-services.png";
-// Full-length captures of the live site, from the top to the end of its "Ready to Break Ground?" banner (taken
-// 2026-12-17, view only). They pan inside the screens as the page scrolls (PanShot.astro).
-import hansensDesktopLong from "@/assets/work/hansens-desktop-long.jpg";
-import hansensMobileLong from "@/assets/work/hansens-mobile-long.jpg";
 
 export type CaseStudySummary = {
   /** Project or client name, used as the card heading. */
@@ -76,8 +72,6 @@ export const hansensCase = {
     desktopAlt:
       "The Hansen’s Excavating homepage on a desktop screen. A white header holds the logo, the menu and a red tap-to-call button. The hero shows a bulldozer on a dirt site behind the company name, with a phone button and a Request Quote button.",
     mobile: hansensMobile,
-    desktopLong: hansensDesktopLong,
-    mobileLong: hansensMobileLong,
     mobileAlt:
       "The same homepage on a phone. The menu collapses to a single button, and the company name, tagline, a full-width phone button and a Request Quote button stack over the bulldozer photo.",
     caption: "The homepage on desktop and on a phone, as it is live today.",

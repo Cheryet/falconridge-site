@@ -4,11 +4,9 @@
  * the desktop behind and the phone in front, with soft shadows and no drawn frames. Either screen may be left out.
  * The whole object stays inside its column (nothing is cut off at the viewport edge).
  * Used by HomeHero and PageHero's `object` slot.
- * `desktopLong` / `phoneLong`: full-length captures that pan in the screens as the page scrolls (PanShot.astro).
- * `shared`: the desktop screen carries over between the homepage and the case study (motion.css, Work preview).
+ * `shared`: the desktop screen carries over between the homepage and the case study (motion.css, "Shared screen").
  */
 import Photo from "@/components/Photo.astro";
-import PanShot from "@/components/sections/PanShot.astro";
 import type { ImageMetadata } from "astro";
 
 interface Props {
@@ -18,11 +16,9 @@ interface Props {
   phoneAlt?: string;
   caption?: string;
   eager?: boolean;
-  desktopLong?: ImageMetadata;
-  phoneLong?: ImageMetadata;
   shared?: boolean;
 }
-const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, desktopLong, phoneLong, shared = false } = Astro.props;
+const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, shared = false } = Astro.props;
 ---
 
 <figure class="m-0 min-w-0">
@@ -31,7 +27,6 @@ const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, d
       desktop && (
         <div class="desk" data-slot="hero-desktop" data-kind="product" data-alt={desktopAlt} data-vt-work={shared ? "" : undefined}>
           <Photo src={desktop} alt={desktopAlt} widths={[480, 640, 720, 960, 1280]} sizes="(min-width: 1024px) 760px, 92vw" priority={eager} />
-          {desktopLong && <PanShot src={desktopLong} width={1080} />}
         </div>
       )
     }
@@ -39,13 +34,16 @@ const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, d
       phone && (
         <div class="phone" data-slot="hero-phone" data-kind="product" data-alt={phoneAlt}>
           <Photo src={phone} alt={phoneAlt} widths={[240, 480]} sizes="(min-width: 1024px) 240px, 40vw" priority={eager} />
-          {phoneLong && <PanShot src={phoneLong} width={480} />}
         </div>
       )
     }
   </div>
   {caption && <figcaption class:list={["caption mt-6 text-sm text-ink-2", desktop && "lg:mt-16"]}>{caption}</figcaption>}
 </figure>
+
+<script>
+  import "@/scripts/shared-screen.ts";
+</script>
 
 <style>
   .stage {

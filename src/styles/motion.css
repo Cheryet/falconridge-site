@@ -132,65 +132,8 @@ body > header {
   }
 }
 
-/* Work preview (PanShot.astro, src/scripts/work-preview.ts; Corbin, 2026-12-17). A full-length capture of the real
-   site lies over a frame's first-screen photo and pans to its end as the page scrolls: tied to normal scrolling, never
-   pinned. Translate only, inside the frame's clip, so nothing shifts. "page" pans over the first screen of scrolling
-   (heroes); "view" follows the figure (.pan-scope) through the viewport. Not loaded at all without support for
-   scroll-driven animations or under reduced motion, so those visitors see the first-screen photo. */
-.pan {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: clip;
-  border-radius: inherit;
-  container-type: size;
-  pointer-events: none;
-}
-.pan > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  opacity: 0;
-}
-.pan.pan-ready > img {
-  opacity: 1;
-  transition: opacity var(--dur-short) var(--ease-out);
-}
-.pan-scope {
-  view-timeline: --pan-view block;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    /* Longhands, and the timeline in its own rule: the CSS minifier would otherwise fold animation-timeline into the
-       animation shorthand, which browsers reject whole (the same reason as .site-header in nav.css). */
-    .pan > img {
-      animation-name: frm-pan;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-    }
-    .pan.pan > img {
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    /* Side by side with the hero text, the screens leave the top of the window after about 70% of a screen. */
-    @media (width >= 64rem) {
-      .pan.pan > img {
-        animation-range: 0 70vh;
-      }
-    }
-    .pan.pan-view > img {
-      animation-timeline: --pan-view;
-      animation-range: cover 20% cover 80%;
-    }
-  }
-}
-@keyframes frm-pan {
-  to {
-    translate: 0 calc(-100% + 100cqh);
-  }
-}
-/* The Hansen's screen is shared between the homepage hero and the case study hero: on that one navigation it moves and
-   resizes into place instead of fading (work-preview.ts and motion-first.js drop the name everywhere else). */
+/* Shared screen (src/scripts/shared-screen.ts; Corbin, 2026-12-17). The Hansen's screen is shared between the homepage hero and the case study hero: on that one navigation it moves and
+   resizes into place instead of fading (shared-screen.ts and motion-first.js drop the name everywhere else). */
 @media (prefers-reduced-motion: no-preference) {
   [data-vt-work] {
     view-transition-name: work-screen;

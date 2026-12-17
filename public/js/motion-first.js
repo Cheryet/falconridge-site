@@ -4,8 +4,8 @@
   // "js" before first paint: interactive extras (the automation demo) show only when scripts run, so nothing jumps
   // in later and nothing useless shows with JavaScript off.
   document.documentElement.classList.add("js");
-  // Work preview: the Hansen's screen ([data-vt-work]) is shared between the homepage and the case study only when it
-  // is on screen on arrival (a back navigation can restore a scrolled page); src/scripts/work-preview.ts checks the
+  // Shared screen: the Hansen's screen ([data-vt-work]) is shared between the homepage and the case study only when it
+  // is on screen on arrival (a back navigation can restore a scrolled page); src/scripts/shared-screen.ts checks the
   // page being left.
   addEventListener("pagereveal", function (e) {
     var el = document.querySelector("[data-vt-work]");
