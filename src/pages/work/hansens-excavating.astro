@@ -12,6 +12,7 @@ import { ExternalLink } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
 import HeroScreens from "@/components/sections/HeroScreens.astro";
+import PanShot from "@/components/sections/PanShot.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import InlineCta from "@/components/sections/InlineCta.astro";
@@ -49,6 +50,7 @@ const caseSchema = {
       slot="object"
       desktop={c.screens.services}
       desktopAlt={c.screens.servicesAlt}
+      shared
       caption="The services section of Hansen’s Excavating in Taber, a site I built."
     />
     <dl class="mt-10 grid gap-x-8 border-t border-ink sm:grid-cols-2 lg:mt-12">
@@ -65,7 +67,7 @@ const caseSchema = {
 
   <!-- Showcase: the real site on desktop and on a phone, no drawn frames -->
   <section class="section-l" aria-label="Screenshots of the Hansen’s Excavating website">
-    <figure class="container-page m-0">
+    <figure class="pan-scope container-page m-0">
       <div class="grid-12 items-center gap-y-10">
         <div
           data-slot="case-desktop"
@@ -80,6 +82,7 @@ const caseSchema = {
             sizes="(min-width: 1440px) 864px, (min-width: 1024px) 62vw, calc(100vw - 2.5rem)"
             class="rounded-lg"
           />
+          <PanShot src={c.screens.desktopLong} width={1080} mode="view" />
         </div>
         <div class="col-span-12 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9">
           <div
@@ -95,6 +98,7 @@ const caseSchema = {
               sizes="296px"
               class="rounded-[1.75rem]"
             />
+            <PanShot src={c.screens.mobileLong} width={480} mode="view" />
           </div>
         </div>
       </div>

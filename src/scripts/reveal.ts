@@ -3,6 +3,10 @@
  * Content is visible by default: only this script hides anything, so with JavaScript off (or failing) every section
  * shows. Skipped entirely for reduced motion or without IntersectionObserver.
  */
+// Tap states (content.css, link cards and buttons): iOS Safari only applies :active on touch when the page listens
+// for touchstart. An empty passive listener is the standard switch; it never delays scrolling.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
   const els = document.querySelectorAll("[data-reveal], [data-reveal-group]");
   const io = new IntersectionObserver(

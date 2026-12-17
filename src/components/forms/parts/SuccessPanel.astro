@@ -1,6 +1,6 @@
 ---
 /**
- * Shown in place of the form after a successful send (or on ?sent=1 after the no-JS fallback). Rises in; the script
+ * Waits invisible behind the form (fr-waiting, faq-forms.css), then is shown in place of the form after a successful send (or on ?sent=1 after the no-JS fallback). Rises in; the script
  * focuses the heading so the change is announced once. The reply time and steps come from config and content.
  */
 import { Check } from "lucide-react";
@@ -17,7 +17,7 @@ interface Props {
 const { title, body, nextHeading, steps, link } = Astro.props;
 ---
 
-<div class="fr-success rounded-lg border border-rule bg-card p-6 text-ink sm:p-8" data-success hidden>
+<div class="fr-success fr-waiting rounded-lg border border-rule bg-card p-6 text-ink sm:p-8" data-success>
   <span class="grid size-10 place-items-center rounded-full bg-paper-3 text-gold-ink" aria-hidden="true">
     <Check className="size-5" strokeWidth={2.5} />
   </span>

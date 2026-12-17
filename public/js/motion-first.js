@@ -4,6 +4,24 @@
   // "js" before first paint: interactive extras (the automation demo) show only when scripts run, so nothing jumps
   // in later and nothing useless shows with JavaScript off.
   document.documentElement.classList.add("js");
+  // Work preview: the Hansen's screen ([data-vt-work]) is shared between the homepage and the case study only when it
+  // is on screen on arrival (a back navigation can restore a scrolled page); src/scripts/work-preview.ts checks the
+  // page being left.
+  addEventListener("pagereveal", function (e) {
+    var el = document.querySelector("[data-vt-work]");
+    var act = e.activation;
+    if (!el || !act || !act.from) return;
+    var from = new URL(act.from.url).pathname.replace(/\/$/, "") || "/";
+    var here = location.pathname.replace(/\/$/, "") || "/";
+    var pair = (from === "/" && here.indexOf("/work/hansens-excavating") === 0) || (here === "/" && from.indexOf("/work/hansens-excavating") === 0);
+    var r = el.getBoundingClientRect();
+    if (!pair || r.bottom <= 0 || r.top >= innerHeight) {
+      el.style.viewTransitionName = "none";
+      setTimeout(function () {
+        el.style.removeProperty("view-transition-name");
+      }, 1000);
+    }
+  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var same = false;
   try {

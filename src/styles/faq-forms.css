@@ -62,8 +62,36 @@
   .fr-note {
     animation: fr-rise var(--dur-short) var(--ease-out) both;
   }
-  .fr-success {
-    animation: fr-rise 320ms var(--ease-out) both;
+  .fr-success:not(.fr-waiting) {
+    animation: fr-rise 320ms var(--ease-out) 80ms both;
+  }
+  /* Sending to success without moving the page (forms.ts, showSuccess): form and panel stack in one cell. With
+     scripts running, the waiting panel is laid out but invisible (so neither focusable nor read), which makes the cell
+     as tall as the taller of the two from the start; on phones the panel is the taller one. The form fades out and
+     the panel rises in at the top. With JS off the waiting panel is out of the layout altogether. (Not the hidden
+     attribute: the base styles hide [hidden] with !important, which no later rule can relax.) */
+  .fr-waiting {
+    visibility: hidden;
+  }
+  html:not(.js) .fr-waiting {
+    display: none;
+  }
+  [data-form-root] {
+    display: grid;
+  }
+  [data-form-root] > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  [data-form-root] > [data-success] {
+    align-self: start;
+  }
+  [data-form-root][data-done] > form {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--dur-short) var(--ease-in),
+      visibility 0s linear var(--dur-short);
   }
 
   /* ── Contact form, two steps (components/forms/ContactForm.tsx) ──────────────────────── */

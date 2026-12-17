@@ -1,7 +1,17 @@
 ---
 /**
- * How it works: four numbered steps, one line each. Two by two on phones, four across from 64rem, on the soft paper
- * band so it reads apart from the white sections around it.
+ * How it works: four numbered steps, one line each, on the soft paper band so it reads apart from the white sections
+ * around it.
+ *
+ * Process line (Corbin, 2026-12-17): a gold dotted line joins step 1 to step 4 and draws in as the section scrolls,
+ * each number turning gold as the line reaches it. CSS only, tied to normal scrolling (scroll-driven animations).
+ * - Below 64rem the steps stack in one column of equal rows and the line runs down the left gutter, beside the text,
+ *   never through it. Its tip follows the scroll, held 70% of the way down the window.
+ * - From 64rem the steps sit four across and the line runs along their top edge, over a hairline track, drawing in
+ *   as the row comes up the window.
+ * The line ends where step 4 starts, so step n turns gold at (n - 1) / 3 of the line in both layouts (equal rows make
+ * that exact when stacked). Reduced motion, JS off or no support: the finished state, line drawn and numbers gold.
+ * Only the line's clip and the numbers' gold layer (opacity) animate; nothing moves or shifts.
  */
 import { howItWorks } from "@/content/home";
 ---
@@ -9,16 +19,171 @@ import { howItWorks } from "@/content/home";
 <section class="section-l border-y border-rule bg-paper-2" aria-labelledby="how-title">
   <div class="container-page">
     <h2 id="how-title">{howItWorks.title}</h2>
-    <ol class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 [counter-reset:step] lg:mt-12 lg:grid-cols-4 lg:gap-x-10">
-      {
-        howItWorks.steps.map((step) => (
-          <li class="border-t border-ink pt-4 [counter-increment:step]">
-            <span class="block font-display text-3xl leading-none font-(--display-weight) text-ink-3 tabular-nums before:content-[counter(step)]" aria-hidden="true" />
-            <h3 class="mt-3 text-lg">{step.title}</h3>
-            <p class="mt-1 text-base leading-6 text-ink-2">{step.text}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="how-track mt-8 lg:mt-12">
+      <span class="how-line" aria-hidden="true"></span>
+      <ol class="how-steps grid auto-rows-fr grid-cols-1 gap-y-8 [counter-reset:step] lg:auto-rows-auto lg:grid-cols-4 lg:gap-x-10">
+        {
+          howItWorks.steps.map((step) => (
+            <li class="pl-10 [counter-increment:step] lg:border-t lg:border-rule lg:pt-4 lg:pl-0">
+              <span class="how-num block font-display text-3xl leading-none font-(--display-weight) text-ink-3 tabular-nums" aria-hidden="true" />
+              <h3 class="mt-3 text-lg">{step.title}</h3>
+              <p class="mt-1 max-w-[34rem] text-base leading-6 text-ink-2">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
+
+<style>
+  .how-track {
+    position: relative;
+    timeline-scope: --how-line, --how-list;
+  }
+  .how-line {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    /* The drawn state, written out so the draw can interpolate to it (clip-path: none would flip at the midpoint). */
+    clip-path: inset(0);
+    --dot: var(--color-gold-ink);
+  }
+  /* The number: grey underneath, a gold copy on top that the line turns on. */
+  .how-num {
+    position: relative;
+  }
+  .how-num::before,
+  .how-num::after {
+    content: counter(step);
+  }
+  .how-num::after {
+    position: absolute;
+    inset: 0;
+    color: var(--color-gold-ink);
+  }
+
+  /* Stacked: down the left gutter, from the top of step 1 to the top of step 4 (three rows and three 2rem gaps). */
+  @media (width < 64rem) {
+    .how-track::before {
+      content: "";
+      position: absolute;
+      top: 0.25rem;
+      left: calc(0.375rem + 1px);
+      width: 1px;
+      height: calc(75% + 1.5rem);
+      background: var(--color-rule);
+    }
+    .how-line {
+      top: 0.25rem;
+      left: 0.375rem;
+      width: 3px;
+      height: calc(75% + 1.5rem);
+      background: radial-gradient(circle, var(--dot) 1.25px, transparent 1.75px) 0 0 / 3px 9px repeat-y;
+      view-timeline: --how-line block;
+    }
+  }
+  /* Four across: along the top edge, from step 1 to the start of step 4 (three columns and three 2.5rem gaps). */
+  @media (width >= 64rem) {
+    .how-line {
+      top: -1px;
+      left: 0;
+      width: calc(75% + 1.875rem);
+      height: 3px;
+      background: radial-gradient(circle, var(--dot) 1.25px, transparent 1.75px) 0 0 / 9px 3px repeat-x;
+    }
+    .how-steps {
+      view-timeline: --how-list block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Longhands, and the timeline in its own doubled-class rule, so the minifier can't fold animation-timeline
+         into the animation shorthand (browsers reject that whole). */
+      .how-line,
+      .how-num::after {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+      }
+      .how-line {
+        animation-name: how-draw-y;
+      }
+      li:nth-child(1) .how-num::after {
+        animation-name: how-n1;
+      }
+      li:nth-child(2) .how-num::after {
+        animation-name: how-n2;
+      }
+      li:nth-child(3) .how-num::after {
+        animation-name: how-n3;
+      }
+      li:nth-child(4) .how-num::after {
+        animation-name: how-n4;
+      }
+      .how-line.how-line,
+      .how-num.how-num::after {
+        animation-timeline: --how-line;
+        animation-range: entry-crossing 30vh entry-crossing calc(100% + 30vh);
+      }
+      @media (width >= 64rem) {
+        .how-line {
+          animation-name: how-draw-x;
+        }
+        .how-line.how-line,
+        .how-num.how-num::after {
+          animation-timeline: --how-list;
+          animation-range: entry 100% cover 50%;
+        }
+      }
+    }
+  }
+  @keyframes how-draw-y {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  @keyframes how-draw-x {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @keyframes how-n1 {
+    0% {
+      opacity: 0;
+    }
+    3%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes how-n2 {
+    0%,
+    31% {
+      opacity: 0;
+    }
+    35%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes how-n3 {
+    0%,
+    64% {
+      opacity: 0;
+    }
+    68%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes how-n4 {
+    0%,
+    96% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

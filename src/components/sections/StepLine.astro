@@ -15,7 +15,7 @@ const { steps, class: className } = Astro.props;
 const cols = steps.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
 ---
 
-<ol class:list={["grid", cols, className]} data-reveal-group>
+<ol class:list={["grid", cols, className]}>
   {
     steps.map((step, i) => (
       <li class="relative border-l border-ink pb-10 pl-8 last:pb-0 lg:border-t lg:border-l-0 lg:pt-8 lg:pr-8 lg:pb-0 lg:pl-0">

@@ -19,7 +19,7 @@ const side = variant === "side";
 ---
 
 <section class:list={["section", className]} aria-labelledby="audience-title">
-  <div class:list={["container-page", side && "grid-12 gap-y-12"]} data-reveal-group>
+  <div class:list={["container-page", side && "grid-12 gap-y-12"]}>
     <div class:list={side ? "col-span-12 lg:col-span-4" : "grid-12 items-end gap-y-6"}>
       <h2 id="audience-title" class:list={["max-w-[10ch]", !side && "col-span-12 lg:col-span-6"]}>{title}</h2>
       {lead && <p class:list={["lead text-ink-2", side ? "mt-6" : "col-span-12 lg:col-span-5 lg:col-start-8"]}>{lead}</p>}

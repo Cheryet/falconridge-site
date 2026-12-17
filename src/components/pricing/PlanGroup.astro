@@ -60,7 +60,7 @@ const hasAfter = Astro.slots.has("default");
       )
     }
     <div class:list={["col-span-12", layout === "side" && "lg:col-span-8"]}>
-      <div data-reveal-group class:list={["grid gap-y-6", compare && "lg:hidden"]}>
+      <div class:list={["grid gap-y-6", compare && "lg:hidden"]}>
         {plans.map((plan) => <PlanCard plan={plan} />)}
       </div>
       {compare && <PlanCompare plans={plans} compare={compare} caption={`${title}: the packages compared`} class="max-lg:hidden" />}

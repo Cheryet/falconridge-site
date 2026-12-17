@@ -4,9 +4,11 @@
  *
  * REVEAL CONTRACT (any component may use it):
  *   data-reveal         on a block below the hero: it fades in and rises 12px over --dur-long when scrolled to.
- *   data-reveal-group   on a parent: its children reveal in turn, 70ms apart, capped at the 4th child.
- *   Use on blocks (a section head, a grid, a figure), never on every paragraph, never in the hero, header, footer,
- *   forms, FAQ rows or legal prose. Don't nest one inside the other. Don't put data-reveal on an element that has its
+ *     on a parent: its children reveal in turn, 70ms apart, capped at the 4th child.
+ *   Use only on a major section's heading block (SectionHeader, a section's own h2 row). Since 2026-12-17 (Corbin:
+ *   "text people are trying to read shouldn't wait") nothing with body text, lists, prices or forms waits for a
+ *   fade, so data-reveal-group is unused; the rules stay for a future grid of pictures. Never in the hero, header,
+ *   footer, forms, FAQ rows or legal prose. Don't nest one inside the other. Don't put data-reveal on an element that has its
  *   own animation. The inline script in BaseLayout opts in by adding html.js-reveal, and only hides blocks that start
  *   below the fold (class rv-wait, swapped for rv-in on entry). With JS off, under reduced motion or in print,
  *   nothing is hidden. Only opacity and the translate property move, so no layout shift.
@@ -127,5 +129,78 @@ body > header {
 @keyframes frm-route-draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+/* Work preview (PanShot.astro, src/scripts/work-preview.ts; Corbin, 2026-12-17). A full-length capture of the real
+   site lies over a frame's first-screen photo and pans to its end as the page scrolls: tied to normal scrolling, never
+   pinned. Translate only, inside the frame's clip, so nothing shifts. "page" pans over the first screen of scrolling
+   (heroes); "view" follows the figure (.pan-scope) through the viewport. Not loaded at all without support for
+   scroll-driven animations or under reduced motion, so those visitors see the first-screen photo. */
+.pan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  border-radius: inherit;
+  container-type: size;
+  pointer-events: none;
+}
+.pan > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+}
+.pan.pan-ready > img {
+  opacity: 1;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.pan-scope {
+  view-timeline: --pan-view block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Longhands, and the timeline in its own rule: the CSS minifier would otherwise fold animation-timeline into the
+       animation shorthand, which browsers reject whole (the same reason as .site-header in nav.css). */
+    .pan > img {
+      animation-name: frm-pan;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    .pan.pan > img {
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* Side by side with the hero text, the screens leave the top of the window after about 70% of a screen. */
+    @media (width >= 64rem) {
+      .pan.pan > img {
+        animation-range: 0 70vh;
+      }
+    }
+    .pan.pan-view > img {
+      animation-timeline: --pan-view;
+      animation-range: cover 20% cover 80%;
+    }
+  }
+}
+@keyframes frm-pan {
+  to {
+    translate: 0 calc(-100% + 100cqh);
+  }
+}
+/* The Hansen's screen is shared between the homepage hero and the case study hero: on that one navigation it moves and
+   resizes into place instead of fading (work-preview.ts and motion-first.js drop the name everywhere else). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-vt-work] {
+    view-transition-name: work-screen;
+  }
+  ::view-transition-group(work-screen) {
+    animation-duration: var(--dur-long);
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-old(work-screen),
+  ::view-transition-new(work-screen) {
+    animation-duration: var(--dur-short);
   }
 }

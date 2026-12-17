@@ -74,6 +74,39 @@
     transform: translateX(4px);
   }
 
+  /* Related-service cards (links): the border darkens (utility on the card) and the arrow moves 3px. */
+  .rel-arrow {
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+  .group:hover .rel-arrow,
+  .group:focus-visible .rel-arrow {
+    color: var(--color-ink);
+    transform: translateX(3px);
+  }
+
+  /* Touch: screens that can't hover get the same answer on the press itself, quicker (Corbin, 2026-12-17: nothing may
+     depend on hover). Link cards only. */
+  .group:active .case-capture {
+    box-shadow: var(--shadow-object);
+    transform: translateY(-4px);
+    transition-duration: var(--dur-micro);
+  }
+  .group:active .case-arrow {
+    transform: translateX(4px);
+    transition-duration: var(--dur-micro);
+  }
+  .group:active .rel-arrow,
+  .svc-row:active .svc-arrow {
+    color: var(--color-ink);
+    transform: translateX(3px);
+    transition-duration: var(--dur-micro);
+  }
+  .rel-card:active {
+    border-color: var(--color-ink);
+  }
+
   /* Buttons (ui/button.tsx, ButtonLink.astro), option C chosen by Corbin 2026-12-16 (after 21st "Directional text
    * button", https://21st.dev/@ibrandify/components/directional-text-button). The primary is navy with a 3px gold base
    * line and a gold arrow; on hover the label rolls up and returns in gold (ButtonLink renders it twice, the copy
@@ -232,7 +265,13 @@
     [data-slot="button"]:hover .btn-roll > span,
     [data-slot="button"]:focus-visible .btn-roll > span,
     .foot-cta:hover .foot-cta__arrow,
-    .foot-cta:focus-visible .foot-cta__arrow {
+    .foot-cta:focus-visible .foot-cta__arrow,
+    .group:hover .rel-arrow,
+    .group:focus-visible .rel-arrow,
+    .group:active .case-capture,
+    .group:active .case-arrow,
+    .group:active .rel-arrow,
+    .svc-row:active .svc-arrow {
       transform: none;
     }
     /* No roll: the label stays put and the hover is the colour change alone. */

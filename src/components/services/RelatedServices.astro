@@ -13,16 +13,16 @@ const related = slugs.map((s) => services.find((x) => x.slug === s)).filter((s) 
 ---
 
 <section class:list={["section", className]} aria-labelledby="related-title">
-  <div class="container-page" data-reveal-group>
+  <div class="container-page">
     <h2 id="related-title" class="h2-s">{title}</h2>
     <ul class="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-4 lg:mt-10 lg:gap-6" role="list">
       {
         related.map((s) => (
           <li>
-            <a href={s.href} class="group flex h-full min-h-12 flex-col justify-center rounded-xl border border-rule bg-card px-5 py-3 transition-colors hover:border-ink md:p-6 lg:p-7">
+            <a href={s.href} class="rel-card group flex h-full min-h-12 flex-col justify-center rounded-xl border border-rule bg-card px-5 py-3 transition-colors hover:border-ink md:p-6 lg:p-7">
               <span class="flex items-center gap-2 font-display text-lg font-(--display-weight) text-ink md:text-xl">
                 {s.shortTitle}
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+                <ArrowRight aria-hidden="true" className="rel-arrow size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
               </span>
               <!-- The summary helps on wider screens; on a phone the link names alone are enough. -->
               <span class="mt-2 text-base leading-6 text-ink-2 max-md:hidden">{s.summary}</span>

@@ -1,0 +1,33 @@
+---
+/**
+ * A full-length screenshot that pans inside a screen frame as the visitor scrolls (Corbin, 2026-12-17). Put it as a
+ * direct child of a [data-slot] frame, after the frame's normal first-screen Photo: it lies over that photo, starts
+ * at the same top edge, and pans down to the bottom of the long capture. The frame keeps its own size; only this
+ * layer's image moves (translate), so nothing shifts.
+ *
+ * Loading: nothing is in the HTML but a URL. src/scripts/work-preview.ts fetches the image after the page has loaded
+ * and only when the frame is near the screen, and only where the pan can run (scroll-driven animations supported,
+ * motion not reduced). It shows once decoded. Without it (JS off, older browsers, reduced motion) the frame shows
+ * the first-screen photo exactly as before. Motion rules: src/styles/motion.css, "Work preview".
+ *
+ * mode "page": the pan follows the page's first screen of scrolling (a hero). mode "view": it follows the frame's
+ * own figure through the viewport; the figure needs class "pan-scope".
+ */
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  /** Delivered width in px; the frame's largest drawn width, or a little more. */
+  width: number;
+  mode?: "page" | "view";
+}
+const { src, width, mode = "page" } = Astro.props;
+const img = await getImage({ src, width, format: "avif", quality: 60 });
+---
+
+<span class:list={["pan", mode === "view" && "pan-view"]} data-keep data-pan={img.src} aria-hidden="true"></span>
+
+<script>
+  import "@/scripts/work-preview.ts";
+</script>

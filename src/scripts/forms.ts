@@ -200,9 +200,12 @@ function enhance(form: HTMLFormElement) {
   form.noValidate = true;
   spec.setup?.(form);
 
+  // The form and the success panel share one grid cell (faq-forms.css), so the area keeps the form's height: the form
+  // fades out, the panel rises in at the top, and nothing below it moves.
   const showSuccess = () => {
-    form.hidden = true;
-    success.hidden = false;
+    root.toggleAttribute("data-done", true);
+    form.inert = true;
+    success.classList.remove("fr-waiting");
     success.querySelector<HTMLElement>("[data-success-title]")?.focus();
   };
   if (new URLSearchParams(location.search).get("sent") === "1") {

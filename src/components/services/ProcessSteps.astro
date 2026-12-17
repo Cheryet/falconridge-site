@@ -19,7 +19,7 @@ const { title, lead, steps, variant = "side", class: className } = Astro.props;
 <section class:list={["section-l", className]} aria-labelledby="process-title">
   {
     variant === "side" ? (
-      <div class="container-page grid-12 gap-y-8" data-reveal-group>
+      <div class="container-page grid-12 gap-y-8">
         <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <h2 id="process-title" class="max-w-[11ch]">{title}</h2>
           {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
@@ -36,7 +36,7 @@ const { title, lead, steps, variant = "side", class: className } = Astro.props;
         </ol>
       </div>
     ) : (
-      <div class="container-page" data-reveal-group>
+      <div class="container-page">
         <div class="grid-12 items-end gap-y-6">
           <h2 id="process-title" class="col-span-12 max-w-[13ch] lg:col-span-6">{title}</h2>
           {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}

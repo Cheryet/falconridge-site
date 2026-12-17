@@ -16,7 +16,7 @@ const { title, lead, items, class: className } = Astro.props;
 ---
 
 <section class:list={["section-l", className]} aria-labelledby="included-title">
-  <div class="container-page" data-reveal-group>
+  <div class="container-page">
     <div class="grid-12 items-end gap-y-6">
       <h2 id="included-title" class="col-span-12 max-w-[12ch] lg:col-span-6">{title}</h2>
       {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
