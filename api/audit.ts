@@ -6,6 +6,7 @@ import { formHandler, isEmail, lines, str } from "./_lib/forms";
 
 export const POST = formHandler({
   sentPath: "/free-audit",
+  action: "audit",
   check(f) {
     const business = str(f, "business", 120);
     const noWebsite = str(f, "noWebsite", 10) === "yes" || str(f, "noWebsite", 10) === "true";

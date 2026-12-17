@@ -7,7 +7,8 @@
  *   1. Accept JSON (the React islands) or urlencoded (the no-JS fallback).
  *   2. Honeypot filled  -> answer as if sent, and send nothing.
  *   3. Re-check every field on the server (the browser checks are a convenience only).
- *   4. Verify Cloudflare Turnstile when TURNSTILE_SECRET_KEY is set.
+ *   4. Verify Cloudflare Turnstile: success, the form's own action, and a hostname on the allowlist. Fails closed in
+ *      production when TURNSTILE_SECRET_KEY is missing; previews and local runs without it rely on the honeypot.
  *   5. Email the enquiry through Resend, with reply-to set to the visitor's email when given.
  *   6. JSON callers get {ok:true}; no-JS callers get a 303 to <page>?sent=1.
  * Any failure returns a non-2xx status, so the form shows its "wasn't sent, reach us directly" note:
@@ -18,6 +19,8 @@
  *   FORM_TO_EMAIL         inbox that receives enquiries
  *   FORM_FROM_EMAIL       sender on a domain verified in Resend, e.g. "Falcon Ridge website <forms@falconridgemedia.ca>"
  *   TURNSTILE_SECRET_KEY  Cloudflare Turnstile secret (pairs with PUBLIC_TURNSTILE_SITE_KEY in the build)
+ *   TURNSTILE_HOSTNAMES   optional, comma-separated hostnames a token may come from. Default: the apex and www.
+ *                         This project's own Vercel URLs are always added; localhost and 127.0.0.1 only outside production.
  */
 
 export type Fields = Record<string, string | string[]>;
@@ -62,17 +65,48 @@ async function readFields(req: Request): Promise<{ fields: Fields; json: boolean
   return null;
 }
 
-async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const PRODUCTION_HOSTS = ["falconridgemedia.ca", "www.falconridgemedia.ca"];
+const isProduction = () => env("VERCEL_ENV") === "production";
+
+/** Hostnames a Turnstile token may come from. localhost is never accepted in production. */
+function turnstileHosts(): string[] {
+  const set = env("TURNSTILE_HOSTNAMES");
+  const hosts = set ? set.split(",") : [...PRODUCTION_HOSTS];
+  // This project's own Vercel addresses (set by Vercel), so the .vercel.app site works before the domain is attached.
+  for (const k of ["VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"]) hosts.push(env(k) ?? "");
+  if (!isProduction()) hosts.push("localhost", "127.0.0.1");
+  return hosts.map((h) => h.trim().toLowerCase()).filter(Boolean);
+}
+
+/** Server-side Turnstile check. Fails closed: any doubt (timeout, bad status, wrong action or host) is a no. */
+async function verifyTurnstile(token: string, ip: string | null, action: string): Promise<boolean> {
   const secret = env("TURNSTILE_SECRET_KEY");
-  if (!secret) return true; // Not configured yet: the honeypot is the only spam check (see docs/launch.md).
-  if (!token) return false;
+  if (!secret) {
+    if (isProduction()) console.error("[forms] TURNSTILE_SECRET_KEY is not set; rejecting submissions until it is");
+    return !isProduction(); // Previews and local runs before the keys exist: the honeypot is the only spam check.
+  }
+  if (!token || token.length > 2048) return false;
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set("remoteip", ip);
   try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
+    const res = await fetch(SITEVERIFY, { method: "POST", body, signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) {
+      console.error(`[forms] Turnstile siteverify answered ${res.status}`);
+      return false;
+    }
+    const data = (await res.json()) as { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
+    if (data.success !== true) {
+      console.warn(`[forms] Turnstile rejected the token: ${(data["error-codes"] ?? []).join(", ") || "no reason given"}`);
+      return false;
+    }
+    if (data.action !== action || !turnstileHosts().includes((data.hostname ?? "").toLowerCase())) {
+      console.warn("[forms] Turnstile token came from the wrong form or hostname");
+      return false;
+    }
+    return true;
   } catch {
+    console.error("[forms] could not reach Turnstile siteverify");
     return false;
   }
 }
@@ -106,7 +140,8 @@ async function sendEmail(c: Extract<Checked, { ok: true }>): Promise<boolean> {
 }
 
 /** Builds a POST handler for one form. `check` validates the fields and writes the email. */
-export function formHandler(opts: { sentPath: string; check: (f: Fields) => Checked }) {
+/** `action` must match the action the form renders Turnstile with (useTurnstile in form-kit.tsx). */
+export function formHandler(opts: { sentPath: string; action: string; check: (f: Fields) => Checked }) {
   return async function POST(req: Request): Promise<Response> {
     const parsed = await readFields(req);
     if (!parsed) return reply(false, 400, "Unsupported or unreadable submission.");
@@ -125,7 +160,7 @@ export function formHandler(opts: { sentPath: string; check: (f: Fields) => Chec
 
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const token = str(fields, "turnstileToken", 4096) || str(fields, "cf-turnstile-response", 4096);
-    if (!(await verifyTurnstile(token, ip))) return reply(json, 403, "The spam check didn't pass. Please try again.");
+    if (!(await verifyTurnstile(token, ip, opts.action))) return reply(json, 403, "The spam check didn't pass. Please try again.");
 
     if (!(await sendEmail(checked))) return reply(json, 502, "We couldn't send this right now.");
     return done();

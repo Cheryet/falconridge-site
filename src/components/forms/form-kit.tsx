@@ -472,7 +472,8 @@ function loadTurnstile(): Promise<void> {
   return turnstileScript;
 }
 
-export function useTurnstile(siteKey?: string) {
+/** `action` names the form (letters, digits, - and _); the server checks the token carries the same one. */
+export function useTurnstile(siteKey: string | undefined, action: string) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useRef<string | null>(null);
   const [token, setToken] = useState("");
@@ -484,6 +485,7 @@ export function useTurnstile(siteKey?: string) {
         if (cancelled || !ref.current || !window.turnstile) return;
         id.current = window.turnstile.render(ref.current, {
           sitekey: siteKey,
+          action,
           appearance: "interaction-only",
           callback: (t: string) => setToken(t),
           "expired-callback": () => setToken(""),
@@ -497,7 +499,7 @@ export function useTurnstile(siteKey?: string) {
       if (id.current) window.turnstile?.remove(id.current);
       id.current = null;
     };
-  }, [siteKey]);
+  }, [siteKey, action]);
   const reset = () => {
     if (id.current) window.turnstile?.reset(id.current);
     setToken("");

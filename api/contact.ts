@@ -8,6 +8,7 @@ const SLUG = /^[a-z0-9-]{2,40}$/;
 
 export const POST = formHandler({
   sentPath: "/contact",
+  action: "contact",
   check(f) {
     const name = str(f, "name", 120);
     const email = str(f, "email", 254);

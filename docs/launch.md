@@ -22,13 +22,18 @@ Nothing here is live until Corbin gives the go-ahead to deploy and connect the d
 | ------------------------------ | ------------------------------------------------------------------------------------- | --------------------------- |
 | `PUBLIC_FORM_ENDPOINT_AUDIT`   | `/api/audit`                                                                          | No (it ends up in the page) |
 | `PUBLIC_FORM_ENDPOINT_CONTACT` | `/api/contact`                                                                        | No                          |
-| `PUBLIC_TURNSTILE_SITE_KEY`    | Turnstile site key                                                                    | No (public by design)       |
+| `PUBLIC_TURNSTILE_SITE_KEY`    | `0x4AAAAAAG0W0Vvi5i3UuRb1` (widget created 2026-12-17)                                | No (public by design)       |
 | `TURNSTILE_SECRET_KEY`         | Turnstile secret key                                                                  | **Yes**                     |
 | `RESEND_API_KEY`               | Resend API key, with "Sending access" only                                            | **Yes**                     |
 | `FORM_TO_EMAIL`                | the inbox that receives enquiries: `hello@falconridgemedia.ca` (confirmed 2026-12-16) | No                          |
-| `FORM_FROM_EMAIL`              | e.g. `Falcon Ridge website <forms@falconridgemedia.ca>`                               | No                          |
+| `FORM_FROM_EMAIL`              | `Falcon Ridge website <website@forms.falconridgemedia.ca>`                            | No                          |
+| `TURNSTILE_HOSTNAMES`          | Optional. Leave unset: the default is `falconridgemedia.ca,www.falconridgemedia.ca`   | No                          |
 
 `PUBLIC_` values are baked in at build time, so **redeploy after changing them**. Never put any of these in the repo or in `.env` files that get committed. `.env` is already ignored.
+
+**Spam check rules** (`api/_lib/forms.ts`): a submission is accepted only if Cloudflare says the token is valid, the token was made by the same form (`audit` or `contact`), and it came from an allowed hostname: the apex, `www`, or this project's own Vercel addresses, plus `localhost` outside production. In production, a missing `TURNSTILE_SECRET_KEY` rejects every submission and logs why, so spam can't slip through unnoticed. Without the secret, previews and local runs fall back to the honeypot only.
+
+For local testing, `.env.local` (git-ignored) holds the same values. Add `TURNSTILE_SECRET_KEY=...` to it yourself from the Cloudflare dashboard.
 
 Until the `PUBLIC_FORM_ENDPOINT_*` values are set, the forms show "Online sending isn't connected yet" and give your email and phone instead.
 
@@ -40,7 +45,7 @@ Until the `PUBLIC_FORM_ENDPOINT_*` values are set, the forms show "Online sendin
    3. Wait for "Verified", then create an API key with sending access.
 2. **Turnstile**
    1. In a free Cloudflare account, go to Turnstile → Add widget.
-   2. Add the hostnames `falconridgemedia.ca`, `www.falconridgemedia.ca` and your Vercel preview domain.
+   2. Add the hostnames `falconridgemedia.ca`, `www.falconridgemedia.ca`, `localhost` (for local testing) and your Vercel address once it exists. Done 2026-12-17: the widget exists and accepts `localhost`.
    3. Choose Managed mode. Copy the site key and the secret key.
    4. For testing, Cloudflare publishes always-pass test keys: site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
 3. **Vercel**

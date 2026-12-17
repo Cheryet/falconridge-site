@@ -82,7 +82,7 @@ function validate(v: Values): Errors<Key> {
 
 export default function AuditForm({ endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, privacyNote }: Props) {
   const { hydrated, state, setState, attempts, setAttempts, sends, setSends, formRef, submitRef, retry } = useFormBasics();
-  const turnstile = useTurnstile(turnstileSiteKey);
+  const turnstile = useTurnstile(turnstileSiteKey, "audit");
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors<Key>>({});
 
