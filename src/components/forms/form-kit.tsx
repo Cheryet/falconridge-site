@@ -244,7 +244,7 @@ export function StatusRegion({
           <div className="min-w-0">
             <p className="font-semibold text-ink">Online sending isn’t connected yet, so this wasn’t sent.</p>
             <p className="mt-1 text-ink-2">
-              Sorry about that. Your details are still in the form if you’d like to copy them. Please reach us directly:
+              Sorry about that. Your details are still in the form if you’d like to copy them. Please reach me directly:
             </p>
             <DirectContact />
           </div>
@@ -256,7 +256,7 @@ export function StatusRegion({
           <div className="min-w-0">
             <p className="font-semibold text-ink">Something went wrong, so this wasn’t sent.</p>
             <p className="mt-1 text-ink-2">
-              Your details are still in the form. Check your connection and try again, or reach us directly:
+              Your details are still in the form. Check your connection and try again, or reach me directly:
             </p>
             <DirectContact />
             <Button

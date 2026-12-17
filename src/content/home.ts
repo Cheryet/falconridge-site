@@ -14,7 +14,7 @@ export const meta = {
 };
 
 export const hero = {
-  title: "Websites that get Lethbridge businesses called",
+  title: "Websites built to get Lethbridge businesses called",
   lead: "A Lethbridge studio for fast, phone-first sites people find on Google.",
   primary: { label: "Get a free website audit", href: "/free-audit" },
   secondary: { label: "See the Hansen’s site", href: "/work/hansens-excavating" },
@@ -24,9 +24,9 @@ export const hero = {
 export type TrustItem = { icon: "map-pin" | "phone" | "gauge" | "receipt"; title: string; text: string };
 
 export const trust: { label: string; items: TrustItem[] } = {
-  label: "Why local businesses work with us",
+  label: "Why local businesses work with me",
   items: [
-    { icon: "map-pin", title: "Based in Lethbridge", text: "We live and work here, not in another province." },
+    { icon: "map-pin", title: "Based in Lethbridge", text: "I live and work here, not in another province." },
     {
       icon: "phone",
       // Only promise a call once a phone number is published (see site.phone).
@@ -34,7 +34,7 @@ export const trust: { label: string; items: TrustItem[] } = {
       text: "You talk to the person building your site.",
     },
     { icon: "gauge", title: "Fast, mobile-first sites", text: "Built for phones first, because that's where your customers are." },
-    { icon: "receipt", title: "Plain-language pricing", text: "Clear starting prices, and we explain what you get." },
+    { icon: "receipt", title: "Plain-language pricing", text: "Clear starting prices, and I explain what you get." },
   ],
 };
 

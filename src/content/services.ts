@@ -35,6 +35,11 @@ export type ServiceContent = {
   /** Slugs of services to suggest at the end of the page. */
   related: string[];
   cta: { title: string; lead: string };
+  /**
+   * The page's main and second action, in the hero and the closing panel. Defaults to the free audit and
+   * "Ask a question". Set it where an audit isn't the natural next step (Corbin, 2026-12-17).
+   */
+  actions?: { primary: { label: string; href: string }; secondary: { label: string; href: string } };
 };
 
 export const servicesOverview = {
@@ -71,7 +76,7 @@ export const servicesOverview = {
   },
   cta: {
     title: "See where your business stands online",
-    lead: "Request a free audit and we will tell you, in plain language, which of these would actually help your business.",
+    lead: "Request a free audit and I’ll tell you, in plain language, which of these would actually help your business.",
   },
 };
 
@@ -81,9 +86,9 @@ export const serviceContent: Record<string, ServiceContent> = {
     metaDescription:
       "Fast, mobile-first websites for Lethbridge and southern Alberta businesses. Clear pages, easy contact, built to be found on Google and in AI search.",
     schemaDescription:
-      "Custom website design and build for small local businesses in Lethbridge and southern Alberta: mobile-first, fast-loading pages with clear calls to action, on-page SEO basics, structured data and analytics.",
+      "Custom website design and build for small local businesses in Lethbridge and southern Alberta: mobile-first, fast-loading pages with clear calls to action, on-page SEO basics, structured data and a contact form. Every site is custom-coded.",
     heroLead:
-      "A fast website that works on phones and brings in calls.",
+      "A fast website, built for phones and designed to make calling you easy.",
     problem: {
       title: "What a new website fixes",
       lead: "People check you online before they call. If your site fails them on a phone, they call the next name.",
@@ -108,7 +113,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       items: [
         { title: "Discovery call", body: "Your work, customers and goals" },
         { title: "Page plan and content help", body: "A page map, and help with the words" },
-        { title: "Custom design", body: "Your colours and logo, not a generic theme" },
+        { title: "Custom-coded build", body: "Template-based design on Starter, fully custom on Business" },
         { title: "Mobile-first build", body: "Phones first, then tablets and desktops" },
         { title: "Fast loading", body: "Opens quickly, even on a weak signal" },
         { title: "Clear calls to action", body: "Tap-to-call, a form or a booking link" },
@@ -116,7 +121,6 @@ export const serviceContent: Record<string, ServiceContent> = {
         { title: "On-page SEO foundations", body: "Titles, headings and local wording" },
         { title: "Structured data", body: "Schema markup naming your business, area, services" },
         { title: "Contact form", body: "To your inbox, with spam protection" },
-        { title: "Privacy-friendly analytics", body: "Cookieless visitor numbers, no tracking" },
         { title: "Launch and handover", body: "Tested, live, and yours: domain and content" },
       ],
     },
@@ -125,11 +129,11 @@ export const serviceContent: Record<string, ServiceContent> = {
       lead: "From first call to launch, you approve each stage.",
       steps: [
         { title: "Discovery call", body: "In person in Lethbridge or by phone. Goals, pages, timeline." },
-        { title: "Plan and content", body: "We map the pages and gather or write the words and photos." },
+        { title: "Plan and content", body: "I map the pages and gather or write the words and photos." },
         { title: "Design", body: "You see the main pages and give feedback until it is right." },
         { title: "Build and test", body: "Tested on phones, tablets and desktops for speed and access." },
         { title: "Launch", body: "Domain connected, site sent to Google, form checked." },
-        { title: "After launch", body: "Run it yourself, or add a care plan and we handle it." },
+        { title: "After launch", body: "Run it yourself, or add a care plan and I handle it." },
       ],
     },
     audience: {
@@ -151,12 +155,12 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "How long does a new website take?",
         answer:
-          "It depends mostly on the number of pages and how quickly content comes together. We give you a timeline on the discovery call, before any work starts. Content (words and photos) is usually the step that takes longest.",
+          "Typically 2 to 3 weeks for a Starter site and 4 to 6 weeks for a Business site, once I have your content. You get the timeline in writing before any work starts. Content (words and photos) is usually the step that takes longest.",
       },
       {
         question: "Do I need to write the content myself?",
         answer:
-          "No. You know your business best, so we will ask you questions, but we can write or tidy the words for you. You review and approve everything before it goes live.",
+          "No. You know your business best, so I’ll ask you questions, but I can write or tidy the words for you. You review and approve everything before it goes live.",
       },
       {
         question: "Who owns the website?",
@@ -166,24 +170,24 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Will my new website show up on Google?",
         answer:
-          "We build every site so Google can read and understand it, and we submit it to Google at launch. No one can promise a ranking, though. Your Google Business Profile and local SEO make a big difference too.",
+          "I build every site so Google can read and understand it, and I submit it to Google at launch. No one can promise a ranking, though. Your Google Business Profile and local SEO make a big difference too.",
       },
     ],
     pricing: {
       title: "How website projects are priced",
-      body: "A new website is a one-time project fee, based mostly on the number of pages and how much content help you need. Our pricing page lists what each package includes, so you can see where you fit before we talk.",
+      body: "A new website is a one-time project fee, based mostly on the number of pages and how much content help you need. The pricing page lists what each package includes, so you can see where you fit before we talk.",
     },
     related: ["hosting-maintenance", "google-business-profile", "local-seo"],
     cta: {
       title: "Ready for a new website?",
-      lead: "Start with a free audit of your current online presence, or book a call and tell us about your business.",
+      lead: "Start with a free audit of your current online presence, or ask me a question about your business.",
     },
   },
 
   "website-redesign": {
     metaTitle: "Website redesign in Lethbridge | Falcon Ridge Media",
     metaDescription:
-      "Redesign an old, slow or hard-to-update website. We keep what works, fix what doesn't and protect your Google visibility during the move.",
+      "Redesign an old, slow or hard-to-update website. I keep what works, fix what doesn't and protect your Google visibility during the move.",
     schemaDescription:
       "Website redesign for small businesses in Lethbridge and southern Alberta: a review of the current site, a new mobile-first design and build, content moved and improved, and redirects set up so existing search visibility is protected.",
     heroLead:
@@ -228,10 +232,10 @@ export const serviceContent: Record<string, ServiceContent> = {
       steps: [
         { title: "Review", body: "Your current site, analytics and Search Console data." },
         { title: "Plan", body: "Which pages stay, merge or go, and where each old address points." },
-        { title: "Design", body: "You see the main pages and give feedback before we build." },
+        { title: "Design", body: "You see the main pages and give feedback before I build." },
         { title: "Build and test", body: "Built alongside the old site, which stays live until then." },
         { title: "Switch over", body: "New site live, redirects on, old links tested." },
-        { title: "Watch and fix", body: "For a few weeks we check Search Console and fix errors." },
+        { title: "Watch and fix", body: "For a few weeks I check Search Console and fix errors." },
       ],
     },
     audience: {
@@ -252,32 +256,32 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Will I lose my Google rankings if I redesign?",
         answer:
-          "Rankings can dip during any move, which is why we plan redirects for every old page address and keep content that already performs. That protects most of what you have built up. No one can guarantee rankings, but a careful move avoids the common mistakes.",
+          "Rankings can dip during any move, which is why I plan redirects for every old page address and keep content that already performs. That protects most of what you have built up. No one can guarantee rankings, but a careful move avoids the common mistakes.",
       },
       {
         question: "Can you redesign a site you didn't build?",
         answer:
-          "Yes. Most redesigns start from someone else's site. We need access to your domain settings, and to the old site if possible. If logins are lost, we help you recover them.",
+          "Yes. Most redesigns start from someone else's site. I need access to your domain settings, and to the old site if possible. If logins are lost, I help you recover them.",
       },
       {
         question: "Do I have to move away from WordPress?",
         answer:
-          "Not always. We will tell you honestly whether rebuilding or fixing the current site makes more sense. For most small business sites, a simpler, faster build is easier and cheaper to look after.",
+          "Not always. I’ll tell you honestly whether rebuilding or fixing the current site makes more sense. For most small business sites, a simpler, faster build is easier and cheaper to look after.",
       },
       {
         question: "Will my email stop working?",
         answer:
-          "It should not. Email and the website are usually separate settings on your domain. We check how your email is set up before we change anything.",
+          "It should not. Email and the website are usually separate settings on your domain. I check how your email is set up before I change anything.",
       },
     ],
     pricing: {
       title: "How redesigns are priced",
-      body: "A redesign is a one-time project fee, like a new website, based on the size of the site and how much content needs work. See our pricing page for packages and what each includes.",
+      body: "A redesign is a one-time project fee, like a new website, based on the size of the site and how much content needs work. See the pricing page for packages and what each includes.",
     },
     related: ["web-design", "hosting-maintenance", "local-seo"],
     cta: {
       title: "Find out what your site needs",
-      lead: "Our free audit looks at your site's speed, phone layout, Google listing and AI visibility, and tells you whether a redesign is worth it.",
+      lead: "My free audit looks at your site's speed, phone layout, Google listing and AI visibility, and tells you whether a redesign is worth it.",
     },
   },
 
@@ -314,9 +318,9 @@ export const serviceContent: Record<string, ServiceContent> = {
         { title: "Fast, secure hosting", body: "With HTTPS, the browser padlock" },
         { title: "Software and security updates", body: "Everything your site runs on, current" },
         { title: "Backups", body: "Regular copies, ready to restore" },
-        { title: "Uptime monitoring", body: "We hear if it goes down, often first" },
+        { title: "Uptime monitoring", body: "I hear if it goes down, often first" },
         { title: "Small edits", body: "Text, hours, photos or prices, by email" },
-        { title: "Monthly check-in", body: "What we did, and what needs you" },
+        { title: "Monthly check-in", body: "What I did, and what needs you" },
         { title: "Form and email checks", body: "Your contact form still delivers" },
         { title: "Domain and renewal reminders", body: "Domain and certificates never lapse" },
         { title: "A local contact", body: "One person in Lethbridge who answers" },
@@ -324,48 +328,48 @@ export const serviceContent: Record<string, ServiceContent> = {
     },
     process: {
       title: "How it works",
-      lead: "Getting started is simple, whether we built your site or not.",
+      lead: "Getting started is simple, whether I built your site or not.",
       steps: [
         { title: "Set up or move", body: "Set up at launch, or moved from your current host if it makes sense." },
         { title: "Monitoring starts", body: "Uptime monitoring and backups on, forms checked." },
-        { title: "Ask for changes", body: "Email us. We make the edit and tell you when it is live." },
-        { title: "Monthly check-in", body: "Updates and checks, then a short note on what we did." },
+        { title: "Ask for changes", body: "Email me. I make the edit and tell you when it is live." },
+        { title: "Monthly check-in", body: "Updates and checks, then a short note on what I did." },
       ],
     },
     audience: {
       title: "Who it's for",
       lead: "Owners who want the site to just work, without becoming a web person.",
       goodFit: [
-        "Clients whose new site or redesign we just launched",
+        "Clients whose new site or redesign I just launched",
         "Businesses whose current web person has moved on",
         "Owners who would rather email a change than log in",
         "Anyone whose site has gone without updates for a while",
       ],
       notFit: [
         "Large sites that need a full-time developer or daily changes",
-        "Fully managed platforms like Shopify (we can still help with edits)",
+        "Fully managed platforms like Shopify (I can still help with edits)",
       ],
     },
     faqs: [
       {
         question: "Can you host a website you didn't build?",
         answer:
-          "Often, yes. We look at how it is built first. Some sites are easy to move; others are better left where they are with us handling updates and edits.",
+          "Often, yes. I look at how it is built first. Some sites are easy to move; others are better left where they are, with me handling updates and edits.",
       },
       {
         question: "What counts as a small edit?",
         answer:
-          "Things like changing text, hours, prices or staff, swapping photos, or adding a short section to a page. A new page or a new feature is usually quoted separately. We will always tell you first if something falls outside your plan.",
+          "Things like changing text, hours, prices or staff, swapping photos, or adding a short section to a page. A new page or a new feature is usually quoted separately. I’ll always tell you first if something falls outside your plan.",
       },
       {
         question: "Am I locked into a contract?",
         answer:
-          "There is a 3-month minimum, then the plan runs month to month and you can cancel with 30 days’ notice. Your site’s files go to you when you leave, and we can move it to a new host for a flat $99.",
+          "There is a 3-month minimum, then the plan runs month to month and you can cancel with 30 days’ notice. Your site’s files go to you when you leave, and I can move it to a new host for a flat $99.",
       },
       {
         question: "What happens if my site goes down?",
         answer:
-          "Uptime monitoring runs around the clock and alerts us. Outages are covered any day of the week, and we respond within 24 hours. A backup is taken on every change, so a broken site can be restored to a working copy.",
+          "Uptime monitoring runs around the clock and alerts me. Outages are covered any day of the week, and I respond within 24 hours. A backup is taken on every change, so a broken site can be restored to a working copy.",
       },
     ],
     pricing: {
@@ -375,7 +379,11 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: ["web-design", "local-seo", "ai-search-visibility"],
     cta: {
       title: "Want someone looking after your site?",
-      lead: "Tell us what you have now. We will tell you plainly whether a care plan makes sense.",
+      lead: "Tell me what you have now. I’ll tell you plainly whether a care plan makes sense.",
+    },
+    actions: {
+      primary: { label: "Ask about a care plan", href: "/contact?service=hosting-maintenance" },
+      secondary: { label: "See care plan prices", href: "/pricing#monthly-plans" },
     },
   },
 
@@ -426,7 +434,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       lead: "Most of it happens in the first weeks, depending on Google's verification.",
       steps: [
         { title: "Check what exists", body: "What Google and Maps show today, right or wrong." },
-        { title: "Claim and verify", body: "You stay the owner. We are added as a manager." },
+        { title: "Claim and verify", body: "You stay the owner. I’m added as a manager." },
         { title: "Fill it out", body: "Categories, services, hours, area and photos, matching your site." },
         { title: "Start the review routine", body: "A review link and a short message for happy customers." },
         { title: "Keep it current", body: "On a grow plan: updates, photos, accurate hours and services." },
@@ -438,7 +446,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       goodFit: [
         "Trades and contractors who travel to customers",
         "Restaurants, cafés and shops with a storefront",
-        "Service businesses that want more calls from Google Maps",
+        "Service businesses that rely on being found on Google Maps",
         "Businesses that moved or changed name or phone number",
       ],
       notFit: [
@@ -455,27 +463,27 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Can I hide my home address?",
         answer:
-          "Yes. If you work at your customers' locations and do not serve people at home, Google lets you hide the address and show a service area instead. We set that up for you.",
+          "Yes. If you work at your customers' locations and do not serve people at home, Google lets you hide the address and show a service area instead. I set that up for you.",
       },
       {
         question: "Will I still own my profile?",
         answer:
-          "Yes. You stay the primary owner. We are added as a manager, and you can remove us at any time.",
+          "Yes. You stay the primary owner. I’m added as a manager, and you can remove me at any time.",
       },
       {
         question: "Can you get us more reviews?",
         answer:
-          "We give you an easy routine for asking real customers for reviews. We do not write reviews or offer rewards for them, because that breaks Google's rules and can get reviews removed.",
+          "I give you an easy routine for asking real customers for reviews. I don’t write reviews or offer rewards for them, because that breaks Google's rules and can get reviews removed.",
       },
     ],
     pricing: {
       title: "How it's priced",
-      body: "Profile setup can be part of a website package or done on its own, and ongoing upkeep is part of the grow plan. The pricing page shows what is included where.",
+      body: "Profile setup comes with every website package and with the Care and Grow plans, and ongoing upkeep is part of the Grow plan. The pricing page shows what is included where.",
     },
     related: ["local-seo", "ai-search-visibility", "web-design"],
     cta: {
       title: "How does your Google listing look?",
-      lead: "Our free audit checks your Google Business Profile along with your website, and tells you what to fix first.",
+      lead: "My free audit checks your Google Business Profile along with your website, and tells you what to fix first.",
     },
   },
 
@@ -518,7 +526,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         { title: "Local citations", body: "Bing, Apple and Canadian directories" },
         { title: "Google Business Profile", body: "Kept current, since it drives map results" },
         { title: "Structured data", body: "Schema markup for type, area and services" },
-        { title: "Monthly report", body: "What we did, what changed, what is next" },
+        { title: "Monthly report", body: "What I did, what changed, what is next" },
       ],
     },
     process: {
@@ -550,12 +558,12 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "How long does local SEO take to work?",
         answer:
-          "It usually takes months, not weeks, and depends on your competition and starting point. Fixing errors and your Google listing can help sooner; content and reputation build over time. We report each month so you can see what is happening.",
+          "It usually takes months, not weeks, and depends on your competition and starting point. Fixing errors and your Google listing can help sooner; content and reputation build over time. I report each month so you can see what is happening.",
       },
       {
         question: "Can you guarantee first place on Google?",
         answer:
-          "No, and you should be wary of anyone who does. Google decides rankings. We do the work that helps and tell you honestly what we see.",
+          "No, and you should be wary of anyone who does. Google decides rankings. I do the work that helps and tell you honestly what I see.",
       },
       {
         question: "What is NAP and why does it matter?",
@@ -570,12 +578,12 @@ export const serviceContent: Record<string, ServiceContent> = {
     ],
     pricing: {
       title: "How local SEO is priced",
-      body: "Ongoing local SEO is part of the monthly grow plan, along with care and AI visibility work. Foundations are also built into our website packages. See the pricing page for details.",
+      body: "Ongoing local SEO is part of the monthly Grow plan, along with care and AI visibility work. The Starter site includes basic on-page SEO, and the Business site adds local SEO foundations. See the pricing page for details.",
     },
     related: ["google-business-profile", "ai-search-visibility", "website-redesign"],
     cta: {
       title: "See how you show up locally",
-      lead: "Our free audit checks your site and Google listing and explains, in plain words, what is holding you back.",
+      lead: "My free audit checks your site and Google listing and explains, in plain words, what is holding you back.",
     },
   },
 
@@ -639,19 +647,19 @@ export const serviceContent: Record<string, ServiceContent> = {
         },
         {
           title: "Letting AI crawlers in",
-          body: "Some sites accidentally block the bots that AI companies use to read the web, such as GPTBot, ClaudeBot and PerplexityBot. We check your robots.txt (the file that tells bots what they can read) and make sure they can reach your pages.",
+          body: "Some sites accidentally block the bots that AI companies use to read the web, such as GPTBot, ClaudeBot and PerplexityBot. I check your robots.txt (the file that tells bots what they can read) and make sure they can reach your pages.",
         },
       ],
       caveat: {
         title: "An honest caveat",
         body: [
-          "No one can guarantee an AI assistant will mention your business, not us and not anyone else. Answers change by day, person and wording, and the tools change without notice.",
-          "We make your information accurate, consistent and easy to read, check regularly and tell you plainly what we see. The same work helps your Google presence, so it is not wasted if AI tools change.",
+          "No one can guarantee an AI assistant will mention your business, not me and not anyone else. Answers change by day, person and wording, and the tools change without notice.",
+          "I make your information accurate, consistent and easy to read, check regularly and tell you plainly what I see. The same work helps your Google presence, so it is not wasted if AI tools change.",
         ],
       },
     },
     included: {
-      title: "What we actually do",
+      title: "What I actually do",
       lead: "Concrete, checkable work. You see every change.",
       items: [
         { title: "AI baseline check", body: "Your customers' questions, asked of each tool" },
@@ -698,7 +706,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Can you guarantee ChatGPT will recommend my business?",
         answer:
-          "No. No one can. AI answers vary by person, wording and day, and the tools change often. We make your information accurate, consistent and easy for AI tools to read, then report honestly on what we see.",
+          "No. No one can. AI answers vary by person, wording and day, and the tools change often. I make your information accurate, consistent and easy for AI tools to read, then report honestly on what I see.",
       },
       {
         question: "How is this different from SEO?",
@@ -713,22 +721,22 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Which AI tools does this cover?",
         answer:
-          "The work helps any tool that reads the web, including ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot and Google's AI Overviews. We check the main ones directly in our reports.",
+          "The work helps any tool that reads the web, including ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot and Google's AI Overviews. I check the main ones directly in my reports.",
       },
       {
         question: "Does your own website do this?",
         answer:
-          "Yes. This site has structured data on every page, an llms.txt file and a robots.txt that welcomes AI crawlers. It is a working example of what we set up for clients.",
+          "Yes. This site has structured data on every page, an llms.txt file and a robots.txt that welcomes AI crawlers. It is a working example of what I set up for clients.",
       },
     ],
     pricing: {
       title: "How AI visibility work is priced",
-      body: "The groundwork can be a one-time project, and ongoing checks and upkeep are part of the monthly grow plan, together with local SEO. The pricing page explains what each option includes.",
+      body: "The groundwork is part of the Business site, and ongoing checks and upkeep are part of the monthly Grow plan, together with local SEO. The pricing page explains what each option includes.",
     },
     related: ["local-seo", "google-business-profile", "web-design"],
     cta: {
       title: "What does AI say about you?",
-      lead: "Our free audit includes a check of how your business shows up in AI search, with plain advice on what to fix first.",
+      lead: "My free audit includes a check of how your business shows up in AI search, with plain advice on what to fix first.",
     },
   },
 
@@ -758,7 +766,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     deepDive: {
-      title: "What we can set up for you",
+      title: "What I can set up for you",
       lead: "An automation is a set of steps that runs by itself when something happens, like a new email or a finished job. You agree the steps once, and they run the same way every time. These are common ones for local trades and shops.",
       points: [
         {
@@ -771,7 +779,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         },
         {
           title: "Missed-call follow-up",
-          body: "If your phone service can send missed-call alerts, the caller can get a text back saying you will call them soon, and the call is added to your list for the day. We check what your phone service supports before promising this one.",
+          body: "If your phone service can send missed-call alerts, the caller can get a text back saying you will call them soon, and the call is added to your list for the day. I check what your phone service supports before promising this one.",
         },
         {
           title: "Quote requests into your calendar or job list",
@@ -790,7 +798,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         title: "You stay in charge",
         body: [
           "Replies to customers are saved as drafts. Nothing goes out in your name until you approve it, unless you decide that a simple note, like \u201cwe got your message\u201d, can send on its own.",
-          "We do not automate the calls that need you: pricing a job, handling a complaint, or anything you would not want sent without a look.",
+          "I don’t automate the calls that need you: pricing a job, handling a complaint, or anything you would not want sent without a look.",
         ],
       },
     },
@@ -799,11 +807,11 @@ export const serviceContent: Record<string, ServiceContent> = {
       lead: "Each automation is built around how you already work, on tools you already use.",
       items: [
         { title: "A look at your week", body: "Where the repeat tasks are, and which to start with" },
-        { title: "The steps in plain words", body: "Written out for you to check before we build" },
+        { title: "The steps in plain words", body: "Written out for you to check before I build" },
         { title: "Built on your tools", body: "Gmail or Outlook, Google Sheets, your calendar" },
         { title: "Drafts, not blind replies", body: "You approve what customers receive" },
         { title: "Testing on real examples", body: "Run on past emails or jobs before it goes live" },
-        { title: "Error alerts", body: "If a step fails, we hear about it" },
+        { title: "Error alerts", body: "If a step fails, I hear about it" },
         { title: "An off switch", body: "Pause it any time; your data stays where it is" },
         { title: "Handover notes", body: "What it does and when, written down for you" },
       ],
@@ -813,11 +821,11 @@ export const serviceContent: Record<string, ServiceContent> = {
       lead: "One task at a time, starting with the one that costs you the most time.",
       steps: [
         { title: "Talk it through", body: "A call about the jobs that eat your week, and which one to start with." },
-        { title: "Map the steps", body: "We write each step in plain words. You check it matches how you work." },
+        { title: "Map the steps", body: "I write each step in plain words. You check it matches how you work." },
         { title: "Connect your tools", body: "Access only to the email, sheet or calendar the task needs." },
-        { title: "Build and test", body: "We run it on past examples until the results look right to you." },
+        { title: "Build and test", body: "I run it on past examples until the results look right to you." },
         { title: "Go live", body: "It starts with new emails or jobs. You approve replies as they come in." },
-        { title: "Look after it", body: "We watch for errors and adjust it as your business changes." },
+        { title: "Look after it", body: "I watch for errors and adjust it as your business changes." },
       ],
     },
     audience: {
@@ -854,7 +862,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "What tools does it work with?",
         answer:
-          "Most of the everyday ones: Gmail or Outlook, Google Sheets or Excel online, Google Calendar or Outlook calendar, website forms and text messages. If you use a job or invoicing app, we check whether it can connect before we promise anything.",
+          "Most of the everyday ones: Gmail or Outlook, Google Sheets or Excel online, Google Calendar or Outlook calendar, website forms and text messages. If you use a job or invoicing app, I check whether it can connect before I promise anything.",
       },
       {
         question: "How long does setup take, and what does it cost?",
@@ -864,22 +872,22 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "What happens if something breaks?",
         answer:
-          "If a step fails, for example because a password changed, the automation stops and we get an alert. Your emails and data stay where they are. We fix it and tell you what happened.",
+          "If a step fails, for example because a password changed, the automation stops and I get an alert. Your emails and data stay where they are. I fix it and tell you what happened.",
       },
       {
         question: "What happens to the automation if I stop monthly care?",
         answer:
-          "It keeps running as it is, but nobody watches it or fixes it if a step fails. Automations run on our accounts while we look after them, and we move them to your own accounts on request.",
+          "It keeps running as it is, but nobody watches it or fixes it if a step fails. Automations run on my accounts while I look after them, and I move them to your own accounts on request.",
       },
       {
         question: "Are review requests and reminders allowed under Canada's anti-spam law?",
         answer:
-          "They can be. We set them up with consent wording and an unsubscribe line, as Canada's Anti-Spam Legislation (CASL) expects for messages to customers.",
+          "They can be. I set them up with consent wording and an unsubscribe line, as Canada's Anti-Spam Legislation (CASL) expects for messages to customers.",
       },
       {
         question: "Is my customers' information safe?",
         answer:
-          "The automation gets access only to the accounts a task needs. Customer details stay in your own email, sheets and calendar. If an AI tool helps write drafts, we tell you which one and what it sees. You can remove access at any time.",
+          "The automation gets access only to the accounts a task needs. Customer details stay in your own email, sheets and calendar. If an AI tool helps write drafts, I tell you which one and what it sees. You can remove access at any time.",
       },
     ],
     pricing: {
@@ -890,7 +898,11 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: ["web-design", "google-business-profile", "hosting-maintenance"],
     cta: {
       title: "What would you hand off first?",
-      lead: "Tell us about the task you repeat most. We will tell you plainly whether an automation would help.",
+      lead: "Tell me about the task you repeat most. I’ll tell you plainly whether an automation would help.",
+    },
+    actions: {
+      primary: { label: "Tell me about a repeat task", href: "/contact?service=business-automations" },
+      secondary: { label: "See automation prices", href: "/pricing#automations" },
     },
   },
 };

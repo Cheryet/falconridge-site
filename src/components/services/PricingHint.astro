@@ -18,10 +18,11 @@ const tbd = body.match(/^(.*?)\[TBD:\s*([^\]]+)\](.*)$/s);
 ---
 
 <section class:list={["band border-y border-rule bg-paper-2", className]} aria-labelledby="pricing-title">
-  <div class="container-page grid-12 items-start gap-y-8" data-reveal-group>
-    <h2 id="pricing-title" class="col-span-12 max-w-[12ch] lg:col-span-5">{title}</h2>
-    <div class="col-span-12 lg:col-span-6 lg:col-start-7">
-      <p class="lead text-ink">{tbd ? <>{tbd[1]}<Tbd>{tbd[2]}</Tbd>{tbd[3]}</> : body}</p>
+  <!-- A narrow centred column, so it never repeats the heading-left layout of the FAQ above it. -->
+  <div class="container-page" data-reveal-group>
+    <div class="mx-auto max-w-[44rem] text-center">
+      <h2 id="pricing-title" class="mx-auto max-w-[20ch]">{title}</h2>
+      <p class="lead mt-5 text-ink">{tbd ? <>{tbd[1]}<Tbd>{tbd[2]}</Tbd>{tbd[3]}</> : body}</p>
       <ButtonLink href={href} variant="outline" size="lg" class="mt-8">See pricing</ButtonLink>
     </div>
   </div>

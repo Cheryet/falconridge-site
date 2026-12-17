@@ -75,7 +75,7 @@ function validate(v: Values): Errors<Key> {
     if (!v.website.trim()) e.website = "Enter your website address, or tick “I don't have a website yet”.";
     else if (!looksLikeUrl(v.website)) e.website = "Enter a web address like yourbusiness.ca.";
   }
-  if (!v.email.trim()) e.email = "Enter your email address so we can send your review.";
+  if (!v.email.trim()) e.email = "Enter your email address so I can send your review.";
   else if (!EMAIL_RE.test(v.email.trim())) e.email = "Enter an email address like name@example.com.";
   return e;
 }
@@ -200,7 +200,7 @@ export default function AuditForm({ endpoint, turnstileSiteKey, submitLabel, suc
           </label>
         </div>
 
-        <Field id={idFor("email")} label="Email" required hint="Where we’ll send your review." error={errors.email}>
+        <Field id={idFor("email")} label="Email" required hint="Where I’ll send your review." error={errors.email}>
           <Input
             {...aria("email", true)}
             name="email"

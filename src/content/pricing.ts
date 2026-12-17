@@ -5,7 +5,7 @@
  * renders as a visible [TBD] marker instead of a number.
  * Do not add Offer/price schema until real prices are set.
  */
-import { primaryCta, secondaryCta } from "@/config/site";
+import { primaryCta, secondaryCta, TBD } from "@/config/site";
 import type { FaqItem } from "@/lib/schema";
 
 export type Billing = "one-time" | "setup" | "monthly";
@@ -13,7 +13,7 @@ export type Billing = "one-time" | "setup" | "monthly";
 export type Plan = {
   id: string;
   name: string;
-  /** Who the package suits, one or two sentences. */
+  /** Who the package suits: one short "Best for…" line, no full stop. */
   bestFor: string;
   /** "Starting at" price in CAD, without the $ sign. */
   price: string;
@@ -23,8 +23,6 @@ export type Plan = {
   cta: { label: string; href: string; primary?: boolean };
   /** Related service page for people who want more detail. */
   more: { label: string; href: string };
-  /** A few words for the plan the studio points people to, shown as a strip on top of its card (set it only on the plan with `cta.primary`). */
-  emphasis?: string;
 };
 
 export const billingLabel: Record<Billing, string> = {
@@ -47,7 +45,7 @@ export const pricingPage = {
   build: {
     id: "builds",
     title: "One-time website builds",
-    lead: "You pay once for the build. The website, the domain and everything we write for you are yours.",
+    lead: "You pay once for the build. The website, the domain and everything I write for you are yours.",
   },
   monthly: {
     id: "monthly-plans",
@@ -68,6 +66,8 @@ export const pricingPage = {
   terms: {
     title: "Payment terms",
     lead: "How paying works, what changes cost and what happens if either of us stops.",
+    /** Every fee from the terms below, shown before the table opens. Keep in step with paymentTerms. */
+    fees: "50% deposit to start a build, the rest at launch. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees and no GST added.",
   },
   faq: {
     title: "Pricing questions",
@@ -79,43 +79,84 @@ export const pricingPage = {
   },
 };
 
+/**
+ * Comparison rows for a pair of plans. One source for both views: the desktop table shows every row side by side,
+ * and each phone card lists its own non-empty cells under "What's included". A cell is the full line as it should
+ * read in that list; null means "not included" (shown as a dash in the table); TBD shows a visible [TBD] marker.
+ */
+export type CompareRow = { label: string; cells: (string | null)[] };
+
+/** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded. */
+export const buildCompare: CompareRow[] = [
+  { label: "Pages", cells: ["One to five pages", "Up to ten pages"] },
+  { label: "How it’s built", cells: ["Custom-coded", "Custom-coded"] },
+  {
+    label: "Design",
+    cells: ["Template-based design, set up with your logo, colours and photos", "Custom design, made for your business rather than adapted from a template"],
+  },
+  // [TBD] Corbin to confirm whether the Business site includes writing the words, as Starter does.
+  { label: "The words", cells: ["The words written for you, ready for you to change anything you like", TBD] },
+  { label: "Phones and computers", cells: ["Works well on phones, tablets and computers", "Works well on phones, tablets and computers"] },
+  { label: "Contact form", cells: ["Contact form that sends enquiries to your inbox", "Contact form that sends enquiries to your inbox"] },
+  { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup"] },
+  {
+    label: "Search",
+    cells: [
+      "Basic on-page SEO: page titles, descriptions and business details search engines can read",
+      "Local SEO foundations: a page for each main service, local keywords and structured data",
+    ],
+  },
+  { label: "AI search", cells: [null, "Content written or edited so AI search tools can understand and quote it"] },
+];
+
+/**
+ * Care (cells[0]) and Grow (cells[1]). Grow is everything in Care plus the rows below the check-in.
+ * Corbin, 2026-12-17: Google Business Profile setup is part of Care and Grow; analytics only on Grow.
+ */
+export const monthlyCompare: CompareRow[] = [
+  { label: "Hosting", cells: ["Fast, secure hosting", "Fast, secure hosting"] },
+  { label: "Updates", cells: ["Software and security updates", "Software and security updates"] },
+  { label: "Backups", cells: ["Backups on every change, kept for 30 days", "Backups on every change, kept for 30 days"] },
+  {
+    label: "If the site goes down",
+    cells: ["Uptime monitoring, and a response within 24 hours, any day of the week", "Uptime monitoring, and a response within 24 hours, any day of the week"],
+  },
+  {
+    label: "Small edits",
+    cells: [
+      "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
+      "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
+    ],
+  },
+  { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup, then I post updates and new photos, and reply to your reviews"] },
+  { label: "Each month", cells: ["A monthly check-in on how the site is doing", "A short monthly report on calls, clicks and rankings, in plain language"] },
+  { label: "Local SEO", cells: [null, "I tune your pages and listings so you show up for searches like “plumber Lethbridge”"] },
+  { label: "AI search", cells: [null, "I check how ChatGPT and Google’s AI answers describe you, and fix the gaps"] },
+  { label: "Analytics", cells: [null, "Privacy-friendly, cookieless analytics on your site, for the monthly report"] },
+];
+
+/** A plan's "What's included" list: its own non-empty cells, in row order. */
+// An open [TBD] cell stays out of the phone list (the desktop table shows it as a marker).
+const cellsFor = (rows: CompareRow[], i: number) => rows.map((r) => r.cells[i]).filter((c): c is string => c !== null && c !== TBD);
+
 export const buildPlans: Plan[] = [
   {
     id: "starter",
     name: "Starter site",
-    bestFor:
-      "For a business that needs a clean, professional site up quickly: a new trade, a small shop, or anyone without a website yet.",
+    bestFor: "Best for new businesses, small shops and anyone without a website yet",
     price: "1,499",
     billing: "one-time",
-    included: [
-      "One to five pages",
-      "Template-based design, set up with your logo, colours and photos",
-      "The words written for you, ready for you to change anything you like",
-      "Works well on phones, tablets and computers",
-      "Contact form that sends enquiries to your inbox",
-      "Google Business Profile setup",
-      "Basic on-page SEO: page titles, descriptions and business details search engines can read",
-    ],
+    included: cellsFor(buildCompare, 0),
     cta: { label: primaryCta.label, href: primaryCta.href, primary: true },
     more: { label: "More about website design", href: "/services/web-design" },
-    emphasis: "Start here",
   },
   {
     id: "business",
     name: "Business site",
-    bestFor:
-      "For an established business that wants a site designed around it, with room for every service and a stronger start on Google.",
+    bestFor: "Best for established businesses with several services to show",
     price: "2,999",
     billing: "one-time",
-    included: [
-      "Up to ten pages",
-      "Custom design, made for your business rather than adapted from a template",
-      "Works well on phones, tablets and computers",
-      "Contact form that sends enquiries to your inbox",
-      "Google Business Profile setup",
-      "Local SEO foundations: a page for each main service, local keywords and structured data",
-      "Content written or edited so AI search tools can understand and quote it",
-    ],
+    included: cellsFor(buildCompare, 1),
     cta: { label: "Ask about the Business site", href: "/contact?plan=business-site", primary: false },
     more: { label: "More about website design", href: "/services/web-design" },
   },
@@ -125,35 +166,38 @@ export const monthlyPlans: Plan[] = [
   {
     id: "care",
     name: "Care plan",
-    bestFor: "For owners who want the website to keep working without having to think about it.",
+    bestFor: "Best for keeping a finished site running without thinking about it",
     price: "79",
     billing: "monthly",
-    included: [
-      "Fast, secure hosting",
-      "Software and security updates",
-      "Backups on every change, kept for 30 days",
-      "Small edits, like new photos, hours or prices, done within 2 business days",
-      "A monthly check-in on how the site is doing",
-    ],
+    included: cellsFor(monthlyCompare, 0),
     cta: { label: "Ask about the Care plan", href: "/contact?plan=care-plan", primary: false },
     more: { label: "More about hosting and care", href: "/services/hosting-maintenance" },
   },
   {
     id: "grow",
     name: "Grow plan",
-    bestFor: "For businesses that want more calls from local search, not just a site that stays online.",
+    bestFor: "Best for businesses that want to show up more in local search",
     price: "249",
     billing: "monthly",
-    included: [
-      "Everything in the Care plan",
-      "Google Business Profile: we post updates and new photos, and reply to your reviews",
-      "Local SEO: we tune your pages and listings so you show up for searches like “plumber Lethbridge”",
-      "AI search visibility: we check how ChatGPT and Google’s AI answers describe you, and fix the gaps",
-      "A short monthly report on calls, clicks and rankings, in plain language",
-    ],
+    included: cellsFor(monthlyCompare, 1),
     cta: { label: primaryCta.label, href: primaryCta.href, primary: true },
     more: { label: "More about local SEO", href: "/services/local-seo" },
-    emphasis: "Recommended",
+  },
+];
+
+/** Short reassurance lines under the website packages, from the FAQ answers Corbin gave (2026-12-16). */
+export const reassurance: { title: string; text: string }[] = [
+  {
+    title: "You own it",
+    text: "Once the build is paid, the site, the words and the photos are yours, and the domain is in your name.",
+  },
+  {
+    title: "Leaving is simple",
+    text: "After the first 3 months, give 30 days’ notice. You get your files within 7 days, or I move the site for $99.",
+  },
+  {
+    title: "If I’m away",
+    text: "Your site keeps running, and I tell clients ahead of any time off. If the business ever closes, you get 60 days’ notice and everything you need.",
   },
 ];
 
@@ -162,25 +206,24 @@ export const automationPlans: Plan[] = [
   {
     id: "one-automation",
     name: "One automation",
-    bestFor: "For an owner with one repeat task that eats the week, like answering new email enquiries.",
+    bestFor: "Best for one repeat task that eats your week, like answering new email enquiries",
     price: "499",
     billing: "setup",
     included: [
       "One automation, for example new email enquiries sorted, with draft replies waiting for your approval",
       "A look at your week, to pick the task that costs you the most time",
-      "The steps written in plain words for you to check before we build",
+      "The steps written in plain words for you to check before I build",
       "Built on tools you already use: Gmail or Outlook, Google Sheets, your calendar",
       "Testing on past emails or jobs before it goes live",
       "Error alerts, an off switch and handover notes",
     ],
     cta: { label: "Ask about One automation", href: "/contact?plan=one-automation", primary: true },
     more: { label: "More about business automations", href: "/services/business-automations" },
-    emphasis: "Start here",
   },
   {
     id: "office-bundle",
     name: "Office bundle",
-    bestFor: "For a business with a few repeat jobs that feed each other, from the first enquiry to the final invoice.",
+    bestFor: "Best for a few repeat jobs that feed each other, from the first enquiry to the final invoice",
     price: "1,499",
     billing: "setup",
     included: [
@@ -196,12 +239,12 @@ export const automationPlans: Plan[] = [
   {
     id: "automation-care",
     name: "Monthly care for automations",
-    bestFor: "Optional, after launch. For owners who want someone watching their automations and keeping them up to date.",
+    bestFor: "Best for owners who want someone watching their automations, after launch",
     price: "129",
     billing: "monthly",
     included: [
       "The automation tools it runs on, with no separate subscriptions for you to pay",
-      "We watch for errors and get an alert if a step fails",
+      "I watch for errors and get an alert if a step fails",
       "Fixes when something breaks, such as after a password change, and a note on what happened",
       "Small changes as your business changes, like new wording, hours or services",
       "Customer details stay in your own email, sheets and calendar",
@@ -216,12 +259,8 @@ export type IncludedItem = { title: string; text: string };
 
 export const includedEverywhere: IncludedItem[] = [
   {
-    title: "You own it",
-    text: "Once the build is paid for, the design, the code, the words and the photos are yours, and the domain is registered in your own name.",
-  },
-  {
     title: "Built for phones first",
-    text: "Most of your customers will see your site on a phone, so that is where we start.",
+    text: "Most of your customers will see your site on a phone, so that is where I start.",
   },
   {
     title: "Fast loading",
@@ -256,13 +295,14 @@ export const paymentTerms: Term[] = [
   { label: "Hourly work", value: "$70 an hour, for anything beyond a plan or the agreed scope." },
   { label: "How you can pay", value: "By card, online through Stripe. No card fees are added." },
   { label: "Taxes", value: "No GST is added to the listed prices." },
+  { label: "Moving to another host", value: "A flat $99 if you leave a plan and want me to move your site for you." },
 ];
 
 export const pricingFaqs: FaqItem[] = [
   {
     question: "Who owns my website and domain?",
     answer:
-      "You do, once the build is paid for: the design, the code, the words and the photos. You register the domain in your own name, so it never depends on us. We may show your site in our portfolio unless you would rather we did not.",
+      "You do, once the build is paid for: the design, the code, the words and the photos. You register the domain in your own name, so it never depends on me. I may show your site in my portfolio unless you would rather I did not.",
   },
   {
     question: "Is there a minimum term?",
@@ -282,12 +322,12 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Are there any other costs I should know about?",
     answer:
-      "Your domain: you register it in your own name, usually about $20 CAD a year depending on the name, and we help set it up. Some businesses also choose paid tools, such as online booking or stock photos. We point out any outside costs before you commit.",
+      "Your domain: you register it in your own name, usually about $20 CAD a year depending on the name, and I help set it up. Some businesses also choose paid tools, such as online booking or stock photos. I point out any outside costs before you commit.",
   },
   {
     question: "Can I start with a Starter site and move up later?",
     answer:
-      "Usually, yes. Many businesses start small and add pages or custom design as they grow. Talk to us and we will quote what it would take.",
+      "Usually, yes. Many businesses start small and add pages or custom design as they grow. Ask me and I’ll quote what it would take.",
   },
   {
     question: "How are business automations priced?",
@@ -297,6 +337,6 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "How do I know which package is right for me?",
     answer:
-      "Request a free website audit. We will look at your current site, or your Google listing if you do not have a site yet, and suggest the package that fits. There is no obligation.",
+      "Request a free website audit. I’ll look at your current site, or your Google listing if you do not have a site yet, and suggest the package that fits. There is no obligation.",
   },
 ];

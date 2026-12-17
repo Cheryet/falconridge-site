@@ -1,5 +1,5 @@
 /**
- * Copy for /contact. Business details (email, phone, booking link, response time, service area)
+ * Copy for /contact. Business details (email, phone, response time, service area)
  * come from src/config/site.ts, never from here.
  */
 import { site } from "@/config/site";
@@ -12,47 +12,46 @@ export const contactMeta = {
 
 export const contactHero = {
   title: "Let’s talk about your website",
-  lead: `Tell us what you need. Corbin, who will build your site, replies ${site.responseTime}.`,
+  lead: `Tell me what you need. I’m Corbin, I’ll build your site, and I reply ${site.responseTime}.`,
 };
 
 export const contactForm = {
-  heading: "Send us a message",
-  intro: "Two quick steps. All we need is your name and a way to reply.",
+  heading: "Send me a message",
+  intro: "Your name, a way to reply and a line about what you need. That’s it.",
   submitLabel: "Send message",
   successTitle: "Thanks, your message is on its way",
-  successBody: "We've got it. You'll hear back by email",
+  successBody: "I've got it. You'll hear back by email",
 };
 
-/** The two steps of the contact form. With JavaScript off, both show at once as one form. */
-export const contactSteps = {
-  need: {
-    heading: "What do you need?",
-    hint: "Tap any that fit. Not sure? Skip it.",
-    notSure: "Not sure yet",
-    messageLabel: "Anything you’d like us to know?",
-    messageHint: "A sentence or two is plenty.",
-    next: "Next",
+/** The contact form's fields: one step (Corbin, 2026-12-17). */
+export const contactFields = {
+  nameLabel: "Your name",
+  reachLegend: "Email or phone",
+  reachHint: "Give me at least one so I can reply.",
+  messageLabel: "What can I help with?",
+  messageHint: "A sentence or two is plenty.",
+  servicesLegend: "What it’s about",
+  servicesHint: "Tick any that fit, or skip it.",
+  notSure: "Not sure yet",
+  more: "Add business details (optional)",
+  businessLabel: "Business name",
+  websiteLabel: "Current website",
+};
+
+/** Arriving from a service page (/contact?service=…): tick that service, and optionally ask a more specific question. */
+export const serviceEnquiries: Record<string, { service: string; hint?: string }> = {
+  "business-automations": {
+    service: "business-automations",
+    hint: "Which job do you repeat every week? For example, answering the same enquiry emails. A sentence or two is plenty.",
   },
-  reach: {
-    heading: "How do we reach you?",
-    nameLabel: "Your name",
-    reachLegend: "Email or phone",
-    reachHint: "Give us at least one so we can reply.",
-    more: "Add business details (optional)",
-    businessLabel: "Business name",
-    websiteLabel: "Current website",
-    back: "Back",
-  },
+  "hosting-maintenance": { service: "hosting-maintenance", hint: "Tell me about your current site and where it is hosted, if you know." },
 };
 
 export const contactAside = {
-  heading: "Other ways to reach us",
+  heading: "Other ways to reach me",
   emailLabel: "Email",
   phoneLabel: "Phone",
-  bookingHeading: "Book a call",
-  bookingBody: "Pick a time that suits you for a short, no-pressure call about your website.",
-  bookingLabel: "Book a call",
-  areaHeading: "Where we work",
+  areaHeading: "Where I work",
   responseHeading: "When you'll hear back",
 };
 
@@ -60,12 +59,12 @@ export const contactNext = {
   heading: "What happens after you send it",
   steps: [
     {
-      title: "We read it properly",
+      title: "I read it properly",
       body: "Corbin reads every message himself. No sales team, no auto-generated quote.",
     },
     {
       title: "You get a plain reply",
-      body: "We answer your questions and tell you honestly whether we're a good fit for what you need.",
+      body: "I answer your questions and tell you honestly whether I'm a good fit for what you need.",
     },
     {
       title: "A short call, if it helps",
@@ -83,7 +82,7 @@ export const contactCta = {
 export const contactSuccess = {
   nextHeading: "What happens next",
   steps: contactNext.steps,
-  link: { label: "Browse our services while you wait", href: "/services" },
+  link: { label: "Browse the services while you wait", href: "/services" },
 };
 
 /**

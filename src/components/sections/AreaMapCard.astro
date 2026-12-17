@@ -16,7 +16,7 @@ interface Props {
   variant?: "hero" | "flat";
 }
 const {
-  caption = "The towns we serve on southern Alberta's real highways and rivers. Map data © OpenStreetMap contributors.",
+  caption = "The towns I serve on southern Alberta's real highways and rivers. Map data © OpenStreetMap contributors.",
   variant = "hero",
 } = Astro.props;
 const flat = variant === "flat";
@@ -72,7 +72,7 @@ const labelPos: Record<Side, string> = {
           viewBox={`0 0 ${W} ${H}`}
           class="absolute inset-0 h-full w-full"
           role="img"
-          aria-label={`Map of southern Alberta around Lethbridge, showing the towns we serve: ${site.areaServed.filter((n) => townCoords[n]).join(", ")}`}
+          aria-label={`Map of southern Alberta around Lethbridge, showing the towns I serve: ${site.areaServed.filter((n) => townCoords[n]).join(", ")}`}
         >
           <defs>
             <radialGradient id={haloId}>

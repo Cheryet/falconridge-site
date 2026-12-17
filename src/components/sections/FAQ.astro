@@ -15,7 +15,7 @@ interface Props {
   openFirst?: boolean;
   class?: string;
 }
-const { items, title = "Questions we often hear", lead, openFirst = false, class: className } = Astro.props;
+const { items, title = "Questions I often hear", lead, openFirst = false, class: className } = Astro.props;
 // The aside (usually "Read all FAQs") sits under the head on desktop, and after the questions below 64rem so the
 // questions come first on a phone. Rendered once, placed twice, each copy shown at one width only.
 const aside = Astro.slots.has("aside") ? await Astro.slots.render("aside") : "";

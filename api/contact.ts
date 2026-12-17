@@ -1,5 +1,5 @@
 /**
- * POST /api/contact: the two-step contact form (src/components/forms/ContactForm.tsx).
+ * POST /api/contact: the contact form (src/components/forms/ContactForm.tsx).
  * Set PUBLIC_FORM_ENDPOINT_CONTACT=/api/contact in the build environment to connect the form.
  */
 import { formHandler, isEmail, lines, list, str } from "./_lib/forms.js";
@@ -28,6 +28,8 @@ export const POST = formHandler({
     if (!name) return { ok: false, error: "Your name is required." };
     if (!email && !phone) return { ok: false, error: "An email address or phone number is required." };
     if (email && !isEmail(email)) return { ok: false, error: "That email address doesn't look right." };
+    const message = str(f, "message", 5000);
+    if (!message) return { ok: false, error: "A message is required." };
     const services = list(f, "services")
       .filter((s) => SLUG.test(s))
       .slice(0, 12);
@@ -43,7 +45,7 @@ export const POST = formHandler({
         ["Website", str(f, "website", 300)],
         ["Interested in", services.map((s) => SERVICE_NAMES[s] ?? s).join(", ")],
         ["Plan asked about", str(f, "plan", 60)],
-        ["Message", str(f, "message", 5000)],
+        ["Message", message],
         ["Sent from", str(f, "page", 200)],
         ["Sent at", str(f, "submittedAt", 40)],
       ]),

@@ -42,7 +42,7 @@ export const story = {
     [
       "My first client project was the website for ",
       { text: "Hansen’s Excavating", href: "/work/hansens-excavating" },
-      ". It's the work I want to keep doing: a clear, fast site that makes the phone ring.",
+      ". It's the work I want to keep doing: a clear, fast site built to make calling you easy.",
     ],
     [
       "If you're near Lethbridge, we can meet in person. Farther out, a phone or video call works just as well.",
@@ -59,7 +59,7 @@ export const name = {
   paragraphs: [
     [{ tbd: "the meaning or story behind the name Falcon Ridge, in Corbin's words" }],
     [
-      "The falcon in the logo, and the open prairie and big sky around Lethbridge, are the idea we build the look around. Calm, local and clear-sighted, which is how I want working with me to feel.",
+      "The falcon in the logo, and the open prairie and big sky around Lethbridge, are the idea I built the look around. Calm, local and clear-sighted, which is how I want working with me to feel.",
     ],
   ] satisfies RichParagraph[],
 };
@@ -94,5 +94,5 @@ export const area = {
 
 export const cta = {
   title: "Let's talk about your website",
-  lead: "Start with a free, plain-language review of your current site, or book a call and tell me what you need. No obligation.",
+  lead: "Ask me anything about your website, or start with a free, plain-language review of your current site. No obligation.",
 };

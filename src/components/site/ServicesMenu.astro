@@ -3,7 +3,12 @@
  * The "Services" item of the desktop masthead: a link to /services, and beside it a small disclosure button
  * that opens a panel of the six services in their two groups, each with its one-line summary from config/site.ts.
  * Native popover + popovertarget: opens on click, Enter or Space with no JS; Escape and a click outside close it,
- * and the browser exposes the button's expanded state. Styles in src/styles/nav.css.
+ * focus returns to the button, and the browser exposes the button's expanded state. Styles in src/styles/nav.css.
+ * The small script below adds (Corbin, 2026-12-17):
+ *   - hover: on a mouse, resting on "Services" or the arrow opens the menu, and it closes a moment after the
+ *     pointer leaves both the item and the panel, so crossing the small gap does not close it;
+ *   - keys: Down arrow on "Services" or the arrow opens it and moves to the first service; Up and Down move
+ *     through the links, Home and End jump to the ends; tabbing out of the panel closes it.
  */
 import { serviceGroups, services, type NavItem, type ServiceGroup } from "@/config/site";
 
@@ -74,3 +79,63 @@ const groups = (Object.keys(serviceGroups) as ServiceGroup[]).map((key) => ({
     </a>
   </div>
 </li>
+
+<script>
+  const item = document.querySelector<HTMLLIElement>(".nav-svc");
+  const menu = document.getElementById("services-menu");
+  if (item && menu && "showPopover" in menu) {
+    const open = () => !menu.matches(":popover-open") && menu.showPopover();
+    const close = () => menu.matches(":popover-open") && menu.hidePopover();
+    const links = () => [...menu.querySelectorAll<HTMLAnchorElement>("a")];
+    let openTimer = 0;
+    let closeTimer = 0;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    // Hover, mouse only. The panel is a child of the item in the DOM, so moving into it does not count as leaving.
+    item.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || !canHover.matches) return;
+      clearTimeout(closeTimer);
+      openTimer = window.setTimeout(open, 80);
+    });
+    item.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(openTimer);
+      closeTimer = window.setTimeout(() => {
+        // Keep it open while keyboard focus is inside the panel.
+        if (!menu.contains(document.activeElement)) close();
+      }, 250);
+    });
+
+    // Down arrow from the link or the toggle opens the panel and moves to the first service.
+    item.querySelectorAll<HTMLElement>(".nav-tab, .svc-toggle").forEach((el) =>
+      el.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown") return;
+        e.preventDefault();
+        open();
+        links()[0]?.focus();
+      }),
+    );
+
+    // Arrow keys inside the panel.
+    menu.addEventListener("keydown", (e) => {
+      const list = links();
+      const i = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (i === -1) return;
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      if (e.key === "ArrowUp" && i === 0) {
+        close();
+        item.querySelector<HTMLElement>(".svc-toggle")?.focus();
+        return;
+      }
+      list[Math.min(Math.max(to, 0), list.length - 1)]?.focus();
+    });
+
+    // Tabbing out of the panel closes it.
+    menu.addEventListener("focusout", (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !item.contains(next)) close();
+    });
+  }
+</script>

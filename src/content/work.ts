@@ -26,16 +26,16 @@ export type CaseStudySummary = {
 };
 
 export const workPage = {
-  title: "Our work | Falcon Ridge Media, Lethbridge",
+  title: "Work | Falcon Ridge Media, Lethbridge",
   description:
     "Websites Falcon Ridge Media has built for local businesses in southern Alberta, starting with Hansen’s Excavating, a family excavation company in Taber.",
-  heroTitle: "Our work",
+  heroTitle: "Work",
   heroLead: "Real websites for local businesses, each with a short write-up.",
   gridTitle: "Projects",
-  moreNote: "We're a young studio, so this list is short for now. New projects will be added here as they launch.",
+  moreNote: "Falcon Ridge Media is a young studio, so this list is short for now. New projects will be added here as they launch.",
   cta: {
     title: "Want a site like this?",
-    lead: "Start with a free, plain-language review of your current website, or book a call to talk it through. No obligation.",
+    lead: "Start with a free, plain-language review of your current website, or ask me a question. No obligation.",
   },
 };
 
@@ -65,7 +65,7 @@ export const hansensCase = {
     { label: "Client", value: hansens.name },
     { label: "Industry", value: "Excavation and trucking contractor" },
     { label: "Location", value: "Taber, southern Alberta" },
-    { label: "What we did", value: "Design, build and hosting setup" },
+    { label: "What I did", value: "Design, build and hosting setup" },
   ],
   screens: {
     desktop: hansensDesktop,
@@ -85,7 +85,7 @@ export const hansensCase = {
   challengeQuestions: ["Does this company do the job I need?", "How do I reach them?"],
   /** The original brief in Corbin's or Hansen's own words. Shown only once Corbin supplies it. */
   brief: undefined as string | undefined,
-  builtTitle: "What we built",
+  builtTitle: "What I built",
   builtLead:
     "A single scrolling page where each section has one job: show the work, tell the story, and make it easy to call or ask for a quote.",
   features: [
@@ -123,8 +123,10 @@ export const hansensCase = {
   // Results and testimonial: real, verifiable ones only, supplied by Corbin. Each row is hidden until it exists,
   // so the section reads complete without them (Corbin, 2026-12-16).
   resultsTitle: "Results",
-  resultsLead: "We only publish results we can back up. We haven't measured any for this project yet.",
+  /** Shown only once results exist. Never describe results that have not been measured. */
+  resultsLead: "",
   resultsTitleEmpty: "See it live",
+  resultsLeadEmpty: "The site is live, so you can try it on your own phone.",
   measuredLabel: "Measured results",
   results: undefined as string | undefined,
   testimonialTitle: "In their words",
@@ -132,6 +134,6 @@ export const hansensCase = {
   liveTitle: "See the live site",
   cta: {
     title: "Run a trade in southern Alberta?",
-    lead: "We build websites like this one: clear services, real photos and a phone number people can tap. Start with a free review of your current site.",
+    lead: "I build websites like this one: clear services, real photos and a phone number people can tap. Start with a free review of your current site.",
   },
 };

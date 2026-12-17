@@ -59,10 +59,11 @@ const itemList = {
   </section>
 
   <section class="band border-y border-rule bg-paper-2" aria-labelledby="not-sure-title">
-    <div class="container-page grid-12 items-end gap-y-8">
-      <h2 id="not-sure-title" class="col-span-12 max-w-[10ch] lg:col-span-5">{c.notSure.title}</h2>
-      <div class="col-span-12 lg:col-span-6 lg:col-start-7">
-        <p class="text-[1.0625rem] leading-7 text-ink">{c.notSure.body}</p>
+    <!-- Centred, so it doesn't repeat the heading-left layout of the section above. -->
+    <div class="container-page">
+      <div class="mx-auto max-w-[44rem] text-center">
+        <h2 id="not-sure-title" class="mx-auto">{c.notSure.title}</h2>
+        <p class="mt-5 text-[1.0625rem] leading-7 text-ink">{c.notSure.body}</p>
         <ButtonLink href={primaryCta.href} size="lg" variant="outline" class="mt-8">{primaryCta.label}</ButtonLink>
       </div>
     </div>

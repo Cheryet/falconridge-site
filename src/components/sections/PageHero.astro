@@ -2,8 +2,9 @@
 /**
  * Hero for inner pages, after the Svelte reference (Home has its own HomeHero in the same style): light paper-2,
  * a quiet headline, one lead line and the actions on the left, and one large object on the right passed in the
- * `object` slot (HeroScreens, HeroMark, or a page's own). The gold Highway 3 route runs behind it.
- * Without an object the text sits alone over the route. Breadcrumbs sit above the h1 on nested pages.
+ * `object` slot (HeroScreens, the portrait, or a page's own). The gold Highway 3 route runs behind it only when
+ * `route` is set: since 2026-12-17 it is kept for the pages where it adds something (Home has its own; the closing
+ * panels keep theirs). `compact` trims the vertical padding for pages whose form should start on the first screen. Breadcrumbs sit above the h1 on nested pages.
  * Extra content under the lead (a facts row, jump links) goes in the default slot.
  */
 import Breadcrumbs from "./Breadcrumbs.astro";
@@ -16,8 +17,12 @@ interface Props {
   breadcrumbs?: Crumb[];
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** Draw the dotted gold route behind the hero. Off by default. */
+  route?: boolean;
+  /** Less padding above and below, for Free audit and Contact. */
+  compact?: boolean;
 }
-const { title, lead, breadcrumbs, primary, secondary } = Astro.props;
+const { title, lead, breadcrumbs, primary, secondary, route: showRoute = false, compact = false } = Astro.props;
 const hasObject = Astro.slots.has("object");
 // Without an object the hero is shorter, so the route keeps low and only rises past the text on the right.
 const route = hasObject
@@ -26,6 +31,7 @@ const route = hasObject
 ---
 
 <section class="relative overflow-hidden border-b border-rule bg-paper-2">
+  {showRoute && (<>
   <svg class="route pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
     <mask id="hero-route-draw" maskUnits="userSpaceOnUse" x="-40" y="0" width="1520" height="720">
       <path d={route} pathLength="1" class="route-mask" />
@@ -37,12 +43,13 @@ const route = hasObject
   <svg class="route-sm pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-4 97 C 35 97, 60 95, 74 91 S 94 80, 106 72" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
-  <div class="container-page relative pt-10 pb-14 sm:pt-12 lg:pt-12 lg:pb-20">
+  </>)}
+  <div class:list={["container-page relative", compact ? "pt-8 pb-10 lg:pt-8 lg:pb-12" : "pt-10 pb-14 sm:pt-12 lg:pt-12 lg:pb-20"]}>
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
     <div class:list={["grid-12 items-center gap-y-12", breadcrumbs ? "mt-8 lg:mt-10" : "mt-4 lg:mt-8"]}>
       <div class:list={["col-span-12", hasObject ? "lg:col-span-6" : "lg:col-span-9"]}>
         <h1 class="page-title max-w-[16ch]">{title}</h1>
-        {lead && <p class="lead mt-6 max-w-[40ch] text-ink-2">{lead}</p>}
+        {lead && <p class:list={["lead text-ink-2", compact ? "mt-4 max-w-[64ch]" : "mt-6 max-w-[40ch]"]}>{lead}</p>}
         <slot />
         {
           (primary || secondary) && (

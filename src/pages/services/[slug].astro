@@ -11,14 +11,11 @@ import ProcessSteps from "@/components/services/ProcessSteps.astro";
 import AudienceFit from "@/components/services/AudienceFit.astro";
 import PricingHint from "@/components/services/PricingHint.astro";
 import RelatedServices from "@/components/services/RelatedServices.astro";
-import HeroScreens from "@/components/sections/HeroScreens.astro";
 import HeroSheet from "@/components/services/HeroSheet.astro";
 import HeroMap from "@/components/services/HeroMap.astro";
 import HeroGbp from "@/components/services/HeroGbp.astro";
 import HeroAutomation from "@/components/services/HeroAutomation.astro";
 import { services, site, primaryCta, secondaryCta, type Service } from "@/config/site";
-import hansensMobile from "@/assets/work/hansens-mobile.png";
-import hansensServices from "@/assets/work/hansens-services.png";
 import { service as serviceSchema, faqPage, type Crumb } from "@/lib/schema";
 import { serviceContent, type ServiceContent } from "@/content/services";
 
@@ -76,32 +73,12 @@ const llmsLines = [
   ...services.slice(0, 3).map((s) => `- [${s.title}](${site.url}${s.href}): ${s.summary}`),
 ];
 const schema = [serviceSchema(service, { description: c.schemaDescription }), faqPage(c.faqs)];
+// The main action fits the page: the free audit by default, a conversation where an audit isn't the next step.
+const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
 ---
 
 <BaseLayout title={c.metaTitle} description={c.metaDescription} breadcrumbs={crumbs} schema={schema}>
-  <PageHero title={service.title} lead={c.heroLead} breadcrumbs={crumbs} primary={primaryCta} secondary={secondaryCta}>
-    {
-      hero === "web-design" && (
-        <HeroScreens
-          slot="object"
-          desktop={hansensServices}
-          desktopAlt="The services section of the Hansen’s Excavating website, with its excavation services shown as cards"
-          phone={hansensMobile}
-          phoneAlt="The Hansen’s Excavating home page on a phone"
-          caption="Hansen’s Excavating in Taber, a site we designed and built."
-        />
-      )
-    }
-    {
-      hero === "hosting-maintenance" && (
-        <HeroScreens
-          slot="object"
-          phone={hansensMobile}
-          phoneAlt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
-          caption="Hansen’s Excavating, a site we built and set up hosting for."
-        />
-      )
-    }
+  <PageHero title={service.title} lead={c.heroLead} breadcrumbs={crumbs} primary={actions.primary} secondary={actions.secondary}>
     {hero === "website-redesign" && <HeroSheet slot="object" variant="steps" title={c.process.title} rows={c.process.steps} caption="The six steps of a redesign, from this page." />}
     {hero === "google-business-profile" && <HeroGbp slot="object" />}
     {hero === "local-seo" && <HeroMap slot="object" />}
@@ -132,7 +109,7 @@ const schema = [serviceSchema(service, { description: c.schemaDescription }), fa
     lead={c.audience.lead}
     goodFit={c.audience.goodFit}
     notFit={c.audience.notFit}
-    variant={layout.process === "wide" ? "side" : "top"}
+    variant="top"
     class="border-y border-rule bg-card"
   />
 
@@ -142,5 +119,5 @@ const schema = [serviceSchema(service, { description: c.schemaDescription }), fa
 
   <RelatedServices slugs={c.related} />
 
-  <CTABand title={c.cta.title} lead={c.cta.lead} />
+  <CTABand title={c.cta.title} lead={c.cta.lead} primary={actions.primary} secondary={actions.secondary} />
 </BaseLayout>

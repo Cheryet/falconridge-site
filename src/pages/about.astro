@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
-import HeroMark from "@/components/sections/HeroMark.astro";
+import CorbinPortrait from "@/components/sections/CorbinPortrait.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import StorySection from "@/components/about/StorySection.astro";
 import NameSection from "@/components/about/NameSection.astro";
@@ -39,11 +39,13 @@ const aboutPage = {
 
 <BaseLayout title={meta.title} description={meta.description} breadcrumbs={crumbs} schema={[aboutPage]}>
   <PageHero title={hero.title} lead={hero.lead} breadcrumbs={crumbs}>
-    <HeroMark slot="object" hideOnPhones caption="The falcon from the Falcon Ridge Media logo." />
+    <div slot="object" class="mx-auto w-full max-w-[22rem] max-lg:max-w-[16rem] lg:mr-0">
+      <CorbinPortrait sizes="(min-width: 64rem) 22rem, 16rem" eager />
+    </div>
   </PageHero>
   <StorySection />
   <NameSection />
   <ValuesSection />
   <AreaSection />
-  <CTABand title={cta.title} lead={cta.lead} />
+  <CTABand title={cta.title} lead={cta.lead} primary={{ label: "Ask me a question", href: "/contact" }} secondary={{ label: "Get a free website audit", href: "/free-audit" }} />
 </BaseLayout>

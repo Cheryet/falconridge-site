@@ -14,9 +14,11 @@ interface Props {
   title: string;
   lead?: string;
   terms: Term[];
+  /** Every fee, in one line shown before the table is opened, so no cost is hidden behind the toggle. */
+  fees?: string;
   class?: string;
 }
-const { title, lead, terms, class: className } = Astro.props;
+const { title, lead, terms, fees, class: className } = Astro.props;
 ---
 
 <section aria-labelledby="terms-title" class:list={[className]}>
@@ -31,7 +33,7 @@ const { title, lead, terms, class: className } = Astro.props;
       <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3">
         <span>
           <span class="block text-[1.0625rem] font-semibold text-ink">See all {terms.length} payment terms</span>
-          <span class="mt-1 block text-[0.9375rem] text-ink-2">{terms.map((t) => t.label).join(", ")}</span>
+          {fees && <span class="mt-1 block text-[0.9375rem] text-ink-2">{fees}</span>}
         </span>
         <ChevronDown aria-hidden="true" className="terms__chev size-5 shrink-0 text-ink-2" strokeWidth={2.25} />
       </summary>

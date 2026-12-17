@@ -5,7 +5,8 @@
  * "Services" is a link to /services with a small disclosure button beside it that opens the services menu (native popover, no JS).
  * Under 64rem the links go behind the menu button (MobileMenu, a native dialog) and the wordmark moves to the left edge.
  */
-import { nav, primaryCta, site } from "@/config/site";
+import { nav, primaryCta, site, isTBD } from "@/config/site";
+import { Phone } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink.astro";
 import MobileMenu from "./MobileMenu.astro";
 import ServicesMenu from "./ServicesMenu.astro";
@@ -16,7 +17,8 @@ const path =
     .replace(/\.html$/, "")
     .replace(/\/index$/, "")
     .replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+// Work points straight at the case study for now, so any /work page marks it current.
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/") || (href.startsWith("/work/") && path.startsWith("/work"));
 const left = nav.slice(0, 3);
 const right = nav.slice(3);
 ---
@@ -58,6 +60,15 @@ const right = nav.slice(3);
           ))
         }
       </ul>
+      {
+        !isTBD(site.phone) && (
+          <a href={`tel:${site.phoneHref}`} class="nav-phone ml-2 inline-flex items-center gap-2 self-center rounded-sm px-2 py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap text-ink tabular-nums hover:text-link">
+            <Phone aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+            <span class="visually-hidden">Call </span>
+            {site.phone}
+          </a>
+        )
+      }
       <ButtonLink
         href={primaryCta.href}
         arrow={false}

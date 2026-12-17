@@ -1,6 +1,6 @@
 ---
 /**
- * One plan, shown short: the emphasis strip (if any), the name, who it suits, the "starting at" price and one button.
+ * One plan, shown short: the name, a short "Best for" line, the "starting at" price and one button.
  * Everything else (what's included and the link to the related service page) sits in one disclosure below, closed by
  * default at every width, so a visitor can compare packages at a glance and open only the one they care about.
  * Phones: one column. From 48rem: name and who it suits on the left, price and button on the right, the disclosure
@@ -23,11 +23,10 @@ const featured = Boolean(plan.cta.primary);
 ---
 
 <article aria-labelledby={headingId} data-featured={featured ? "" : undefined} class="plan-card grid rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12">
-  {plan.emphasis && <p class="plan-strip text-[0.9375rem] font-semibold text-ink md:col-span-2">{plan.emphasis}</p>}
 
   <div>
     <h3 id={headingId} class="text-[1.75rem] leading-tight">{plan.name}</h3>
-    <p class="mt-3 max-w-[44ch] text-base leading-6 text-ink-2">{plan.bestFor}</p>
+    <p class="mt-2 max-w-[44ch] text-base leading-6 text-ink-2">{plan.bestFor}</p>
   </div>
 
   <div class="mt-5 flex flex-col gap-5 border-t border-ink pt-5 md:mt-0 md:border-t-0 md:pt-0">

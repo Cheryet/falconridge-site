@@ -15,12 +15,13 @@ const { title, lead, items, class: className } = Astro.props;
 ---
 
 <section aria-labelledby="included-title" class:list={[className]}>
-  <div class="container-page grid-12 gap-y-12">
-    <div class="col-span-12 lg:col-span-4">
-      <h2 id="included-title" class="max-w-[10ch]">{title}</h2>
-      {lead && <p class="lead mt-5 text-ink-2">{lead}</p>}
+  <!-- Head above the grid (the automations group before it holds its head on the left). -->
+  <div class="container-page">
+    <div class="grid-12 items-end gap-y-5">
+      <h2 id="included-title" class="col-span-12 lg:col-span-6">{title}</h2>
+      {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
     </div>
-    <ul class="col-span-12 grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3" role="list">
+    <ul class="mt-10 grid gap-x-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5" role="list">
       {
         items.map((item) => (
           <li class="border-t border-ink pt-6 pb-12">

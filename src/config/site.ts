@@ -15,7 +15,7 @@ export const site = {
   url: "https://falconridgemedia.ca",
   tagline: "Websites for local businesses in Lethbridge and southern Alberta.",
   description:
-    "Falcon Ridge Media is a small web studio in Lethbridge, Alberta. We design, build and look after websites for local businesses, and help them get found on Google and in AI search.",
+    "Falcon Ridge Media is a one-person web studio in Lethbridge, Alberta. I design, build and look after websites for local businesses, and help them get found on Google and in AI search.",
   owner: "Corbin",
   locale: "en-CA",
 
@@ -51,8 +51,6 @@ export const site = {
   ],
   // Social / profile URLs for schema sameAs. [TBD] Add the Google Business Profile URL once it exists.
   sameAs: [] as string[],
-  // Google Calendar appointment schedule link. [TBD]
-  bookingUrl: TBD as string,
   // Promise shown on Contact, the audit page and the closing call to action. Confirmed by Corbin 2026-12-16.
   responseTime: "within one business day",
   // How long a free audit takes to write up. Confirmed by Corbin 2026-12-16.
@@ -63,7 +61,8 @@ export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
   { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
+  // Straight to the one case study until there are at least 3 projects (Corbin, 2026-12-17); /work still works.
+  { label: "Work", href: "/work/hansens-excavating" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -71,12 +70,10 @@ export const nav: NavItem[] = [
 
 export const primaryCta = { label: "Get a free website audit", href: "/free-audit" } as const;
 /**
- * The second action beside the free audit. It only says "Book a call" once a real booking link exists;
- * until then it says what actually happens on /contact, so the label never promises a calendar we don't have.
+ * The second action beside the free audit. There is no booking calendar (Corbin, 2026-12-17: people reach out
+ * through the contact form, email or phone), so it says what actually happens.
  */
-export const secondaryCta: { label: string; href: string } = isTBD(site.bookingUrl)
-  ? { label: "Ask a question", href: "/contact" }
-  : { label: "Book a call", href: site.bookingUrl };
+export const secondaryCta: { label: string; href: string } = { label: "Ask a question", href: "/contact" };
 
 export type ServiceGroup = "build" | "grow";
 export type Service = {
@@ -104,7 +101,7 @@ export const services: Service[] = [
     href: "/services/website-redesign",
     title: "Website redesign",
     shortTitle: "Website redesign",
-    summary: "Turn an old, slow or hard-to-update site into one that works on phones and brings in enquiries.",
+    summary: "Turn an old, slow or hard-to-update site into one that works on phones and makes it easy to get in touch.",
     group: "build",
     icon: "refresh-cw",
   },
@@ -122,7 +119,7 @@ export const services: Service[] = [
     href: "/services/google-business-profile",
     title: "Google Business Profile setup and optimisation",
     shortTitle: "Google Business Profile",
-    summary: "Set up and tune your Google listing so you show up on Maps and in local searches.",
+    summary: "Set up and tune your Google listing so you’re easier to find on Maps and in local searches.",
     group: "grow",
     icon: "map-pin",
   },
@@ -131,7 +128,7 @@ export const services: Service[] = [
     href: "/services/local-seo",
     title: "Local SEO",
     shortTitle: "Local SEO",
-    summary: "Show up when people nearby search for what you sell.",
+    summary: "Help people nearby find you when they search for what you sell.",
     group: "grow",
     icon: "search",
   },
@@ -140,7 +137,7 @@ export const services: Service[] = [
     href: "/services/ai-search-visibility",
     title: "AI search visibility",
     shortTitle: "AI search visibility",
-    summary: "Get named when people ask ChatGPT, Gemini, Perplexity or Google's AI Overviews for a business like yours.",
+    summary: "Make your business easier for ChatGPT, Gemini, Perplexity and Google's AI Overviews to find and describe.",
     group: "grow",
     icon: "sparkles",
   },
@@ -149,7 +146,7 @@ export const services: Service[] = [
     href: "/services/business-automations",
     title: "Business automations",
     shortTitle: "Business automations",
-    summary: "Sort enquiries, draft replies for you to approve and send follow-ups, so routine office work runs itself.",
+    summary: "Sort enquiries, draft replies for you to approve and send follow-ups, so routine office work takes less of your week.",
     group: "grow",
     icon: "workflow",
   },
@@ -162,7 +159,7 @@ export const serviceGroups: Record<ServiceGroup, { title: string; blurb: string 
 
 export const footerLinks = {
   company: [
-    { label: "Work", href: "/work" },
+    { label: "Work", href: "/work/hansens-excavating" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
     { label: "FAQ", href: "/faq" },

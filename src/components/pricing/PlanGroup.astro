@@ -1,14 +1,16 @@
 ---
 /**
- * A pair of plans under one head. Two layouts so the neighbours differ:
- * "side": the head block held on four columns, the two plans on eight.
- * "above": the head split across the top (head on five columns, lead on six), the plans across all twelve.
- * The plans stack one per row. From 48rem each card is a row of its own (name, price and action on the left, what's
- * included on the right), so a whole card fits on a laptop screen without scrolling. On phones each card spans six
- * subgrid rows of the shared grid, as a single column.
+ * A group of plans under one head. Three head layouts, so neighbouring groups never look the same:
+ * "above": the head split across the top (head on six columns, lead on five), the plans across all twelve.
+ * "center": the head and lead centred over the plans.
+ * "side": the head block held on four columns (sticky on desktop), the plans on eight.
+ * With `compare` rows, a pair of plans shows as one side-by-side table from 64rem (PlanCompare) and as stacked
+ * cards below that (PlanCard). Without them, the cards show at every width.
+ * The default slot renders after the plans (used for the reassurance lines under the website builds).
  */
 import PlanCard from "./PlanCard.astro";
-import type { Plan } from "@/content/pricing";
+import PlanCompare from "./PlanCompare.astro";
+import type { CompareRow, Plan } from "@/content/pricing";
 
 interface Props {
   id: string;
@@ -17,23 +19,28 @@ interface Props {
   plans: Plan[];
   /** A small line under the lead. */
   note?: string;
-  layout?: "side" | "above";
+  compare?: CompareRow[];
+  layout?: "side" | "above" | "center";
   class?: string;
 }
-const { id, title, lead, plans, note, layout = "side", class: className } = Astro.props;
+const { id, title, lead, plans, note, compare, layout = "side", class: className } = Astro.props;
 const headingId = `${id}-title`;
+const hasAfter = Astro.slots.has("default");
 ---
 
 <section id={id} aria-labelledby={headingId} class:list={[className]}>
   <div class="container-page grid-12 gap-y-12">
     {
-      layout === "side" ? (
+      layout === "side" && (
         <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <h2 id={headingId} class="max-w-[11ch]">{title}</h2>
           <p class="lead mt-5 text-ink-2">{lead}</p>
           {note && <p class="mt-6 max-w-[40ch] border-t border-rule pt-5 text-base leading-6 text-ink-2">{note}</p>}
         </div>
-      ) : (
+      )
+    }
+    {
+      layout === "above" && (
         <div class="col-span-12 grid-12 items-end gap-y-5">
           <h2 id={headingId} class="col-span-12 max-w-[14ch] lg:col-span-6">{title}</h2>
           <div class="col-span-12 lg:col-span-5 lg:col-start-8">
@@ -43,8 +50,21 @@ const headingId = `${id}-title`;
         </div>
       )
     }
-    <div data-reveal-group class:list={["col-span-12 grid gap-y-6", layout === "side" && "lg:col-span-8"]}>
-      {plans.map((plan) => <PlanCard plan={plan} />)}
+    {
+      layout === "center" && (
+        <div class="col-span-12 mx-auto max-w-[44rem] text-center">
+          <h2 id={headingId} class="mx-auto max-w-[18ch]">{title}</h2>
+          <p class="lead mt-5 text-ink-2">{lead}</p>
+          {note && <p class="mx-auto mt-5 max-w-[48ch] text-base leading-6 text-ink-2">{note}</p>}
+        </div>
+      )
+    }
+    <div class:list={["col-span-12", layout === "side" && "lg:col-span-8"]}>
+      <div data-reveal-group class:list={["grid gap-y-6", compare && "lg:hidden"]}>
+        {plans.map((plan) => <PlanCard plan={plan} />)}
+      </div>
+      {compare && <PlanCompare plans={plans} rows={compare} caption={`${title}: the packages compared`} class="max-lg:hidden" />}
+      {hasAfter && <div class="mt-10 lg:mt-14"><slot /></div>}
     </div>
   </div>
 </section>

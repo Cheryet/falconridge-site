@@ -5,10 +5,9 @@
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
-import HeroScreens from "@/components/sections/HeroScreens.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import CaseStudyCard from "@/components/work/CaseStudyCard.astro";
-import { workPage, caseStudies, hansensCase } from "@/content/work";
+import { workPage, caseStudies } from "@/content/work";
 import type { Crumb } from "@/lib/schema";
 
 const crumbs: Crumb[] = [
@@ -18,17 +17,7 @@ const crumbs: Crumb[] = [
 ---
 
 <BaseLayout title={workPage.title} description={workPage.description} breadcrumbs={crumbs}>
-  <!-- The phone alone here: the project card just below shows the same site at desktop width. -->
-  <PageHero title={workPage.heroTitle} lead={workPage.heroLead} breadcrumbs={crumbs}>
-    <!-- Capped so the tall phone-only stage stays inside a 1080px-high screen. -->
-    <div slot="object" class="mx-auto max-w-[30rem]">
-      <HeroScreens
-        phone={hansensCase.screens.mobile}
-        phoneAlt={hansensCase.screens.mobileAlt}
-        caption="Hansen’s Excavating in Taber on a phone, a site we built."
-      />
-    </div>
-  </PageHero>
+  <PageHero title={workPage.heroTitle} lead={workPage.heroLead} breadcrumbs={crumbs} />
 
   <section class="section-l" aria-labelledby="projects-heading">
     <div class="container-page">

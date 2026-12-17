@@ -163,14 +163,14 @@ export function formHandler(opts: { sentPath: string; action: string; check: (f:
     const token = str(fields, "turnstileToken", 4096) || str(fields, "cf-turnstile-response", 4096);
     if (!(await verifyTurnstile(token, ip, opts.action))) return reply(json, 403, "The spam check didn't pass. Please try again.");
 
-    if (!(await sendEmail(checked))) return reply(json, 502, "We couldn't send this right now.");
+    if (!(await sendEmail(checked))) return reply(json, 502, "Your message couldn't be sent right now.");
     return done();
   };
 
   function reply(json: boolean, status: number, error: string) {
     return json
       ? Response.json({ ok: false, error }, { status })
-      : new Response(`${error} Please go back and try again, or email us directly.`, {
+      : new Response(`${error} Please go back and try again, or email me directly.`, {
           status,
           headers: { "Content-Type": "text/plain; charset=utf-8" },
         });

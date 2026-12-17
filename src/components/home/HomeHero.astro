@@ -25,8 +25,9 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
     <path d="M-4 97 C 35 97, 60 95, 74 91 S 94 80, 106 72" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
   <div class="container-page grid-12 relative items-center gap-y-14 pt-14 pb-12 lg:min-h-[40rem] lg:pt-16 lg:pb-14">
-    <div class="col-span-12 lg:col-span-5">
-      <h1 id="hero-title" class="hero-title max-w-[12ch]">{hero.title}</h1>
+    <div class="col-span-12 lg:col-span-6 xl:col-span-5">
+      <!-- The last two words are joined with a no-break space, so the final word never sits alone on a line. -->
+      <h1 id="hero-title" class="hero-title max-w-[13ch]">{hero.title.replace(/ (\S+)$/, "\u00a0$1")}</h1>
       <p class="lead mt-6 max-w-[30ch] text-ink-2">{hero.lead}</p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <ButtonLink href={hero.primary.href} size="lg" class="w-full sm:w-auto">{hero.primary.label}</ButtonLink>
@@ -34,13 +35,13 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
       </div>
     </div>
 
-    <div class="col-span-12 min-w-0 lg:col-span-7">
+    <div class="col-span-12 min-w-0 lg:col-span-6 xl:col-span-7">
       <HeroScreens
         desktop={hansensDesktop}
         desktopAlt={featuredWork.imageAlt}
         phone={hansensMobile}
         phoneAlt="The same Hansen’s Excavating page on a phone"
-        caption="Hansen’s Excavating in Taber, a site we built."
+        caption="Hansen’s Excavating in Taber, a site I built."
       />
     </div>
 
@@ -57,7 +58,8 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
     text-wrap: balance;
   }
   .hero-title {
-    font-size: clamp(2.5rem, 3vw + 1rem, 4.25rem);
+    /* Capped at 3.75rem so the head keeps three lines in its five columns at 1920 too. */
+    font-size: clamp(2.5rem, 3vw + 1rem, 3.75rem);
   }
   .route > path {
     stroke: var(--color-gold);

@@ -1,6 +1,6 @@
 ---
-/** Related services: the head on four columns, the shared ServiceList rows on eight. Pass slugs; unknown slugs are skipped. */
-import ServiceList from "@/components/sections/ServiceList.astro";
+/** Related services: the head above a row of linked cards (name, one line, arrow). Pass slugs; unknown slugs are skipped. */
+import { ArrowRight } from "lucide-react";
 import { services } from "@/config/site";
 
 interface Props {
@@ -13,11 +13,23 @@ const related = slugs.map((s) => services.find((x) => x.slug === s)).filter((s) 
 ---
 
 <section class:list={["section", className]} aria-labelledby="related-title">
-  <div class="container-page grid-12 gap-y-10" data-reveal-group>
-    <h2 id="related-title" class="col-span-12 max-w-[10ch] lg:col-span-4">{title}</h2>
-    <div class="col-span-12 lg:col-span-8">
-      <ServiceList items={related} />
-    </div>
+  <div class="container-page" data-reveal-group>
+    <h2 id="related-title">{title}</h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-6" role="list">
+      {
+        related.map((s) => (
+          <li>
+            <a href={s.href} class="group flex h-full flex-col rounded-xl border border-rule bg-card p-6 transition-colors hover:border-ink lg:p-7">
+              <span class="flex items-center gap-2 font-display text-xl font-(--display-weight) text-ink">
+                {s.shortTitle}
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+              </span>
+              <span class="mt-2 text-base leading-6 text-ink-2">{s.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 

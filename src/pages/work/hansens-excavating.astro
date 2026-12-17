@@ -49,7 +49,7 @@ const caseSchema = {
       slot="object"
       desktop={c.screens.services}
       desktopAlt={c.screens.servicesAlt}
-      caption="The services section of Hansen’s Excavating in Taber, a site we built."
+      caption="The services section of Hansen’s Excavating in Taber, a site I built."
     />
     <dl class="mt-10 grid gap-x-8 border-t border-ink sm:grid-cols-2 lg:mt-12">
       {
@@ -151,7 +151,7 @@ const caseSchema = {
     <div class="container-page grid-12 gap-y-10">
       <div class="col-span-12 lg:col-span-4">
         <h2 id="results" class="max-w-[10ch]">{c.results ? c.resultsTitle : c.resultsTitleEmpty}</h2>
-        <p class="mt-5 max-w-[36ch] text-[1.0625rem] leading-7 text-ink-2">{c.resultsLead}</p>
+        {(c.results ? c.resultsLead : c.resultsLeadEmpty) && <p class="mt-5 max-w-[36ch] text-[1.0625rem] leading-7 text-ink-2">{c.results ? c.resultsLead : c.resultsLeadEmpty}</p>}
       </div>
       <dl class="col-span-12 border-t border-ink lg:col-span-8 lg:col-start-5">
         {

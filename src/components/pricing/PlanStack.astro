@@ -1,5 +1,5 @@
 ---
-/**
+/** UNUSED since 2026-12-17 (the pricing hero no longer shows the package stack). Safe to delete.
  * The pricing hero object: the four real packages as a small stack of cards set in perspective, like price
  * cards fanned on a table (after the Svelte-style hero objects). Each card is a plan name, its one word of
  * emphasis, "Starting at" and the price, which stays a visible <Tbd> marker until Corbin sets it. Never a made-up number.
@@ -20,13 +20,12 @@ const { plans, caption, hideOnPhones = false } = Astro.props;
 
 <figure class="m-0 min-w-0" data-hide-phone={hideOnPhones ? "" : undefined}>
   <div class="stage">
-    <ul class="stack" role="list" aria-label="Our packages">
+    <ul class="stack" role="list" aria-label="Packages">
       {
         plans.map((plan, i) => (
           <li class="card rounded-lg border border-rule bg-card" style={`--i: ${i}`}>
             <div class="min-w-0">
               <p class="font-display text-xl leading-tight font-semibold text-ink">{plan.name}</p>
-              {plan.emphasis && <p class="mt-1 text-sm font-semibold text-gold-ink">{plan.emphasis}</p>}
             </div>
             <div class="price-col">
               <p class="text-sm text-ink-2">Starting at</p>

@@ -43,7 +43,7 @@ const offersAudit = primary.href === primaryCta.href || secondary?.href === prim
 // The short panel (lead: null) drops the reassurance list too.
 const reassurance = lead === null ? [] : [
   offersAudit ? "Free audit, no obligation" : null,
-  isTBD(site.responseTime) ? null : `We reply ${site.responseTime}`,
+  isTBD(site.responseTime) ? null : `I reply ${site.responseTime}`,
   site.serviceAreaText,
 ].filter((x): x is string => Boolean(x));
 ---
