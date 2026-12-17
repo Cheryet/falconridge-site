@@ -7,7 +7,7 @@
  * Until then a placeholder of exactly that shape shows the falcon mark (Corbin asked for this on 2026-12-17 while
  * a professional photo is arranged). It is decorative, so screen readers skip it.
  */
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import { story } from "@/content/about";
 
 interface Props {
@@ -23,13 +23,11 @@ const photo = story.photo;
 
 {
   photo ? (
-    <Image
+    <Photo
       src={photo}
       alt={story.photoAlt}
       widths={[240, 480, 720, 1000]}
-      sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : undefined}
+      sizes={sizes} priority={eager}
       class:list={["portrait w-full rounded-xl object-cover", className]}
     />
   ) : (

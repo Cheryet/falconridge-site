@@ -2,7 +2,7 @@
  * POST /api/contact: the contact form (src/components/forms/ContactForm.tsx).
  * Set PUBLIC_FORM_ENDPOINT_CONTACT=/api/contact in the build environment to connect the form.
  */
-import { formHandler, isEmail, lines, list, str } from "./_lib/forms.js";
+import { formHandler, isEmail, lines, list, str, text } from "./_lib/forms.js";
 
 const SLUG = /^[a-z0-9-]{2,40}$/;
 
@@ -21,14 +21,25 @@ const SERVICE_NAMES: Record<string, string> = {
 export const POST = formHandler({
   sentPath: "/contact",
   action: "contact",
+  // Limits match the maxlength attributes in src/components/forms/ContactForm.astro.
+  fields: {
+    name: 120,
+    email: 254,
+    phone: 40,
+    message: 5000,
+    business: 120,
+    website: 300,
+    services: { list: 12, each: 40 },
+    plan: 60,
+  },
   check(f) {
-    const name = str(f, "name", 120);
-    const email = str(f, "email", 254);
-    const phone = str(f, "phone", 40);
+    const name = str(f, "name");
+    const email = str(f, "email");
+    const phone = str(f, "phone");
     if (!name) return { ok: false, error: "Your name is required." };
     if (!email && !phone) return { ok: false, error: "An email address or phone number is required." };
     if (email && !isEmail(email)) return { ok: false, error: "That email address doesn't look right." };
-    const message = str(f, "message", 5000);
+    const message = text(f, "message");
     if (!message) return { ok: false, error: "A message is required." };
     const services = list(f, "services")
       .filter((s) => SLUG.test(s))
@@ -41,13 +52,13 @@ export const POST = formHandler({
         ["Name", name],
         ["Email", email],
         ["Phone", phone],
-        ["Business", str(f, "business", 120)],
-        ["Website", str(f, "website", 300)],
+        ["Business", str(f, "business")],
+        ["Website", str(f, "website")],
         ["Interested in", services.map((s) => SERVICE_NAMES[s] ?? s).join(", ")],
-        ["Plan asked about", str(f, "plan", 60)],
+        ["Plan asked about", str(f, "plan")],
         ["Message", message],
-        ["Sent from", str(f, "page", 200)],
-        ["Sent at", str(f, "submittedAt", 40)],
+        ["Sent from", str(f, "page")],
+        ["Sent at", str(f, "submittedAt")],
       ]),
     };
   },

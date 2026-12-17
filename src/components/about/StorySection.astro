@@ -5,7 +5,7 @@
  * Until Corbin supplies the photo (story.photo), the slot is left out and the letter sits centred on eight columns,
  * so the section reads complete without an empty frame (Corbin, 2026-12-16).
  */
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import Rich from "./Rich.astro";
 import InlineCta from "@/components/sections/InlineCta.astro";
 import { story, isFinished } from "@/content/about";
@@ -17,7 +17,7 @@ const photo = story.photo;
     {
       photo && (
         <figure class="col-span-12 m-0 sm:col-span-8 sm:col-start-3 lg:sticky lg:top-24 lg:col-span-5 lg:col-start-1">
-          <Image src={photo} alt={story.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 90vw" class="aspect-[4/5] w-full rounded-lg object-cover" />
+          <Photo src={photo} alt={story.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 90vw" class="aspect-[4/5] w-full rounded-lg object-cover" />
         </figure>
       )
     }

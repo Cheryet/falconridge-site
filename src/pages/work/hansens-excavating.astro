@@ -7,7 +7,7 @@
  * rows (the services capture is shown once, in the hero); results, quote and live link as rows; CTABand.
  * Facts come only from the site as built. Results, testimonial and live URL appear only once Corbin confirms them.
  */
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import { ExternalLink } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
@@ -73,12 +73,11 @@ const caseSchema = {
           data-alt="The Hansen's Excavating home page at desktop width"
           class="col-span-12 aspect-[1440/824] rounded-lg lg:col-span-8"
         >
-          <Image
+          <Photo
             src={c.screens.desktop}
             alt={c.screens.desktopAlt}
             widths={[640, 960, 1280, 1440]}
             sizes="(min-width: 1440px) 864px, (min-width: 1024px) 62vw, calc(100vw - 2.5rem)"
-            format="webp"
             class="rounded-lg"
           />
         </div>
@@ -89,12 +88,11 @@ const caseSchema = {
             data-alt="The Hansen's Excavating home page on a phone"
             class="mx-auto aspect-[780/1558] w-[16rem] rounded-[1.75rem] lg:w-[18.5rem]"
           >
-            <Image
+            <Photo
               src={c.screens.mobile}
               alt={c.screens.mobileAlt}
               widths={[296, 592]}
               sizes="296px"
-              format="webp"
               class="rounded-[1.75rem]"
             />
           </div>

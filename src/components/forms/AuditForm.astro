@@ -1,0 +1,106 @@
+---
+/**
+ * Free website audit form (/free-audit): plain HTML, enhanced by src/scripts/forms.ts. Replaced a React island
+ * (2026-12-17) to cut about 90 KB of JavaScript; the behaviour is the same.
+ *
+ * Without JavaScript the browser's own validation runs and the form POSTs urlencoded to the endpoint, which answers
+ * with a 303 to /free-audit?sent=1 (shown as the success panel). Turnstile needs JavaScript, so the no-script note
+ * offers the phone number and email.
+ *
+ * With JavaScript: the script validates, shows the error summary, then POSTs JSON:
+ *   { form: "free-audit", business, website (https:// added), noWebsite: boolean, email, fax_number,
+ *     turnstileToken, page, query, submittedAt }
+ * Success only on a 2xx with {"ok": true}. maxlength values match the server limits in api/audit.ts.
+ */
+import Field from "./parts/Field.astro";
+import FormStatus from "./parts/FormStatus.astro";
+import SuccessPanel from "./parts/SuccessPanel.astro";
+import Honeypot from "./parts/Honeypot.astro";
+import { inputClass, checkboxClass } from "./parts/styles";
+import { site } from "@/config/site";
+import { auditSuccess } from "@/content/free-audit";
+
+interface Props {
+  endpoint?: string;
+  turnstileSiteKey?: string;
+  submitLabel: string;
+  successTitle: string;
+  successBody: string;
+  privacyNote: string;
+}
+const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, privacyNote } = Astro.props;
+---
+
+<div data-form-root>
+  <form
+    method="post"
+    action={endpoint}
+    class="relative"
+    data-form="audit"
+    data-endpoint={endpoint ?? ""}
+    data-sitekey={turnstileSiteKey ?? ""}
+    data-turnstile-action="audit"
+  >
+    <input type="hidden" name="form" value="free-audit" />
+    <FormStatus part="summary" prefix="audit" />
+
+    <div class="grid gap-6">
+      <Field id="audit-business" label="Business name" required>
+        <input id="audit-business" name="business" autocomplete="organization" required maxlength="120" class={inputClass} />
+      </Field>
+
+      <div>
+        <Field id="audit-website" label="Website address" required hint="For example yourbusiness.ca" hintSwap>
+          <!-- Not natively `required`: without JS the "no website" box can't switch it off. The server re-checks. -->
+          <input
+            id="audit-website"
+            name="website"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-required="true"
+            aria-describedby="audit-website-hint"
+            maxlength="290"
+            class={inputClass}
+            data-hint-default="For example yourbusiness.ca"
+            data-hint-off="Not needed. You said you don’t have one yet."
+          />
+        </Field>
+        <label class="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink">
+          <input type="checkbox" name="noWebsite" value="yes" class={checkboxClass} data-no-website />
+          <span>I don’t have a website yet</span>
+        </label>
+      </div>
+
+      <Field id="audit-email" label="Email" required hint="Where I’ll send your review.">
+        <input
+          id="audit-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          spellcheck="false"
+          required
+          maxlength="254"
+          aria-describedby="audit-email-hint"
+          class={inputClass}
+        />
+      </Field>
+    </div>
+
+    <Honeypot />
+    {turnstileSiteKey && <div class="mt-6" data-turnstile />}
+    <FormStatus part="submit" submitLabel={submitLabel} class="mt-8 w-full" />
+    <p class="mt-3 text-sm text-ink-2">{privacyNote}</p>
+    <FormStatus part="status" />
+  </form>
+  <SuccessPanel
+    title={successTitle}
+    body={`${successBody} ${site.responseTime}.`}
+    nextHeading={auditSuccess.nextHeading}
+    steps={auditSuccess.steps}
+    link={auditSuccess.link}
+  />
+</div>

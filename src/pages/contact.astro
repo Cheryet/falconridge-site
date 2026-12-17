@@ -10,7 +10,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/sections/PageHero.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import Tbd from "@/components/Tbd.astro";
-import ContactForm from "@/components/forms/ContactForm";
+import ContactForm from "@/components/forms/ContactForm.astro";
 import { site, isTBD } from "@/config/site";
 import { contactMeta, contactHero, contactForm, contactAside, contactNext, contactCta } from "@/content/contact";
 
@@ -45,7 +45,6 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
       <div class="col-span-12 border-t border-ink pt-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-8">
         <ContactForm
-          client:idle
           endpoint={endpoint}
           turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined}
           submitLabel={contactForm.submitLabel}
@@ -104,6 +103,10 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
   <CTABand title={contactCta.title} lead={contactCta.lead} secondary={null} />
 </BaseLayout>
+
+<script>
+  import "@/scripts/forms.ts";
+</script>
 
 <style>
   h1,

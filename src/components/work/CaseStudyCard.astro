@@ -7,7 +7,7 @@
  * is the foot row under the facts, its arrow sliding on hover.
  * Concept work gets a visible "Concept" fact (CLAUDE.md rule).
  */
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { CaseStudySummary } from "@/content/work";
@@ -36,14 +36,11 @@ const facts = [
       data-alt={`The ${study.title} home page at desktop width`}
       class="case-capture aspect-[1440/824] overflow-hidden rounded-lg"
     >
-      <Image
+      <Photo
         src={study.image}
         alt={study.imageAlt}
         widths={[640, 960, 1280, 1440]}
-        sizes="(min-width: 1440px) 1312px, calc(100vw - 2.5rem)"
-        format="webp"
-        loading={eager ? "eager" : "lazy"}
-        fetchpriority={eager ? "high" : "auto"}
+        sizes="(min-width: 1440px) 1312px, calc(100vw - 2.5rem)" priority={eager}
         class="rounded-lg"
       />
     </div>

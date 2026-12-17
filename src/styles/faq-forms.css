@@ -130,13 +130,6 @@
     outline-offset: 2px;
   }
 
-  /* The step change: a gentle fade and a 12px slide in the direction of travel. */
-  .fr-step-fwd {
-    animation: fr-step-fwd var(--dur-short) var(--ease-out) both;
-  }
-  .fr-step-back {
-    animation: fr-step-back var(--dur-short) var(--ease-out) both;
-  }
 
   /* "Add business details (optional)": a native disclosure, so it works with JavaScript off too. */
   .fr-more > summary {
@@ -174,34 +167,6 @@
     transform: rotate(180deg);
   }
 
-  /* "Back": a quiet text action beside Send, 44px tall. */
-  .fr-back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    min-height: 44px;
-    padding-inline: var(--space-2xs);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-link);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 4px;
-    cursor: pointer;
-    transition: text-decoration-color var(--dur-micro) var(--ease-out);
-  }
-  @media (hover: hover) {
-    .fr-back:hover {
-      text-decoration-color: currentColor;
-    }
-  }
-  .fr-back:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
   /* SubmitButton: the spinner shows only while sending; the label beneath keeps the width. */
   .fr-spinner {
     display: none;
@@ -222,9 +187,7 @@
     .faq[open] .faq-a,
     .fr-msg,
     .fr-note,
-    .fr-success,
-    .fr-step-fwd,
-    .fr-step-back {
+    .fr-success {
       animation: none;
     }
     /* The words "Sending…" carry the state on their own. */
@@ -251,18 +214,6 @@
   from {
     opacity: 0;
     transform: translateY(8px);
-  }
-}
-@keyframes fr-step-fwd {
-  from {
-    opacity: 0;
-    transform: translateX(12px);
-  }
-}
-@keyframes fr-step-back {
-  from {
-    opacity: 0;
-    transform: translateX(-12px);
   }
 }
 @keyframes fr-spin {

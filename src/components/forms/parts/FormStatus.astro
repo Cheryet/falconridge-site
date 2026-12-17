@@ -1,0 +1,103 @@
+---
+/**
+ * The pieces the form script shows and hides: the error summary (focused after a failed submit), the submit button
+ * with its locked width, the polite live region with the sending, not-connected and failed notes (each with the phone
+ * number and email from config), the honeypot, and the Turnstile slot. Every note is in the HTML, so nothing is
+ * built from strings in the browser except the summary's list of links.
+ */
+import { CircleAlert, Info } from "lucide-react";
+import { cn } from "@/lib/utils";
+import Direct from "./Direct.astro";
+import { noteClass } from "./styles";
+
+interface Props {
+  part: "summary" | "submit" | "status";
+  submitLabel?: string;
+  /** Prefix for the summary title id, unique per form. */
+  prefix?: string;
+  class?: string;
+}
+const { part, submitLabel = "Send", prefix = "form", class: className } = Astro.props;
+---
+
+{
+  part === "summary" && (
+    <div
+      data-error-summary
+      tabindex="-1"
+      aria-labelledby={`${prefix}-summary-title`}
+      class={cn(noteClass, "mb-8 flex items-start gap-3 border-error bg-card focus-visible:outline-offset-4")}
+      hidden
+    >
+      <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-error" strokeWidth={2} />
+      <div class="min-w-0">
+        <h3 id={`${prefix}-summary-title`} class="font-body text-base font-semibold tracking-normal text-ink" data-summary-title>Some things need fixing before sending</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5" data-summary-list />
+      </div>
+    </div>
+  )
+}
+{
+  part === "submit" && (
+    <button
+      type="submit"
+      data-slot="button"
+      data-submit
+      class={cn(
+        "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding whitespace-nowrap transition-press select-none active:translate-y-px",
+        "btn-primary border-[color:var(--btn-edge)] bg-primary text-primary-foreground hover:bg-primary-hover",
+        "h-12 min-w-[13rem] gap-2.5 bg-none px-7 text-base font-semibold transition-[background-color] duration-(--dur-micro) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-disabled:cursor-progress aria-disabled:bg-primary-hover aria-disabled:opacity-100",
+        className
+      )}
+    >
+      <span class="grid">
+        <span class="col-start-1 row-start-1 [[data-sending]_&]:invisible">{submitLabel}</span>
+        <span class="invisible col-start-1 row-start-1 flex items-center justify-center gap-2 [[data-sending]_&]:visible">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="fr-spinner size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 3a9 9 0 1 0 9 9" />
+          </svg>
+          Sending…
+        </span>
+      </span>
+    </button>
+  )
+}
+{
+  part === "status" && (
+    <>
+      <div role="status" aria-live="polite" data-status>
+        <p class="sr-only" data-note="sending" hidden>Sending your message…</p>
+        <div class={cn(noteClass, "fr-note mt-6 flex items-start gap-3 border-rule bg-paper-2")} data-note="not-connected" hidden>
+          <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ink-2" strokeWidth={2} />
+          <div class="min-w-0">
+            <p class="font-semibold text-ink">Online sending isn’t connected yet, so this wasn’t sent.</p>
+            <p class="mt-1 text-ink-2">Sorry about that. Your details are still in the form if you’d like to copy them. Please reach me directly:</p>
+            <Direct />
+          </div>
+        </div>
+        <div class={cn(noteClass, "fr-note mt-6 flex items-start gap-3 border-error bg-card")} data-note="failed" hidden>
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-error" strokeWidth={2} />
+          <div class="min-w-0">
+            <p class="font-semibold text-ink">Something went wrong, so this wasn’t sent.</p>
+            <p class="mt-1 text-ink-2">Your details are still in the form. Check your connection and try again, or reach me directly:</p>
+            <Direct />
+            <button
+              type="button"
+              data-retry
+              class="mt-4 inline-flex h-12 items-center justify-center rounded-lg border border-ink-2 bg-card px-5 text-[0.9375rem] font-semibold text-ink transition-[background-color,border-color] duration-(--dur-micro) ease-(--ease-out) hover:border-ink hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      </div>
+      <noscript>
+        <div class={cn(noteClass, "mt-6 border-rule bg-paper-2")}>
+          <p class="font-semibold text-ink">This form needs JavaScript for its spam check.</p>
+          <p class="mt-1 text-ink-2">If it won’t send, please reach me directly:</p>
+          <Direct />
+        </div>
+      </noscript>
+    </>
+  )
+}

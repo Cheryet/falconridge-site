@@ -6,7 +6,7 @@
  * - "top": the group name and blurb split across the top, the rows full width.
  * The rows are the shared ServiceList at its large size.
  */
-import { Image } from "astro:assets";
+import Photo from "@/components/Photo.astro";
 import ServiceList from "@/components/sections/ServiceList.astro";
 import hansensMobile from "@/assets/work/hansens-mobile.png";
 import { services, serviceGroups, type ServiceGroup as Group } from "@/config/site";
@@ -40,12 +40,11 @@ const proof = variant === "proof";
       proof && (
         <figure class="col-span-12 m-0 justify-self-center sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
           <div data-slot="services-phone" data-kind="product" data-alt="The Hansen's Excavating site on a phone" class="mx-auto aspect-[780/1558] w-[16rem] rounded-[1.75rem] lg:w-[18rem]">
-            <Image
+            <Photo
               src={hansensMobile}
               alt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
               widths={[288, 576]}
               sizes="288px"
-              format="webp"
               class="rounded-[1.75rem]"
             />
           </div>

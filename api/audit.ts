@@ -7,11 +7,13 @@ import { formHandler, isEmail, lines, str } from "./_lib/forms.js";
 export const POST = formHandler({
   sentPath: "/free-audit",
   action: "audit",
+  // Limits match the maxlength attributes in src/components/forms/AuditForm.astro.
+  fields: { business: 120, website: 300, noWebsite: 10, email: 254, query: 300 },
   check(f) {
-    const business = str(f, "business", 120);
-    const noWebsite = str(f, "noWebsite", 10) === "yes" || str(f, "noWebsite", 10) === "true";
-    const website = noWebsite ? "" : str(f, "website", 300);
-    const email = str(f, "email", 254);
+    const business = str(f, "business");
+    const noWebsite = str(f, "noWebsite") === "yes" || str(f, "noWebsite") === "true";
+    const website = noWebsite ? "" : str(f, "website");
+    const email = str(f, "email");
     if (!business) return { ok: false, error: "Business name is required." };
     if (!noWebsite && !website)
       return { ok: false, error: "Website address is required, or tick that you don't have one." };
@@ -24,8 +26,8 @@ export const POST = formHandler({
         ["Business", business],
         ["Website", noWebsite ? "No website yet" : website],
         ["Email", email],
-        ["Sent from", str(f, "page", 200) + str(f, "query", 300)],
-        ["Sent at", str(f, "submittedAt", 40)],
+        ["Sent from", str(f, "page") + str(f, "query")],
+        ["Sent at", str(f, "submittedAt")],
       ]),
     };
   },

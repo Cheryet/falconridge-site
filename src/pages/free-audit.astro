@@ -12,7 +12,7 @@ import PageHero from "@/components/sections/PageHero.astro";
 import FAQ from "@/components/sections/FAQ.astro";
 import StepLine from "@/components/sections/StepLine.astro";
 import CTABand from "@/components/sections/CTABand.astro";
-import AuditForm from "@/components/forms/AuditForm";
+import AuditForm from "@/components/forms/AuditForm.astro";
 import { Gauge, Smartphone, MapPin, MessageSquareText } from "lucide-react";
 import { site } from "@/config/site";
 import { faqPage } from "@/lib/schema";
@@ -51,7 +51,6 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
       <div class="col-span-12 border-t border-ink pt-6 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-8">
         <AuditForm
-          client:idle
           endpoint={endpoint}
           turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || undefined}
           submitLabel={auditForm.submitLabel}
@@ -125,6 +124,10 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
     secondary={{ label: auditClosing.linkLabel, href: "/contact" }}
   />
 </BaseLayout>
+
+<script>
+  import "@/scripts/forms.ts";
+</script>
 
 <style>
   h1,

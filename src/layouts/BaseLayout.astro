@@ -54,6 +54,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 
     <link rel="preload" href={jakartaWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#222831" />
@@ -74,19 +75,8 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 
     <script type="application/ld+json" set:html={jsonLd} />
     <!-- Motion, first view: hero objects settle only when the visitor arrives from outside the site (src/styles/motion.css). -->
-    <script is:inline>
-      (function () {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        let same = false;
-        try {
-          same = !!document.referrer && new URL(document.referrer).origin === location.origin;
-        } catch {
-          same = false;
-        }
-        const nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-        if (!same || (nav && nav.type === "reload")) document.documentElement.classList.add("motion-first");
-      })();
-    </script>
+    <!-- A small blocking file (no inline script, so the CSP needs no 'unsafe-inline'). It must run before first paint. -->
+    <script is:inline src="/js/motion-first.js"></script>
   </head>
   <body class="flex min-h-dvh flex-col overflow-x-clip">
     <a
@@ -100,28 +90,8 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     </main>
     <Footer />
     <!-- Reveal contract (src/styles/motion.css): blocks below the fold wait hidden and fade in once on entry. -->
-    <script is:inline>
-      (function () {
-        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches || !("IntersectionObserver" in window)) return;
-        const els = document.querySelectorAll("[data-reveal], [data-reveal-group]");
-        const io = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              e.target.classList.replace("rv-wait", "rv-in");
-              io.unobserve(e.target);
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px" }
-        );
-        const fold = innerHeight;
-        els.forEach(function (el) {
-          if (el.getBoundingClientRect().top < fold) return;
-          el.classList.add("rv-wait");
-          io.observe(el);
-        });
-        document.documentElement.classList.add("js-reveal");
-      })();
+    <script>
+      import "@/scripts/reveal.ts";
     </script>
   </body>
 </html>

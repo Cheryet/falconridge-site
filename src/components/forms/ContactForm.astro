@@ -1,0 +1,142 @@
+---
+/**
+ * Contact form (/contact): plain HTML, enhanced by src/scripts/forms.ts. Replaced a React island (2026-12-17) to cut
+ * about 90 KB of JavaScript; the behaviour is the same. One step (Corbin, 2026-12-17): name, email or phone, and a
+ * message are required; what it's about, the package, the business name and website sit under "More details".
+ *
+ * Presets from the address: ?plan=<key> (planEnquiries) fills the package and starts the message; ?service=<slug>
+ * (serviceEnquiries) ticks the service and swaps the message hint. Either opens "More details" so the choice shows.
+ *
+ * With JavaScript the script POSTs JSON:
+ *   { form: "contact", name, email, phone, message, business, website (https:// added), services: string[], plan,
+ *     fax_number, turnstileToken, page, submittedAt }
+ * Without it, the same names POST urlencoded and the endpoint redirects to /contact?sent=1.
+ * Success only on a 2xx with {"ok": true}. maxlength values match the server limits in api/contact.ts.
+ */
+import { Check, ChevronDown, Plus } from "lucide-react";
+import Field from "./parts/Field.astro";
+import FormStatus from "./parts/FormStatus.astro";
+import SuccessPanel from "./parts/SuccessPanel.astro";
+import Honeypot from "./parts/Honeypot.astro";
+import { inputClass, textareaClass, labelClass } from "./parts/styles";
+import { cn } from "@/lib/utils";
+import { services, site } from "@/config/site";
+import { contactFields as f, contactSuccess, planEnquiries, serviceEnquiries } from "@/content/contact";
+
+interface Props {
+  endpoint?: string;
+  turnstileSiteKey?: string;
+  submitLabel: string;
+  successTitle: string;
+  successBody: string;
+}
+const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody } = Astro.props;
+const serviceOptions = [...services.map((s) => ({ value: s.slug, label: s.shortTitle })), { value: "not-sure", label: f.notSure }];
+// The presets travel to the script as data, so it needs no copy of the content files.
+const presets = JSON.stringify({
+  plans: Object.fromEntries(Object.entries(planEnquiries).map(([k, v]) => [k, v])),
+  services: Object.fromEntries(Object.entries(serviceEnquiries).map(([k, v]) => [k, v])),
+});
+---
+
+<div data-form-root>
+  <form
+    method="post"
+    action={endpoint}
+    class="relative"
+    data-form="contact"
+    data-endpoint={endpoint ?? ""}
+    data-sitekey={turnstileSiteKey ?? ""}
+    data-turnstile-action="contact"
+    data-presets={presets}
+  >
+    <input type="hidden" name="form" value="contact" />
+    <FormStatus part="summary" prefix="contact" />
+
+    <Field id="contact-name" label={f.nameLabel} required>
+      <input id="contact-name" name="name" autocomplete="name" required maxlength="120" class={inputClass} />
+    </Field>
+
+    <fieldset class="mt-5" aria-describedby="contact-reach-hint">
+      <legend class={cn(labelClass, "mb-0")}>
+        {f.reachLegend}
+        <span class="ml-1 font-normal text-ink-2">(required)</span>
+      </legend>
+      <p id="contact-reach-hint" class="mt-0.5 mb-2 text-sm text-ink-2">{f.reachHint}</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <Field id="contact-email" label="Email">
+          <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" class={inputClass} />
+        </Field>
+        <Field id="contact-phone" label="Phone">
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" class={inputClass} />
+        </Field>
+      </div>
+    </fieldset>
+
+    <Field id="contact-message" label={f.messageLabel} required hint={f.messageHint} hintSwap class="mt-5">
+      <textarea id="contact-message" name="message" rows="4" required maxlength="5000" aria-describedby="contact-message-hint" class={textareaClass}></textarea>
+    </Field>
+
+    <details class="fr-more mt-4" data-more>
+      <summary>
+        <ChevronDown aria-hidden="true" className="fr-more-icon size-4 shrink-0" strokeWidth={2.25} />
+        {f.more}
+      </summary>
+      <div class="grid gap-4 pt-2 pb-1 sm:grid-cols-2">
+        <div class="sm:col-span-2" data-plan-field hidden>
+          <Field id="contact-plan" label={f.planLabel}>
+            <input id="contact-plan" name="plan" maxlength="60" class={inputClass} disabled />
+          </Field>
+        </div>
+        <fieldset class="mt-2 sm:col-span-2" aria-describedby="contact-services-hint">
+          <legend class={cn(labelClass, "mb-0")}>{f.servicesLegend}</legend>
+          <p id="contact-services-hint" class="mt-0.5 text-sm text-ink-2">{f.servicesHint}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {
+              serviceOptions.map((o) => (
+                <label class="fr-chip">
+                  <input type="checkbox" name="services" value={o.value} />
+                  <Plus aria-hidden="true" className="fr-chip-off size-4 shrink-0" strokeWidth={2} />
+                  <Check aria-hidden="true" className="fr-chip-on size-4 shrink-0" strokeWidth={2.75} />
+                  <span>{o.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <Field id="contact-business" label={f.businessLabel}>
+          <input id="contact-business" name="business" autocomplete="organization" maxlength="120" class={inputClass} />
+        </Field>
+        <Field id="contact-website" label={f.websiteLabel}>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="yourbusiness.ca"
+            maxlength="290"
+            class={inputClass}
+          />
+        </Field>
+      </div>
+    </details>
+
+    <Honeypot />
+
+    <div class="mt-6 flex flex-col gap-4">
+      {turnstileSiteKey && <div data-turnstile />}
+      <FormStatus part="submit" submitLabel={submitLabel} class="w-full sm:w-auto sm:self-start" />
+    </div>
+    <FormStatus part="status" />
+  </form>
+  <SuccessPanel
+    title={successTitle}
+    body={`${successBody} ${site.responseTime}.`}
+    nextHeading={contactSuccess.nextHeading}
+    steps={contactSuccess.steps}
+    link={contactSuccess.link}
+  />
+</div>

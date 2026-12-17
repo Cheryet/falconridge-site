@@ -1,0 +1,33 @@
+---
+/**
+ * Label + control (the slot) + hint + an empty inline error the form script fills.
+ * The control sets its own id, name and aria-describedby (the hint id); the script adds the error id when it shows one.
+ */
+import { CircleAlert } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { labelClass, hintClass } from "./styles";
+
+interface Props {
+  id: string;
+  label: string;
+  required?: boolean;
+  hint?: string;
+  /** Lets the script swap the hint (the audit's "no website" box, the contact presets). */
+  hintSwap?: boolean;
+  class?: string;
+}
+const { id, label, required, hint, hintSwap, class: className } = Astro.props;
+---
+
+<div class={cn("min-w-0", className)}>
+  <label for={id} class={labelClass}>
+    {label}
+    {required && <span class="ml-1 font-normal text-ink-2" data-required-note>(required)</span>}
+  </label>
+  <slot />
+  {hint !== undefined && <p id={`${id}-hint`} class={hintClass} data-hint={hintSwap ? "" : undefined}>{hint}</p>}
+  <p id={`${id}-error`} class="fr-msg mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-error" hidden>
+    <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={2} />
+    <span><span class="sr-only">Error: </span><span data-error-text></span></span>
+  </p>
+</div>

@@ -1,0 +1,45 @@
+---
+/**
+ * The one way to put a raster image (photo or screenshot) on the site. Import the file from src/assets and pass it:
+ *   <Photo src={myPhoto} alt="…" widths={[480, 960, 1440]} sizes="(min-width: 1024px) 50vw, 100vw" />
+ * What it does:
+ * - AVIF with a WebP fallback, at each width in `widths` (never wider than the original), via <picture>.
+ * - Fixed width and height from the file, so nothing shifts while it loads.
+ * - The plain src is the largest of `widths`, not the full original, so no browser is ever sent the original file.
+ * - Lazy-loads by default. Pass `priority` for the one image in the first screen (eager, fetchpriority high).
+ * - Location and camera data are dropped: the image service (sharp) writes no EXIF, GPS or XMP metadata unless asked to.
+ * The build fails if any delivered image is over 200 KB (integrations/postbuild.mjs); allow one there by name if needed.
+ */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+  pictureClass?: string;
+}
+const { src, alt, widths, sizes, priority = false, class: className, pictureClass } = Astro.props;
+const usable = widths.filter((w) => w <= src.width);
+const list = usable.length ? usable : [src.width];
+const largest = Math.max(...list);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={["avif", "webp"]}
+  fallbackFormat="webp"
+  widths={list}
+  width={largest}
+  height={Math.round((src.height * largest) / src.width)}
+  sizes={sizes}
+  loading={priority ? "eager" : "lazy"}
+  decoding={priority ? "sync" : "async"}
+  fetchpriority={priority ? "high" : "auto"}
+  class={className}
+  pictureAttributes={pictureClass ? { class: pictureClass } : undefined}
+/>
