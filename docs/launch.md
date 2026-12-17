@@ -79,5 +79,7 @@ A page without its own card falls back to `public/og/default.png`.
 
 ## Before the domain is connected (needs Corbin's go-ahead)
 
+- Move the Vercel project from the Hobby team to Pro. Hobby is for testing only: its terms don't allow commercial use.
+
 - Point `falconridgemedia.ca` at Vercel in Cloudflare DNS, with the records set to "DNS only" (grey cloud), not proxied, and make the apex domain primary, with `www` redirecting to it.
 - Check that `http://`, `www.` and `/about.html` all end at `https://falconridgemedia.ca/about` in one redirect.

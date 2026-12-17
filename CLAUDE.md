@@ -44,7 +44,7 @@ Decided 2026-12-15:
 - Booking: no booking link for now (Corbin, 2026-12-16: no calendar access). Secondary CTAs read "Ask a question" and go to /contact; setting `bookingUrl` in `src/config/site.ts` brings "Book a call" back everywhere.
 
 ## Hosting
-**Vercel Pro** (chosen by Corbin 2026-12-16; Vercel Hobby is non-commercial only). Domain registered at Namecheap; DNS is managed in Cloudflare (Corbin, 2026-12-17). Records pointing at Vercel must be "DNS only" (grey cloud), never proxied. Keep the build platform-agnostic (static output, functions isolated in `api/`, Web-standard Request/Response, no SDKs) so switching is cheap.
+**Vercel Pro** (chosen by Corbin 2026-12-16; Vercel Hobby is non-commercial only). The project runs on Hobby for pre-launch testing and moves to Pro before the official release (Corbin, 2026-12-17). Domain registered at Namecheap; DNS is managed in Cloudflare (Corbin, 2026-12-17). Records pointing at Vercel must be "DNS only" (grey cloud), never proxied. Keep the build platform-agnostic (static output, functions isolated in `api/`, Web-standard Request/Response, no SDKs) so switching is cheap.
 
 ## Quality bar (treat as acceptance criteria)
 - Lighthouse 95+ on Performance, Accessibility, Best Practices, SEO, on mobile.
