@@ -6,6 +6,18 @@ import { formHandler, isEmail, lines, list, str } from "./_lib/forms.js";
 
 const SLUG = /^[a-z0-9-]{2,40}$/;
 
+/** Names for the email, matching the service chips (shortTitle in src/config/site.ts). Unknown slugs show as sent. */
+const SERVICE_NAMES: Record<string, string> = {
+  "web-design": "Website design",
+  "website-redesign": "Website redesign",
+  "hosting-maintenance": "Hosting and care",
+  "google-business-profile": "Google Business Profile",
+  "local-seo": "Local SEO",
+  "ai-search-visibility": "AI search visibility",
+  "business-automations": "Business automations",
+  "not-sure": "Not sure yet",
+};
+
 export const POST = formHandler({
   sentPath: "/contact",
   action: "contact",
@@ -29,7 +41,7 @@ export const POST = formHandler({
         ["Phone", phone],
         ["Business", str(f, "business", 120)],
         ["Website", str(f, "website", 300)],
-        ["Interested in", services.join(", ")],
+        ["Interested in", services.map((s) => SERVICE_NAMES[s] ?? s).join(", ")],
         ["Plan asked about", str(f, "plan", 60)],
         ["Message", str(f, "message", 5000)],
         ["Sent from", str(f, "page", 200)],
