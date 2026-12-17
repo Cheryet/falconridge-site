@@ -36,7 +36,7 @@ Until the `PUBLIC_FORM_ENDPOINT_*` values are set, the forms show "Online sendin
 
 1. **Resend**
    1. Create an account and add the domain `falconridgemedia.ca`.
-   2. Add the DNS records it shows (SPF, DKIM, and optionally DMARC) at Namecheap. These are email records only and don't move the website.
+   2. Use the sending subdomain `forms.falconridgemedia.ca` (Resend's advice: it keeps sending separate from the root domain, where Gmail lives). DNS is in Cloudflare, so Resend's **Auto configure** adds the records (MX and SPF on `send.forms`, DKIM on `resend._domainkey.forms`). They don't touch the root MX records, so Gmail is unaffected. Add a `_dmarc` TXT record (`v=DMARC1; p=none;`) if there isn't one. Leave the return path at its default, and keep open and click tracking off (the privacy policy says no tracking). Then `FORM_FROM_EMAIL` is `Falcon Ridge website <website@forms.falconridgemedia.ca>`.
    3. Wait for "Verified", then create an API key with sending access.
 2. **Turnstile**
    1. In a free Cloudflare account, go to Turnstile → Add widget.
@@ -74,5 +74,5 @@ A page without its own card falls back to `public/og/default.png`.
 
 ## Before the domain is connected (needs Corbin's go-ahead)
 
-- Point `falconridgemedia.ca` at Vercel (Namecheap DNS), and make the apex domain primary, with `www` redirecting to it.
+- Point `falconridgemedia.ca` at Vercel in Cloudflare DNS, with the records set to "DNS only" (grey cloud), not proxied, and make the apex domain primary, with `www` redirecting to it.
 - Check that `http://`, `www.` and `/about.html` all end at `https://falconridgemedia.ca/about` in one redirect.

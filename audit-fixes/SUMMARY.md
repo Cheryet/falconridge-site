@@ -90,7 +90,7 @@ Read from the form on 2026-12-16 at 12:30 p.m. These are your answers, put into 
 **To launch:**
 
 1. **Form inbox:** confirmed as `hello@falconridgemedia.ca` (the `.com` was a typo). Set `FORM_TO_EMAIL` to it on Vercel.
-2. **Resend.** Add and verify the domain (DNS records at Namecheap), then create an API key. Steps are in `docs/launch.md`.
+2. **Resend.** Add and verify the domain (DNS is in Cloudflare: use Resend's Auto configure on `forms.falconridgemedia.ca`), then create an API key. Steps are in `docs/launch.md`.
 3. **Turnstile.** You asked to be walked through it: the step-by-step is in `docs/launch.md`, under "One-time setup → Turnstile". It takes about five minutes in a free Cloudflare account.
 4. **Vercel.** Import the repo, set the 7 environment variables, deploy a preview, and run the checklist below. Make sure `TURNSTILE_SECRET_KEY` is set: without it the functions skip the spam check rather than fail.
 5. **"Last reviewed" date** on /privacy and /terms. You said they take effect on the launch date. On launch day, set it in `src/components/legal/LegalPage.astro:23` (`<DraftNotice lastUpdated="…" />`). A legal read of both drafts is still worth doing: both files are marked as drafts pending review.
