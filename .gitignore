@@ -31,3 +31,5 @@ pnpm-debug.log*
 mobile-audit/screenshots/
 desktop-audit/screenshots/
 audit-fixes/screenshots/
+.env.local
+.env.*.local
