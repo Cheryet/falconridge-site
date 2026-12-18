@@ -4,6 +4,7 @@ import PageHero from "@/components/sections/PageHero.astro";
 import FAQ from "@/components/sections/FAQ.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import PlanGroup from "@/components/pricing/PlanGroup.astro";
+import PlanStack from "@/components/pricing/PlanStack.astro";
 import Reassurance from "@/components/pricing/Reassurance.astro";
 import IncludedGrid from "@/components/pricing/IncludedGrid.astro";
 import PaymentTerms from "@/components/pricing/PaymentTerms.astro";
@@ -32,6 +33,7 @@ const crumbs: Crumb[] = [
 
 <BaseLayout title={p.title} description={p.description} breadcrumbs={crumbs} schema={[faqPage(pricingFaqs)]}>
   <PageHero title={p.hero.title} lead={p.hero.lead} breadcrumbs={crumbs} primary={primaryCta} secondary={p.hero.secondary}>
+    <PlanStack slot="object" hideOnPhones plans={[...buildPlans, ...monthlyPlans]} caption="Two website builds and two monthly plans, each a “starting at” price in CAD." />
     <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-2 gap-y-2 text-[0.9375rem] sm:gap-x-6">
       <a href={`#${p.build.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.build.title}</a>
       <a href={`#${p.monthly.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.monthly.title}</a>
