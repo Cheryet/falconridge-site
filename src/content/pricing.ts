@@ -103,9 +103,8 @@ export const pricingPage = {
 
 /**
  * What a pair of plans has in common, and where they differ. One source for both views:
- *   - desktop: a "Both include" list (`shared`), then a table of only the rows that differ (`rows`);
- *   - phones: each card's "What's included" lists everything, the shared items first, then its own cells.
- * A row cell is the full line as it should read in that list; null means "not included" (a dash in the table).
+ * Each card's "What you get" dropdown lists its own cells first (`rows`), then the `shared` items under their own label.
+ * A row cell is the full line as it should read in that list; null means the plan doesn't include it.
  */
 export type CompareRow = { label: string; cells: (string | null)[] };
 export type Comparison = { shared: string[]; rows: CompareRow[] };
@@ -304,7 +303,7 @@ export const bundles: Bundle[] = [
       "After that, carry on with Care or Grow, or leave with 30 days’ notice",
     ],
     separately: priceOf(buildPlans, "starter") + 3 * priceOf(monthlyPlans, "care"),
-    price: "1,599",
+    price: "1,549",
     cta: { label: "Ask about Get online", href: "/contact?plan=get-online", primary: false },
   },
   {
@@ -314,8 +313,8 @@ export const bundles: Bundle[] = [
     parts: [
       "The Business site: a page for each service, designed around your business",
       "The Grow plan for your first 3 months: rankings, your Google profile and a monthly report",
-      "One business automation set up, for example new enquiries sorted with draft replies for you to approve",
-      "After that, carry on with Grow or Care, or leave with 30 days’ notice",
+      "One business automation, for example new enquiries sorted with draft replies for you to approve, with its running costs covered for 3 months",
+      "After that, keep the plans you want, or leave with 30 days’ notice",
     ],
     separately: priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow") + priceOf(automationPlans, "one-automation"),
     price: "3,799",

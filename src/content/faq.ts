@@ -193,8 +193,7 @@ export const faqGroups: FaqGroup[] = [
         id: "one-person",
         question: "You're one person. What if you're away?",
         answer: [
-          "Falcon Ridge Media is me, Corbin, and I keep in touch with clients about any time away. Sites keep running on their own while I'm away. ",
-          "If Falcon Ridge Media ever closes, every client gets 60 days’ notice and all their site files, logins and domain access.",
+          "Falcon Ridge Media is me, Corbin, and I keep in touch with clients about any time away. Sites keep running on their own while I'm away.",
         ],
       },
       {

@@ -4,13 +4,12 @@
  * "above": the head split across the top (head on six columns, lead on five), the plans across all twelve.
  * "stack": the head with the lead under it, left-aligned in a narrow column over the plans.
  * "side": the head block held on four columns (sticky on desktop), the plans on eight.
- * With `compare` rows, a pair of plans shows as one side-by-side table from 64rem (PlanCompare) and as stacked
- * cards below that (PlanCard). Without them, the cards show at every width.
+ * Plans show as cards (PlanCard) at every width, each with its own "What you get" dropdown (Corbin, 2026-12-17: the
+ * side-by-side table made the packages look too alike).
  * The default slot renders after the plans (the reassurance lines).
  */
 import PlanCard from "./PlanCard.astro";
-import PlanCompare from "./PlanCompare.astro";
-import type { Comparison, Plan } from "@/content/pricing";
+import type { Plan } from "@/content/pricing";
 
 interface Props {
   id: string;
@@ -19,11 +18,10 @@ interface Props {
   plans: Plan[];
   /** A small line under the lead. */
   note?: string;
-  compare?: Comparison;
   layout?: "side" | "above" | "stack";
   class?: string;
 }
-const { id, title, lead, plans, note, compare, layout = "side", class: className } = Astro.props;
+const { id, title, lead, plans, note, layout = "side", class: className } = Astro.props;
 const headingId = `${id}-title`;
 const hasAfter = Astro.slots.has("default");
 ---
@@ -60,10 +58,9 @@ const hasAfter = Astro.slots.has("default");
       )
     }
     <div class:list={["col-span-12", layout === "side" && "lg:col-span-8"]}>
-      <div class:list={["grid gap-y-6", compare && "lg:hidden"]}>
+      <div class="grid gap-y-6">
         {plans.map((plan) => <PlanCard plan={plan} />)}
       </div>
-      {compare && <PlanCompare plans={plans} compare={compare} caption={`${title}: the packages compared`} class="max-lg:hidden" />}
       {hasAfter && <div class="mt-10 lg:mt-14"><slot /></div>}
     </div>
   </div>
