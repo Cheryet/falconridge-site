@@ -8,17 +8,20 @@
  * offers the phone number and email.
  *
  * With JavaScript: the script validates, shows the error summary, then POSTs JSON:
- *   { form: "free-audit", business, website (https:// added), noWebsite: boolean, email, fax_number,
+ *   { form: "free-audit", business, website (https:// added), email, fax_number,
  *     turnstileToken, page, query, submittedAt }
  * Success only on a 2xx with {"ok": true}. maxlength values match the server limits in api/audit.ts.
+ *
+ * No website yet (Corbin, 2026-12-17): there is nothing to audit, so a line under the address field sends them to the
+ * contact form instead (/contact?service=new-website: Website design ticked, a prompt about their business).
  */
 import Field from "./parts/Field.astro";
 import FormStatus from "./parts/FormStatus.astro";
 import SuccessPanel from "./parts/SuccessPanel.astro";
 import Honeypot from "./parts/Honeypot.astro";
-import { inputClass, checkboxClass } from "./parts/styles";
+import { inputClass } from "./parts/styles";
 import { site } from "@/config/site";
-import { auditSuccess } from "@/content/free-audit";
+import { auditSuccess, auditNoSite } from "@/content/free-audit";
 
 interface Props {
   endpoint?: string;
@@ -50,8 +53,7 @@ const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, priv
       </Field>
 
       <div>
-        <Field id="audit-website" label="Website address" required hint="For example yourbusiness.ca" hintSwap>
-          <!-- Not natively `required`: without JS the "no website" box can't switch it off. The server re-checks. -->
+        <Field id="audit-website" label="Website address" required hint="For example yourbusiness.ca">
           <input
             id="audit-website"
             name="website"
@@ -60,18 +62,16 @@ const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, priv
             autocomplete="url"
             autocapitalize="none"
             spellcheck="false"
-            aria-required="true"
+            required
             aria-describedby="audit-website-hint"
             maxlength="290"
             class={inputClass}
-            data-hint-default="For example yourbusiness.ca"
-            data-hint-off="Not needed. You said you don’t have one yet."
           />
         </Field>
-        <label class="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-base text-ink">
-          <input type="checkbox" name="noWebsite" value="yes" class={checkboxClass} data-no-website />
-          <span>I don’t have a website yet</span>
-        </label>
+        <p class="mt-3 text-base text-ink-2">
+          {auditNoSite.formLine}
+          <a href={auditNoSite.link.href} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{auditNoSite.link.label}</a>
+        </p>
       </div>
 
       <Field id="audit-email" label="Email" required hint="Where I’ll send your review.">

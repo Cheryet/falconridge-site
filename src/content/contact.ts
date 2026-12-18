@@ -46,6 +46,8 @@ export const serviceEnquiries: Record<string, { service: string; hint?: string }
     hint: "Which job do you repeat every week? For example, answering the same enquiry emails. A sentence or two is plenty.",
   },
   "hosting-maintenance": { service: "hosting-maintenance", hint: "Tell me about your current site and where it is hosted, if you know." },
+  // From /free-audit, for visitors with no website yet.
+  "new-website": { service: "web-design", hint: "What does your business do, and who are your customers? A sentence or two is plenty." },
 };
 
 export const contactAside = {

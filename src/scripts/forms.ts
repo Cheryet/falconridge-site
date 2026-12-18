@@ -72,44 +72,25 @@ const audit: Spec = {
   ],
   validate(form) {
     const e: Errors = {};
-    const noWebsite = (form.querySelector("[data-no-website]") as HTMLInputElement).checked;
     if (!val(form, "business")) e.business = "Enter your business name.";
-    if (!noWebsite) {
-      const w = val(form, "website");
-      if (!w) e.website = "Enter your website address, or tick “I don't have a website yet”.";
-      else if (!looksLikeUrl(w)) e.website = "Enter a web address like yourbusiness.ca.";
-    }
+    const w = val(form, "website");
+    if (!w) e.website = "Enter your website address. No website yet? Use the contact link under this field.";
+    else if (!looksLikeUrl(w)) e.website = "Enter a web address like yourbusiness.ca.";
     const email = val(form, "email");
     if (!email) e.email = "Enter your email address so I can send your review.";
     else if (!EMAIL_RE.test(email)) e.email = "Enter an email address like name@example.com.";
     return e;
   },
   payload(form) {
-    const noWebsite = (form.querySelector("[data-no-website]") as HTMLInputElement).checked;
     return {
       form: "free-audit",
       business: val(form, "business"),
-      website: noWebsite ? "" : normaliseUrl(val(form, "website")),
-      noWebsite,
+      website: normaliseUrl(val(form, "website")),
       email: val(form, "email"),
       fax_number: (form.elements.namedItem("fax_number") as HTMLInputElement).value,
       page: location.pathname,
       query: location.search.slice(0, 300),
     };
-  },
-  setup(form) {
-    const box = form.querySelector("[data-no-website]") as HTMLInputElement;
-    const site = form.querySelector("#audit-website") as HTMLInputElement;
-    const hint = form.querySelector("#audit-website-hint") as HTMLElement;
-    const note = site.closest("div")?.querySelector("[data-required-note]") as HTMLElement | null;
-    const sync = () => {
-      site.disabled = box.checked;
-      site.setAttribute("aria-required", String(!box.checked));
-      hint.textContent = (box.checked ? site.dataset.hintOff : site.dataset.hintDefault) ?? "";
-      if (note) note.hidden = box.checked;
-    };
-    box.addEventListener("change", sync);
-    sync();
   },
 };
 

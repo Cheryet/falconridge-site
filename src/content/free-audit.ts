@@ -54,9 +54,12 @@ export const auditChecks: { heading: string; lead: string; items: AuditCheck[] }
   ],
 };
 
+/** No website yet: nothing to audit, so they go to the contact form (Corbin, 2026-12-17). */
 export const auditNoSite = {
   heading: "No website yet?",
-  body: "That's fine. I'll review your Google listing and how your business shows up in regular and AI search, and tell you what a simple site would change.",
+  body: "Then there's nothing to audit yet. Tell me a little about your business instead, and I'll suggest where to start, usually a simple site and your Google listing.",
+  formLine: "No website yet? ",
+  link: { label: "Tell me about your business instead", href: "/contact?service=new-website" },
 };
 
 export const auditSteps = {
@@ -64,7 +67,7 @@ export const auditSteps = {
   items: [
     {
       title: "Send your details",
-      body: "Your business name, your website (if you have one) and your email.",
+      body: "Your business name, your website address and your email.",
     },
     {
       title: "I review it myself",
