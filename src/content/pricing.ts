@@ -13,16 +13,38 @@ export type Billing = "one-time" | "setup" | "monthly";
 export type Plan = {
   id: string;
   name: string;
+  /** One line on what the customer gets, set larger under the name. */
+  promise?: string;
   /** Who the package suits: one short "Best for…" line, no full stop. */
   bestFor: string;
+  /** Shown above the name on the suggested plan: why it is suggested. */
+  suggested?: string;
+  /** A short line under the button (Grow: what it costs against one job). */
+  note?: string;
   /** "Starting at" price in CAD, without the $ sign. */
   price: string;
   billing: Billing;
+  /** What this plan gives that the other doesn't, first in the dropdown. */
   included: string[];
+  /** What it shares with the other plan in its group, listed after its own items under `sharedLabel`. */
+  shared?: string[];
+  sharedLabel?: string;
   /** `primary: true` marks the suggested plan: the filled button and the 2px ink frame. */
   cta: { label: string; href: string; primary?: boolean };
   /** Related service page for people who want more detail. */
   more: { label: string; href: string };
+};
+
+/** A build and a monthly plan sold together (pricing mockup, 2026-12-17). The bundle price is Corbin's call. */
+export type Bundle = {
+  id: string;
+  name: string;
+  promise: string;
+  parts: string[];
+  /** The two "starting at" prices added up, from the plans themselves. */
+  separately: number;
+  price: string;
+  cta: { label: string; href: string; primary?: boolean };
 };
 
 export const billingLabel: Record<Billing, string> = {
@@ -88,29 +110,30 @@ export const pricingPage = {
 export type CompareRow = { label: string; cells: (string | null)[] };
 export type Comparison = { shared: string[]; rows: CompareRow[] };
 
-/** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded, and both include the words. */
+/** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded, and both include the
+ * words. Written as what the customer gets (Corbin, 2026-12-17 pricing mockup). */
 export const buildCompare: Comparison = {
   shared: [
-    "Custom-coded",
+    "Custom-coded, so it loads fast and has no plugins to break",
     "The words written for you, ready for you to change anything you like",
-    "Works well on phones, tablets and computers",
-    "Contact form that sends enquiries to your inbox",
-    "Google Business Profile setup",
+    "Looks right on phones, tablets and computers",
+    "A contact form that sends enquiries straight to your inbox",
+    "Your Google Business Profile set up",
   ],
   rows: [
-    { label: "Pages", cells: ["One to five pages", "Up to ten pages"] },
+    { label: "Pages", cells: ["Up to five pages: who you are, what you do and how to reach you", "Up to ten pages, with a page for each service, so each one can show up in Google on its own"] },
     {
       label: "Design",
-      cells: ["Template-based design, set up with your logo, colours and photos", "Custom design, made for your business rather than adapted from a template"],
+      cells: ["A proven layout set up with your logo, colours and photos, so you are online quickly", "Designed around your business, not a template other sites also use"],
     },
     {
       label: "Search",
       cells: [
-        "Basic on-page SEO: page titles, descriptions and business details search engines can read",
-        "Local SEO foundations: a page for each main service, local keywords and structured data",
+        "Google shows your business name, description and details the way you want",
+        "Set up for local search, so you can show up when people nearby search for what you do",
       ],
     },
-    { label: "AI search", cells: [null, "Content written or edited so AI search tools can understand and quote it"] },
+    { label: "AI search", cells: [null, "Written so ChatGPT and Google’s AI answers can understand your business and describe it correctly"] },
   ],
 };
 
@@ -120,40 +143,47 @@ export const monthlyCompare: Comparison = {
     "Fast, secure hosting",
     "Software and security updates",
     "Backups on every change, kept for 30 days",
-    "Uptime monitoring, and a response within 24 hours, any day of the week",
+    "If your site goes down I know, and respond within 24 hours, any day of the week",
     "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
   ],
   rows: [
-    { label: "Google Business Profile", cells: ["Google Business Profile setup", "Google Business Profile setup, then I post updates and new photos, and reply to your reviews"] },
-    { label: "Each month", cells: ["A monthly check-in on how the site is doing", "A short monthly report on calls, clicks and rankings, in plain language"] },
-    { label: "Local SEO", cells: [null, "I tune your pages and listings so you show up for searches like “plumber Lethbridge”"] },
-    { label: "AI search", cells: [null, "I check how ChatGPT and Google’s AI answers describe you, and fix the gaps"] },
-    { label: "Analytics", cells: [null, "Privacy-friendly, cookieless analytics on your site, for the monthly report"] },
+    { label: "Google Business Profile", cells: ["Your Google Business Profile set up properly", "Your Google profile kept active: new posts and photos, and replies to your reviews"] },
+    { label: "Each month", cells: ["A monthly check-in on how the site is doing", "Each month, a plain-language report on the calls and clicks your site brought in"] },
+    { label: "Local SEO", cells: [null, "Work on your rankings every month, so more people searching nearby find you before a competitor"] },
+    { label: "AI search", cells: [null, "I check what ChatGPT and Google’s AI say about you, and fix what is wrong or missing"] },
+    { label: "Analytics", cells: [null, "Visitor numbers for your site, private and with no cookie banner"] },
   ],
 };
 
-/** A plan's full "What's included" list for its phone card: the shared items, then its own cells, in row order. */
-const cellsFor = (c: Comparison, i: number) => [...c.shared, ...c.rows.map((r) => r.cells[i]).filter((x): x is string => x !== null && x !== TBD)];
+/** A plan's own items (the rows), for the top of its dropdown; the shared items follow under their own label. */
+const own = (c: Comparison, i: number) => c.rows.map((r) => r.cells[i]).filter((x): x is string => x !== null && x !== TBD);
 
 export const buildPlans: Plan[] = [
   {
     id: "starter",
     name: "Starter site",
+    promise: "Get online properly",
     bestFor: "Best for new businesses, small shops and anyone without a website yet",
     price: "1,499",
     billing: "one-time",
-    included: cellsFor(buildCompare, 0),
-    cta: { label: "Ask about the Starter site", href: "/contact?plan=starter-site", primary: true },
+    included: own(buildCompare, 0),
+    shared: buildCompare.shared,
+    sharedLabel: "Also in every website",
+    cta: { label: "Ask about the Starter site", href: "/contact?plan=starter-site", primary: false },
     more: { label: "More about website design", href: "/services/web-design" },
   },
   {
     id: "business",
     name: "Business site",
+    promise: "A site that brings in work",
+    suggested: "Suggested if you offer more than one service",
     bestFor: "Best for established businesses with several services to show",
     price: "2,999",
     billing: "one-time",
-    included: cellsFor(buildCompare, 1),
-    cta: { label: "Ask about the Business site", href: "/contact?plan=business-site", primary: false },
+    included: own(buildCompare, 1),
+    shared: buildCompare.shared,
+    sharedLabel: "Also in every website",
+    cta: { label: "Ask about the Business site", href: "/contact?plan=business-site", primary: true },
     more: { label: "More about website design", href: "/services/web-design" },
   },
 ];
@@ -162,24 +192,71 @@ export const monthlyPlans: Plan[] = [
   {
     id: "care",
     name: "Care plan",
+    promise: "Your site looked after",
     bestFor: "Best for keeping a finished site running without thinking about it",
     price: "79",
     billing: "monthly",
-    included: cellsFor(monthlyCompare, 0),
+    included: own(monthlyCompare, 0),
+    shared: monthlyCompare.shared,
+    sharedLabel: "Also in both monthly plans",
     cta: { label: "Ask about the Care plan", href: "/contact?plan=care-plan", primary: false },
     more: { label: "More about hosting and care", href: "/services/hosting-maintenance" },
   },
   {
     id: "grow",
     name: "Grow plan",
+    promise: "More local customers, every month",
+    suggested: "Suggested if you want more calls, not just a working site",
     bestFor: "Best for businesses that want to show up more in local search",
+    note: "Compare it with what one job is worth to you. If Grow brings in one extra job a month, it can pay for itself.",
     price: "249",
     billing: "monthly",
-    included: cellsFor(monthlyCompare, 1),
+    included: own(monthlyCompare, 1),
+    shared: monthlyCompare.shared,
+    sharedLabel: "Also in both monthly plans",
     cta: { label: "Ask about the Grow plan", href: "/contact?plan=grow-plan", primary: true },
     more: { label: "More about local SEO", href: "/services/local-seo" },
   },
 ];
+
+const priceOf = (plans: Plan[], id: string) => Number(plans.find((p) => p.id === id)!.price.replace(/,/g, ""));
+
+/** Bundles (pricing mockup, 2026-12-17): a build and the first 3 months of a plan (the plans' minimum term). Prices
+ * are TBD until Corbin sets them; "bought separately" adds up the real starting prices. */
+export const bundles: Bundle[] = [
+  {
+    id: "get-online",
+    name: "Get online",
+    promise: "Online properly, and looked after from day one",
+    parts: [
+      "The Starter site: up to five pages, set up with your logo, colours and photos",
+      "The Care plan for your first 3 months: hosting, updates, backups and small edits",
+      "After that, carry on with Care or Grow, or leave with 30 days’ notice",
+    ],
+    separately: priceOf(buildPlans, "starter") + 3 * priceOf(monthlyPlans, "care"),
+    price: TBD,
+    cta: { label: "Ask about Get online", href: "/contact?plan=get-online", primary: false },
+  },
+  {
+    id: "launch-and-grow",
+    name: "Launch and grow",
+    promise: "A site that brings in work, and someone making sure it does",
+    parts: [
+      "The Business site: a page for each service, designed around your business",
+      "The Grow plan for your first 3 months: rankings, your Google profile and a monthly report",
+      "After that, carry on with Grow or Care, or leave with 30 days’ notice",
+    ],
+    separately: priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow"),
+    price: TBD,
+    cta: { label: "Ask about Launch and grow", href: "/contact?plan=launch-and-grow", primary: true },
+  },
+];
+
+export const bundlesSection = {
+  id: "bundles",
+  title: "A site and a plan together",
+  lead: "Start your website and a monthly plan at the same time, for less than buying them separately.",
+};
 
 /** Short reassurance lines, from the FAQ answers Corbin gave (2026-12-16). `buildReassurance` sits under the website
  * packages, `monthlyReassurance` under the monthly plans (leaving is about the plans, not the one-time build). */

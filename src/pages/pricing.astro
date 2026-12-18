@@ -5,6 +5,7 @@ import FAQ from "@/components/sections/FAQ.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import PlanGroup from "@/components/pricing/PlanGroup.astro";
 import PlanStack from "@/components/pricing/PlanStack.astro";
+import BundleGroup from "@/components/pricing/BundleGroup.astro";
 import Reassurance from "@/components/pricing/Reassurance.astro";
 import IncludedGrid from "@/components/pricing/IncludedGrid.astro";
 import PaymentTerms from "@/components/pricing/PaymentTerms.astro";
@@ -15,8 +16,8 @@ import {
   buildPlans,
   monthlyPlans,
   automationPlans,
-  buildCompare,
-  monthlyCompare,
+  bundles,
+  bundlesSection,
   buildReassurance,
   monthlyReassurance,
   includedEverywhere,
@@ -41,12 +42,13 @@ const crumbs: Crumb[] = [
     </nav>
   </PageHero>
 
-  <PlanGroup id={p.build.id} title={p.build.title} lead={p.build.lead} plans={buildPlans} compare={buildCompare} note={p.hero.note} layout="above" class="section-l">
+  <PlanGroup id={p.build.id} title={p.build.title} lead={p.build.lead} plans={buildPlans} note={p.hero.note} layout="above" class="section-l">
     <Reassurance items={buildReassurance} label="Before you choose a website package" />
   </PlanGroup>
-  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} compare={monthlyCompare} layout="stack" class="band border-y border-rule bg-paper-2">
+  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} layout="stack" class="band border-y border-rule bg-paper-2">
     <Reassurance items={monthlyReassurance} label="Before you choose a monthly plan" />
   </PlanGroup>
+  <BundleGroup id={bundlesSection.id} title={bundlesSection.title} lead={bundlesSection.lead} bundles={bundles} class="section-l" />
   <PlanGroup
     id={p.automations.id}
     title={p.automations.title}
