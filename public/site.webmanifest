@@ -1,0 +1,12 @@
+{
+  "name": "Falcon Ridge Media",
+  "short_name": "Falcon Ridge",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#15284b",
+  "theme_color": "#15284b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
