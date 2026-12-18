@@ -46,6 +46,7 @@ const cad = (n: number) => n.toLocaleString("en-CA");
             <div class="mt-auto flex flex-col gap-5 border-t border-ink pt-5 sm:flex-row sm:items-end sm:justify-between">
               <p>
                 <span class="block text-base text-ink-2">Bought separately, from ${cad(b.separately)}</span>
+                {!isTBD(b.price) && <span class="mt-1 block text-base font-semibold text-gold-ink">You save ${cad(b.separately - Number(b.price.replace(/,/g, "")))}</span>}
                 <span class="price mt-2 block">{isTBD(b.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${b.price}</span>}</span>
                 <span class="mt-1.5 block text-base text-ink-2">CAD, then the plan’s monthly price</span>
               </p>

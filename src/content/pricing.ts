@@ -219,45 +219,6 @@ export const monthlyPlans: Plan[] = [
   },
 ];
 
-const priceOf = (plans: Plan[], id: string) => Number(plans.find((p) => p.id === id)!.price.replace(/,/g, ""));
-
-/** Bundles (pricing mockup, 2026-12-17): a build and the first 3 months of a plan (the plans' minimum term). Prices
- * are TBD until Corbin sets them; "bought separately" adds up the real starting prices. */
-export const bundles: Bundle[] = [
-  {
-    id: "get-online",
-    name: "Get online",
-    promise: "Online properly, and looked after from day one",
-    parts: [
-      "The Starter site: up to five pages, set up with your logo, colours and photos",
-      "The Care plan for your first 3 months: hosting, updates, backups and small edits",
-      "After that, carry on with Care or Grow, or leave with 30 days’ notice",
-    ],
-    separately: priceOf(buildPlans, "starter") + 3 * priceOf(monthlyPlans, "care"),
-    price: TBD,
-    cta: { label: "Ask about Get online", href: "/contact?plan=get-online", primary: false },
-  },
-  {
-    id: "launch-and-grow",
-    name: "Launch and grow",
-    promise: "A site that brings in work, and someone making sure it does",
-    parts: [
-      "The Business site: a page for each service, designed around your business",
-      "The Grow plan for your first 3 months: rankings, your Google profile and a monthly report",
-      "After that, carry on with Grow or Care, or leave with 30 days’ notice",
-    ],
-    separately: priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow"),
-    price: TBD,
-    cta: { label: "Ask about Launch and grow", href: "/contact?plan=launch-and-grow", primary: true },
-  },
-];
-
-export const bundlesSection = {
-  id: "bundles",
-  title: "A site and a plan together",
-  lead: "Start your website and a monthly plan at the same time, for less than buying them separately.",
-};
-
 /** Short reassurance lines, from the FAQ answers Corbin gave (2026-12-16). `buildReassurance` sits under the website
  * packages, `monthlyReassurance` under the monthly plans (leaving is about the plans, not the one-time build). */
 export const monthlyReassurance: { title: string; text: string }[] = [
@@ -271,10 +232,6 @@ export const buildReassurance: { title: string; text: string }[] = [
   {
     title: "You own it",
     text: "Once the build is paid, the site, the words and the photos are yours, and the domain is in your name.",
-  },
-  {
-    title: "If I’m away",
-    text: "Your site keeps running, and I tell clients ahead of any time off. If the business ever closes, you get 60 days’ notice and everything you need.",
   },
 ];
 
@@ -331,6 +288,46 @@ export const automationPlans: Plan[] = [
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
 ];
+
+const priceOf = (plans: Plan[], id: string) => Number(plans.find((p) => p.id === id)!.price.replace(/,/g, ""));
+
+/** Bundles (pricing mockup, 2026-12-17): a build and the first 3 months of a plan (the plans' minimum term); Launch
+ * and grow adds one automation. Prices from Corbin (2026-12-17); "bought separately" adds up the real starting prices. */
+export const bundles: Bundle[] = [
+  {
+    id: "get-online",
+    name: "Get online",
+    promise: "Online properly, and looked after from day one",
+    parts: [
+      "The Starter site: up to five pages, set up with your logo, colours and photos",
+      "The Care plan for your first 3 months: hosting, updates, backups and small edits",
+      "After that, carry on with Care or Grow, or leave with 30 days’ notice",
+    ],
+    separately: priceOf(buildPlans, "starter") + 3 * priceOf(monthlyPlans, "care"),
+    price: "1,599",
+    cta: { label: "Ask about Get online", href: "/contact?plan=get-online", primary: false },
+  },
+  {
+    id: "launch-and-grow",
+    name: "Launch and grow",
+    promise: "A site that brings in work, and someone making sure it does",
+    parts: [
+      "The Business site: a page for each service, designed around your business",
+      "The Grow plan for your first 3 months: rankings, your Google profile and a monthly report",
+      "One business automation set up, for example new enquiries sorted with draft replies for you to approve",
+      "After that, carry on with Grow or Care, or leave with 30 days’ notice",
+    ],
+    separately: priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow") + priceOf(automationPlans, "one-automation"),
+    price: "3,799",
+    cta: { label: "Ask about Launch and grow", href: "/contact?plan=launch-and-grow", primary: true },
+  },
+];
+
+export const bundlesSection = {
+  id: "bundles",
+  title: "A site and a plan together",
+  lead: "Start your website and a monthly plan at the same time, for less than buying them separately.",
+};
 
 export type IncludedItem = { title: string; text: string };
 

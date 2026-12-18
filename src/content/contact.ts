@@ -98,6 +98,6 @@ export const planEnquiries: Record<string, { name: string; service: string }> = 
   "one-automation": { name: "One automation", service: "business-automations" },
   "office-bundle": { name: "Office bundle", service: "business-automations" },
   "automation-care": { name: "Monthly care for automations", service: "business-automations" },
-  "get-online": { name: "Get online bundle (Starter site and Care plan)", service: "web-design" },
-  "launch-and-grow": { name: "Launch and grow bundle (Business site and Grow plan)", service: "web-design" },
+  "get-online": { name: "Get online bundle", service: "web-design" },
+  "launch-and-grow": { name: "Launch and grow bundle", service: "web-design" },
 };
