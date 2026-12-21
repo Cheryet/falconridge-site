@@ -4,6 +4,19 @@ How the contact and audit forms are connected, and what to set up before the sit
 Hosting is **Vercel Pro**, form email goes through **Resend**, and spam protection is **Cloudflare Turnstile** (Corbin, 2026-12-16).
 Nothing here is live until Corbin gives the go-ahead to deploy and connect the domain.
 
+## Holding page (before launch)
+
+While the full site is being finished, the domain can show a one-page "under construction" notice with the email
+address. It lives in `holding/` (the page itself is `holding/components/HoldingPage.astro`) and uses the site's own
+tokens, fonts and logo. Every other address (`/pricing`, typos) shows the same page with a 404 status. It is
+`noindex`, ships no JavaScript and has no sitemap, so search results never keep a "coming soon" copy.
+
+- **Turn it on:** Vercel → Project → Settings → Environment Variables → add `SITE_MODE` = `holding` (Production;
+  Preview too if you want previews to show it), then redeploy. The build command stays `npm run build`.
+- **Try it locally:** `npm run build:holding && npm run preview`.
+- **Launch the full site:** delete `SITE_MODE` in Vercel and redeploy. Nothing else changes: same project, same
+  domain, same DNS.
+
 ## How a form submission travels
 
 1. The visitor submits the form on `/free-audit` or `/contact`.

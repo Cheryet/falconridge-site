@@ -1,0 +1,122 @@
+---
+/**
+ * The holding page shown while the full site is finished (build with SITE_MODE=holding; see docs/launch.md,
+ * "Holding page"). One screen: the logo, what is happening, and the email address, on the site's own tokens.
+ * Left: paper-2 with the text and the one action (email). Right: the navy field with the falcon mark and the gold
+ * Highway 3 route, the same object language as the inner-page heroes. Under 64rem the navy part becomes a band
+ * under the text. No JavaScript, no forms: the email link is the way to get in touch.
+ */
+import "@/styles/global.css";
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import jakartaWoff2 from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
+import { Mail, MapPin } from "lucide-react";
+import ButtonLink from "@/components/ButtonLink.astro";
+import { site } from "@/config/site";
+import { organization } from "@/lib/schema";
+
+const title = "Falcon Ridge Media | New website coming soon";
+const description =
+  "Falcon Ridge Media builds websites for local businesses in Lethbridge and southern Alberta. The new site is almost ready. Email us in the meantime.";
+const ogUrl = new URL("/og/default.png", site.url).href;
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [organization()] }).replace(/</g, "\\u003c");
+const year = new Date().getFullYear();
+const route = "M-20 548 C 200 544, 380 508, 500 400 S 590 160, 640 -20";
+---
+
+<!doctype html>
+<html lang="en-CA" class="overflow-x-clip">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site.url} />
+    <!-- Not indexed while it is a holding page, so search results never show "coming soon" after launch. -->
+    <meta name="robots" content="noindex" />
+
+    <link rel="preload" href={jakartaWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#222831" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site.url} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Falcon Ridge Media logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="min-h-dvh bg-paper-2">
+    <div class="holding grid min-h-dvh grid-cols-[minmax(0,1fr)] lg:grid-cols-12">
+      <main id="main" class="flex flex-col px-[var(--gutter)] pt-8 pb-10 sm:pt-10 lg:col-span-7 lg:pt-12 lg:pb-12 lg:pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))]">
+        <img src="/logo.svg" alt={site.name} width="177" height="32" class="h-9 w-auto self-start" />
+
+        <div class="my-auto pt-16 pb-12 lg:py-20">
+          <h1 class="max-w-[14ch]">New website under construction</h1>
+          <p class="lead mt-6 max-w-[42ch] text-ink-2">
+            I’m finishing the new Falcon Ridge Media site, and it will be up soon.
+          </p>
+          <p class="mt-4 max-w-[46ch] text-[1.0625rem] leading-7 text-ink-2">
+            Need a website, or have a question in the meantime? Send me an email and I’ll reply {site.responseTime}.
+          </p>
+
+          <div class="mt-10">
+            <ButtonLink href={`mailto:${site.email}`} size="lg" class="w-full sm:w-auto">Send me an email</ButtonLink>
+          </div>
+
+          <ul class="mt-12 max-w-[34rem] border-t border-ink text-[0.9375rem] text-ink-2" role="list">
+            <li class="flex items-center gap-3 border-b border-rule py-4">
+              <Mail aria-hidden="true" className="size-4 shrink-0" />
+              <a href={`mailto:${site.email}`} class="text-link underline underline-offset-4 hover:no-underline">{site.email}</a>
+            </li>
+            <li class="flex items-center gap-3 border-b border-rule py-4">
+              <MapPin aria-hidden="true" className="size-4 shrink-0" />
+              {site.serviceAreaText}
+            </li>
+          </ul>
+        </div>
+
+        <p class="text-sm text-ink-2">&copy; {year} {site.name}</p>
+      </main>
+
+      <div class="field relative min-h-64 overflow-hidden bg-field lg:col-span-5 lg:min-h-0" aria-hidden="true">
+        <svg class="route pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 600 560" preserveAspectRatio="none">
+          <path d={route} fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+        <img src="/logo-square-white.svg" alt="" width="320" height="300" class="mark absolute top-1/2 left-1/2 w-[min(52%,320px)] -translate-x-1/2 -translate-y-1/2" />
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  h1 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+    font-size: clamp(2.5rem, 3vw + 1rem, 4.25rem);
+  }
+  .route > path {
+    stroke: var(--color-gold);
+    opacity: 0.9;
+  }
+  .mark {
+    opacity: 0.96;
+  }
+  @media (width < 64rem) {
+    .mark {
+      width: min(40%, 180px);
+    }
+  }
+</style>
