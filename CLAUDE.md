@@ -98,3 +98,4 @@ Run the build and type check, check the changed page at 360px and desktop widths
 - Don't change DNS, deploy to production, or connect the domain without Corbin's go-ahead.
 - Don't add tracking, chat widgets, or third-party scripts without asking.
 - Don't commit secrets. API keys go in environment variables.
+- Never rename, move or delete anything in `public/email/`. Sent emails load those files (signature and reply images) from falconridgemedia.ca, so changing a path breaks emails already in people's inboxes. Add new files instead.
