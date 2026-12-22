@@ -4,7 +4,7 @@
  * AreaMapCard. A new email enquiry is sorted by type, a reply is drafted, the owner approves it (the one navy node),
  * then it is sent and logged and the owner gets a text. The steps are a real ordered list, so the same text serves
  * screen readers and both layouts:
- * - wide canvas (container 35rem and up): nodes placed on a 1000 x 704 grid in cqw units, wires and arrowheads in an
+ * - wide canvas (container 35rem and up): nodes placed on a 1000 x 718 grid in cqw units, wires and arrowheads in an
  *   SVG on the same grid; the sort step's list of branches is placed as pills under it.
  * - narrow canvas (phones, and the narrower desktop columns): the same nodes stacked as a vertical flow with short
  *   connectors, the branches listed inside the sort step.
@@ -50,7 +50,7 @@ const branches = [
   { label: "Something else", x: 800, note: "Stays in your inbox" },
 ];
 
-// Wires on the same 1000 x 704 grid; each ends at an arrowhead pointing right or down. `d` is the draw delay (ms).
+// Wires on the same 1000 x 718 grid; each ends at an arrowhead pointing right or down. `d` is the draw delay (ms).
 type Wire = { path: string; end: [number, number]; dir: "right" | "down"; d: number; quiet?: boolean };
 const wires: Wire[] = [
   { path: "M470 80 H526", end: [530, 80], dir: "right", d: 140 },
@@ -82,7 +82,7 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
         </div>
 
         <div class="graph">
-          <svg class="wires" viewBox="0 0 1000 704" aria-hidden="true">
+          <svg class="wires" viewBox="0 0 1000 718" aria-hidden="true">
             {wires.map((w) => (
               <g class:list={["wire", { quiet: w.quiet }]} style={`--d: ${w.d}ms`}>
                 <path d={w.path} pathLength="1" class="line" />
@@ -279,7 +279,8 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
   /* Wide canvas: the graph. One grid unit is 0.1cqw of the canvas, so nodes, text and wires scale together. */
   @container flow (width >= 35rem) {
     .graph {
-      aspect-ratio: 1000 / 704;
+      /* 718 tall: the bottom row ends at 688, so 30 units below it match the 30 at each side (was 704: 16). */
+      aspect-ratio: 1000 / 718;
       padding: 0;
     }
     .wires {

@@ -180,7 +180,14 @@ const caseSchema = {
             <div class="grid gap-2 border-b border-rule py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline sm:gap-8">
               <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{c.liveTitle}</dt>
               <dd>
-                <ButtonLink href={hansens.liveUrl} variant="outline" target="_blank" rel="noopener">
+                <!-- Wraps on narrow phones: on one line it ran off a 320px screen. -->
+                <ButtonLink
+                  href={hansens.liveUrl}
+                  variant="outline"
+                  target="_blank"
+                  rel="noopener"
+                  class="h-auto min-h-11 max-w-full py-2.5 text-center whitespace-normal"
+                >
                   Visit the {hansens.name} website
                   <ExternalLink className="size-4" aria-hidden="true" />
                   <span class="sr-only">(opens in a new tab)</span>

@@ -32,7 +32,7 @@ const cad = (n: number) => n.toLocaleString("en-CA");
       </h2>
       <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>
     </div>
-    <div class="col-span-12 grid gap-6 lg:grid-cols-2">
+    <div class="col-span-12 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
       {bundles.map((b) => (
         <article
           aria-labelledby={`bundle-${b.id}`}

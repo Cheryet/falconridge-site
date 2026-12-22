@@ -144,11 +144,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Service businesses that want enquiries or bookings",
         "New businesses in southern Alberta starting from scratch",
       ],
-      notFit: [
-        "Large online stores with hundreds of products",
-        "Complex web apps or customer portals",
-        "Projects that need a big agency team",
-      ],
+      notFit: ["Complex web apps or customer portals", "Projects that need a big agency team"],
     },
     faqs: [
       {
@@ -245,10 +241,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Services, area or prices that changed since it was built",
         "Owners who lost access to the site or their web person",
       ],
-      notFit: [
-        "Sites that only need a few text changes (a care plan may do)",
-        "Large online stores or custom software",
-      ],
+      notFit: ["Sites that only need a few text changes (a care plan may do)", "Custom software"],
     },
     faqs: [
       {

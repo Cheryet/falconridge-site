@@ -61,7 +61,8 @@ const hasAfter = Astro.slots.has("default");
       </div>
     )}
     <div class:list={["col-span-12", layout === "side" && "lg:col-span-8"]}>
-      <div class="grid gap-y-6">
+      <!-- minmax(0, 1fr): the column may shrink below the cards' nowrap buttons, so they fit 320px screens. -->
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-y-6">
         {plans.map((plan) =>
           foldOnMobile.includes(plan.id) ? (
             <MobileCollapse label={`More options: ${plan.name}`}>

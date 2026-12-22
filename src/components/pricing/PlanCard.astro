@@ -27,7 +27,7 @@ const featured = Boolean(plan.cta.primary);
 <article
   aria-labelledby={headingId}
   data-featured={featured ? "" : undefined}
-  class="plan-card grid rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12"
+  class="plan-card grid min-w-0 grid-cols-[minmax(0,1fr)] rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12"
 >
   <div>
     {plan.suggested && <p class="mb-2 text-[0.9375rem] font-semibold text-gold-ink">{plan.suggested}</p>}
