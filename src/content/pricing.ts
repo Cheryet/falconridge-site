@@ -89,7 +89,7 @@ export const pricingPage = {
     title: "Payment terms",
     lead: "How paying works, what changes cost and what happens if either of us stops.",
     /** Every fee from the terms below, shown before the table opens. Keep in step with paymentTerms. */
-    fees: "50% deposit to start a build, the rest at launch. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees.",
+    fees: "50% deposit to start a build, the rest when you approve the finished site, before it goes live. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees.",
   },
   faq: {
     title: "Pricing questions",
@@ -401,7 +401,11 @@ export const paymentTerms: Term[] = [
     label: "Deposit to start a build",
     value: "50% when you sign. Refundable until design work starts; after that it covers the work done.",
   },
-  { label: "Balance on a build", value: "The rest at launch." },
+  {
+    label: "Balance on a build",
+    value:
+      "The rest when you approve the finished site, before it goes live. Nothing goes live until it’s paid, and automations work the same way.",
+  },
   {
     label: "Revisions",
     value: "As many as you need within the agreed scope. Work beyond it is billed at $70 an hour.",

@@ -121,7 +121,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How does payment work?",
         answer: [
           "The payment terms are set out in your quote, so there are no surprises. ",
-          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay by card or Apple Pay online through Stripe, with no card fees added.",
+          "For a build, 50% is due when you sign the quote, and the rest when you approve the finished site, before it goes live. Nothing goes live until it’s paid, and automations work the same way. Monthly plans are billed from your launch date. You pay by card or Apple Pay online through Stripe, with no card fees added.",
         ],
       },
     ],
