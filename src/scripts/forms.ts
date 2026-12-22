@@ -6,7 +6,8 @@
  *   summary with links to the fields takes focus. After the first attempt, errors update as the visitor types.
  * - Sending: the submit button keeps focus (aria-disabled, never `disabled`) and shows "Sending…"; the polite live
  *   region says "Sending your message…".
- * - Not connected (no endpoint) and failed (any non-2xx, a reply without {"ok": true}, a network error, a 15 s
+ * - The spam check can finish after the visitor taps send (slow mobile data), so sending waits for its token.
+ * - Not connected (no endpoint) and failed (any non-2xx, a reply without {"ok": true}, a network error, a 40 s
  *   timeout): a note in the live region with the phone number and email; the failed note has "Try again".
  * - Success (and ?sent=1 after the no-JS fallback): the form is replaced by the success panel and its heading takes focus.
  * - Cloudflare Turnstile loads only when the form has a site key; the token is single-use, so it resets after each send.
@@ -194,29 +195,65 @@ function enhance(form: HTMLFormElement) {
     return;
   }
 
-  // Turnstile: rendered into the slot as soon as the script loads; the token arrives through the callback.
+  // Turnstile: starts as soon as the page loads. On a slow phone the token can arrive after the visitor taps send, so
+  // submit waits for it (getToken) instead of sending without one, which the server always refuses.
   let token = "";
   let widget: string | null = null;
+  let starting = false;
+  let interactive = false; // Cloudflare is showing a checkbox the visitor has to tap
   const slot = form.querySelector<HTMLElement>("[data-turnstile]");
-  if (form.dataset.sitekey && slot) {
-    loadTurnstile()
-      .then(() => {
-        if (!window.turnstile) return;
-        widget = window.turnstile.render(slot, {
+  const needsToken = Boolean(form.dataset.sitekey && slot);
+  const startTurnstile = async () => {
+    if (!needsToken || widget || starting) return;
+    starting = true;
+    try {
+      await loadTurnstile();
+      widget =
+        window.turnstile?.render(slot!, {
           sitekey: form.dataset.sitekey,
           action: form.dataset.turnstileAction,
           appearance: "interaction-only",
           callback: (t: string) => (token = t),
           "expired-callback": () => (token = ""),
           "error-callback": () => (token = ""),
-        });
-      })
-      // If the script can't load, the server rejects the send and the form shows its failed note with direct contact details.
-      .catch(() => {});
-  }
+          "before-interactive-callback": () => {
+            interactive = true;
+            if (sending) slot!.scrollIntoView({ block: "center" });
+          },
+          "after-interactive-callback": () => (interactive = false),
+        }) ?? null;
+    } catch {
+      // Script didn't load (weak signal, content blocker): getToken tries again while the visitor waits.
+    } finally {
+      starting = false;
+    }
+  };
+  void startTurnstile();
+
+  /** Waits for a token: up to 25 s, or 2 minutes while the visitor has a checkbox to tap. Empty if none arrives. */
+  const getToken = async (): Promise<string> => {
+    const start = Date.now();
+    let lastTry = start;
+    void startTurnstile();
+    if (interactive) slot?.scrollIntoView({ block: "center" });
+    while (needsToken && !token && Date.now() - start < (interactive ? 120_000 : 25_000)) {
+      if (Date.now() - lastTry > 3000) {
+        lastTry = Date.now();
+        void startTurnstile();
+      }
+      await new Promise((done) => setTimeout(done, 250));
+    }
+    return token;
+  };
+  /** A token works once: drop it and ask for the next one. */
+  const resetToken = () => {
+    token = "";
+    interactive = false;
+    if (widget) window.turnstile?.reset(widget);
+  };
 
   /** Shows one note in the live region (or none). Hidden first, then shown next frame, so a repeat is announced again. */
-  const note = (name: "sending" | "not-connected" | "failed" | null) => {
+  const note = (name: "sending" | "not-connected" | "failed" | "check-failed" | null) => {
     status.querySelectorAll<HTMLElement>("[data-note]").forEach((n) => (n.hidden = true));
     if (!name) return;
     requestAnimationFrame(() => {
@@ -286,10 +323,12 @@ function enhance(form: HTMLFormElement) {
   submit.addEventListener("click", (e) => {
     if (sending) e.preventDefault();
   });
-  form.querySelector("[data-retry]")?.addEventListener("click", () => {
-    submit.focus();
-    form.requestSubmit();
-  });
+  form.querySelectorAll("[data-retry]").forEach((retry) =>
+    retry.addEventListener("click", () => {
+      submit.focus();
+      form.requestSubmit();
+    }),
+  );
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -311,35 +350,44 @@ function enhance(form: HTMLFormElement) {
     form.setAttribute("aria-busy", "true");
     note("sending");
 
-    let sent = false;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...spec.payload(form), turnstileToken: token, submittedAt: new Date().toISOString() }),
-        signal: controller.signal,
-      });
-      // Success only when the server says so: a 2xx alone (a proxy page, a cached reply) is not enough.
-      const data = res.ok ? ((await res.json().catch(() => null)) as { ok?: boolean } | null) : null;
-      sent = data?.ok === true;
-    } catch {
-      sent = false;
-    } finally {
-      clearTimeout(timer);
+    /** One try. "refused" means the server turned the token down (403), so nothing was emailed and a retry is safe. */
+    const send = async (turnstileToken: string): Promise<"sent" | "refused" | "failed"> => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 40_000);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...spec.payload(form), turnstileToken, submittedAt: new Date().toISOString() }),
+          signal: controller.signal,
+        });
+        if (res.status === 403) return "refused";
+        // Success only when the server says so: a 2xx alone (a proxy page, a cached reply) is not enough.
+        const data = res.ok ? ((await res.json().catch(() => null)) as { ok?: boolean } | null) : null;
+        return data?.ok === true ? "sent" : "failed";
+      } catch {
+        return "failed";
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    let result: "sent" | "refused" | "failed" = "refused";
+    for (let attempt = 1; attempt <= 2 && result === "refused"; attempt++) {
+      const ready = await getToken();
+      if (needsToken && !ready) break; // No token, no point sending: the server refuses it.
+      result = await send(ready);
+      resetToken();
     }
 
     sending = false;
     submit.removeAttribute("aria-disabled");
     delete submit.dataset.sending;
     form.removeAttribute("aria-busy");
-    token = "";
-    if (widget) window.turnstile?.reset(widget);
-    if (sent) {
+    if (result === "sent") {
       note(null);
       showSuccess();
-    } else note("failed");
+    } else note(result === "refused" ? "check-failed" : "failed");
   });
 }
 

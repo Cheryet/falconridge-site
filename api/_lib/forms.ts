@@ -156,7 +156,7 @@ function originAllowed(req: Request): boolean {
 }
 
 /** Server-side Turnstile check. Fails closed: any doubt (timeout, bad status, wrong action or host) is a no. */
-async function verifyTurnstile(token: string, ip: string | null, action: string): Promise<boolean> {
+async function verifyTurnstile(token: string, action: string): Promise<boolean> {
   const secret = env("TURNSTILE_SECRET_KEY");
   if (!secret) {
     if (onVercel()) {
@@ -165,9 +165,12 @@ async function verifyTurnstile(token: string, ip: string | null, action: string)
     }
     return true; // Local runs only: the honeypot is the only spam check.
   }
-  if (!token) return false;
+  if (!token) {
+    console.warn("[forms] submission arrived without a Turnstile token");
+    return false;
+  }
+  // No remoteip: a phone on mobile data can reach Cloudflare and Vercel from different addresses (IPv6 and IPv4).
   const body = new URLSearchParams({ secret, response: token });
-  if (ip) body.set("remoteip", ip);
   try {
     const res = await fetch(SITEVERIFY, { method: "POST", body, signal: AbortSignal.timeout(10_000) });
     if (!res.ok) {
@@ -269,9 +272,8 @@ export function formHandler(opts: { sentPath: string; action: string; fields: Sc
     const checked = opts.check(fields);
     if (!checked.ok) return reply(json, 400, checked.error);
 
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
     const token = str(fields, "turnstileToken") || str(fields, "cf-turnstile-response");
-    if (!(await verifyTurnstile(token, ip, opts.action))) return reply(json, 403);
+    if (!(await verifyTurnstile(token, opts.action))) return reply(json, 403);
 
     if (!(await sendEmail(checked))) return reply(json, 502);
     return done();

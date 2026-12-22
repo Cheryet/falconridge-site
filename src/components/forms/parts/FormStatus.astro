@@ -1,7 +1,7 @@
 ---
 /**
  * The pieces the form script shows and hides: the error summary (focused after a failed submit), the submit button
- * with its locked width, the polite live region with the sending, not-connected and failed notes (each with the phone
+ * with its locked width, the polite live region with the sending, not-connected, failed and check-failed notes (each with the phone
  * number and email from config), the honeypot, and the Turnstile slot. Every note is in the HTML, so nothing is
  * built from strings in the browser except the summary's list of links.
  */
@@ -98,6 +98,27 @@ const { part, submitLabel = "Send", prefix = "form", class: className } = Astro.
           <p class="font-semibold text-ink">Something went wrong, so this wasn’t sent.</p>
           <p class="mt-1 text-ink-2">
             Your details are still in the form. Check your connection and try again, or reach me directly:
+          </p>
+          <Direct />
+          <button
+            type="button"
+            data-retry
+            class="mt-4 inline-flex h-12 items-center justify-center rounded-lg border border-ink-2 bg-card px-5 text-[0.9375rem] font-semibold text-ink transition-[background-color,border-color] duration-(--dur-micro) ease-(--ease-out) hover:border-ink hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+      <div
+        class={cn(noteClass, "fr-note mt-6 flex items-start gap-3 border-error bg-card")}
+        data-note="check-failed"
+        hidden
+      >
+        <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-error" strokeWidth={2} />
+        <div class="min-w-0">
+          <p class="font-semibold text-ink">The spam check couldn’t finish, so this wasn’t sent.</p>
+          <p class="mt-1 text-ink-2">
+            Your details are still in the form. This can happen on a weak signal. Try again, or reach me directly:
           </p>
           <Direct />
           <button
