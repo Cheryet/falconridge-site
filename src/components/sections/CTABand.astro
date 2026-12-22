@@ -32,7 +32,7 @@ interface Props {
 }
 const {
   title = "Not sure where your website stands?",
-  lead = "Get a free, plain-language review of your site's speed, how it works on phones, your Google listing and whether AI search tools can find you. No obligation.",
+  lead = "Get a free, plain-language review of your site's speed, how it works on phones, your Google listing and whether AI search tools can find you.",
   primary = primaryCta,
   secondary: secondaryProp = secondaryCta,
   call = false,
@@ -44,60 +44,85 @@ const secondary = callable ? { label: `Call ${site.phone}`, href: `tel:${site.ph
 // Only facts already in config: the audit's "free, no obligation" when the band offers it, the reply promise, the area.
 const offersAudit = primary.href === primaryCta.href || secondary?.href === primaryCta.href;
 // The short panel (lead: null) drops the reassurance list too.
-const reassurance = lead === null ? [] : [
-  offersAudit ? "Free audit, no obligation" : null,
-  isTBD(site.responseTime) ? null : `I reply ${site.responseTime}`,
-  site.serviceAreaText,
-].filter((x): x is string => Boolean(x));
+const reassurance =
+  lead === null
+    ? []
+    : [
+        offersAudit ? "Free audit, no obligation" : null,
+        isTBD(site.responseTime) ? null : `I reply ${site.responseTime}`,
+        site.serviceAreaText,
+      ].filter((x): x is string => Boolean(x));
 ---
 
 <section class="cta-band">
   <div class="container-page">
     <div class="cta-panel bg-deep relative isolate overflow-hidden text-deep-foreground">
-      <svg class="cta-route pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-20 520 C 420 516, 760 500, 1000 450 S 1300 250, 1470 150" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" />
+      <svg
+        class="cta-route pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        viewBox="0 0 1440 560"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-20 520 C 420 516, 760 500, 1000 450 S 1300 250, 1470 150"
+          fill="none"
+          stroke-width="3"
+          stroke-dasharray="2 14"
+          stroke-linecap="round"
+        />
       </svg>
       <!-- Under 64rem the panel is tall and narrow, so the route gets its own path: low along the bottom, rising to the
            falcon in the bottom-right corner, the same idea as the wide panel. -->
-      <svg class="cta-route-sm pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-4 98 C 30 98, 52 97, 66 94 S 88 84, 106 76" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+      <svg
+        class="cta-route-sm pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-4 98 C 30 98, 52 97, 66 94 S 88 84, 106 76"
+          fill="none"
+          stroke-width="3"
+          stroke-dasharray="2 14"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
       </svg>
       <div class="grid-12 items-center gap-y-10">
         <div class="col-span-12 lg:col-span-8">
           <h2 class:list={["cta-title max-w-[18ch]", lead === null && "max-lg:pr-24 sm:max-lg:pr-32"]}>{title}</h2>
           {lead && <p class="lead mt-6 max-w-[54ch] text-deep-muted">{lead}</p>}
           <div class:list={["flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center", lead ? "mt-10" : "mt-8"]}>
-            <ButtonLink href={primary.href} size="xl" class="w-full sm:w-auto">{primary.label}</ButtonLink>
-            {
-              secondary && (
-                <ButtonLink href={secondary.href} size="xl" variant="outline" class="w-full sm:w-auto">
-                  {secondary.label}
-                </ButtonLink>
-              )
-            }
+            <ButtonLink href={primary.href} size="xl" class="w-full sm:w-auto">
+              {primary.label}
+            </ButtonLink>
+            {secondary && (
+              <ButtonLink href={secondary.href} size="xl" variant="outline" class="w-full sm:w-auto">
+                {secondary.label}
+              </ButtonLink>
+            )}
           </div>
-          {
-            reassurance.length > 0 && (
-              <ul class="mt-8 flex flex-col gap-x-6 gap-y-2 text-[0.9375rem] text-deep-muted sm:flex-row sm:flex-wrap">
-                {reassurance.map((r) => (
-                  <li class="flex items-center gap-2">
-                    <Check aria-hidden="true" className="size-4 shrink-0 text-gold" strokeWidth={2.5} />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          {
-            pricing && (
-              <p class="mt-8 max-w-[62ch] border-t border-deep-rule pt-6 text-[0.9375rem] leading-6 text-deep-muted">
-                {pricing.body}{" "}
-                <a href={pricing.href ?? "/pricing"} class="font-semibold whitespace-nowrap text-deep-foreground underline underline-offset-4 hover:no-underline">
-                  See pricing
-                </a>
-              </p>
-            )
-          }
+          {reassurance.length > 0 && (
+            <ul class="mt-8 flex flex-col gap-x-6 gap-y-2 text-[0.9375rem] text-deep-muted sm:flex-row sm:flex-wrap">
+              {reassurance.map((r) => (
+                <li class="flex items-center gap-2">
+                  <Check aria-hidden="true" className="size-4 shrink-0 text-gold" strokeWidth={2.5} />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          )}
+          {pricing && (
+            <p class="mt-8 max-w-[62ch] border-t border-deep-rule pt-6 text-[0.9375rem] leading-6 text-deep-muted">
+              {pricing.body}{" "}
+              <a
+                href={pricing.href ?? "/pricing"}
+                class="font-semibold whitespace-nowrap text-deep-foreground underline underline-offset-4 hover:no-underline"
+              >
+                See pricing
+              </a>
+            </p>
+          )}
         </div>
         <div
           class:list={[
@@ -107,9 +132,7 @@ const reassurance = lead === null ? [] : [
           aria-hidden="true"
         >
           <svg class="cta-mark w-20 max-w-full sm:w-28 lg:w-[16rem]" viewBox="10 10 80 80" focusable="false">
-            <path
-              d="M83.3,45.5v-9.7c0-1.4,1.1-2.5,2.5-2.5h1.7c1.4,0,2.5-1.1,2.5-2.5v-3.6C90,17.9,82.6,10,73.4,10c-8.9,0-16.2,6.9-16.7,15.7 c0,0.6-0.3,1.2-0.7,1.7c-5.1,5.1-36.4,36.4-44.2,44.2c-1,1-1,2.6,0,3.5l1.2,1.2c1,1,2.6,1,3.5,0l5.6-5.6c0.5-0.5,1.1-0.7,1.8-0.7 h10.4c1.4,0,2.5,1.1,2.5,2.5v8.3c0,1.4-1.1,2.5-2.5,2.5H12.5c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h75 c1.4,0,2.5-1.1,2.5-2.5v-1.7c0-1.4-1.1-2.5-2.5-2.5H63c-0.9,0-1.8-0.5-2.2-1.4l-4.2-8.3C55.8,72,57,70,58.9,70h0 C72.4,70,83.3,59,83.3,45.5z M63.3,22.9c0-0.6,0.2-1.2,0.7-1.7c7.9-8.3,17.6-3.9,19.1,3.4c0.2,1.1-0.6,2.1-1.7,2.1 c-2.4,0-6.4,0-8.9,0c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h1.7c1.4,0,2.5,1.1,2.5,2.5v6.4c0,11.6-9.4,21.1-21.1,21.1h0 c-1.9,0-2.8-2.3-1.5-3.6c5.7-6,9.3-14.1,9.3-23L63.3,22.9z M33.7,59.1l18.7-18.7c1.6-1.6,4.3-0.5,4.3,1.8v0 c0,11.7-9.5,21.2-21.2,21.2h0C33.2,63.3,32.1,60.6,33.7,59.1z M50,83.3h-4.2c-1.4,0-2.5-1.1-2.5-2.5v-8.3c0-1.4,1.1-2.5,2.5-2.5h0 c0.9,0,1.8,0.5,2.2,1.4l4.2,8.3C53.1,81.4,51.9,83.3,50,83.3z"
-            ></path>
+            <path d="M83.3,45.5v-9.7c0-1.4,1.1-2.5,2.5-2.5h1.7c1.4,0,2.5-1.1,2.5-2.5v-3.6C90,17.9,82.6,10,73.4,10c-8.9,0-16.2,6.9-16.7,15.7 c0,0.6-0.3,1.2-0.7,1.7c-5.1,5.1-36.4,36.4-44.2,44.2c-1,1-1,2.6,0,3.5l1.2,1.2c1,1,2.6,1,3.5,0l5.6-5.6c0.5-0.5,1.1-0.7,1.8-0.7 h10.4c1.4,0,2.5,1.1,2.5,2.5v8.3c0,1.4-1.1,2.5-2.5,2.5H12.5c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h75 c1.4,0,2.5-1.1,2.5-2.5v-1.7c0-1.4-1.1-2.5-2.5-2.5H63c-0.9,0-1.8-0.5-2.2-1.4l-4.2-8.3C55.8,72,57,70,58.9,70h0 C72.4,70,83.3,59,83.3,45.5z M63.3,22.9c0-0.6,0.2-1.2,0.7-1.7c7.9-8.3,17.6-3.9,19.1,3.4c0.2,1.1-0.6,2.1-1.7,2.1 c-2.4,0-6.4,0-8.9,0c-1.4,0-2.5,1.1-2.5,2.5v1.7c0,1.4,1.1,2.5,2.5,2.5h1.7c1.4,0,2.5,1.1,2.5,2.5v6.4c0,11.6-9.4,21.1-21.1,21.1h0 c-1.9,0-2.8-2.3-1.5-3.6c5.7-6,9.3-14.1,9.3-23L63.3,22.9z M33.7,59.1l18.7-18.7c1.6-1.6,4.3-0.5,4.3,1.8v0 c0,11.7-9.5,21.2-21.2,21.2h0C33.2,63.3,32.1,60.6,33.7,59.1z M50,83.3h-4.2c-1.4,0-2.5-1.1-2.5-2.5v-8.3c0-1.4,1.1-2.5,2.5-2.5h0 c0.9,0,1.8,0.5,2.2,1.4l4.2,8.3C53.1,81.4,51.9,83.3,50,83.3z"></path>
           </svg>
         </div>
       </div>

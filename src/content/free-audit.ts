@@ -7,7 +7,7 @@ import type { FaqItem } from "@/lib/schema";
 export const auditMeta = {
   title: "Free website audit for Lethbridge businesses",
   description:
-    "Get a free, plain-language review of your website's speed, how it works on phones, your Google listing and whether AI search can find you.",
+    "Get a free, plain-language review of your website’s speed, how it works on phones, your Google listing and whether AI search can find you.",
 };
 
 export const auditHero = {
@@ -21,11 +21,16 @@ export const auditForm = {
   intro: "Three quick details. It takes under a minute.",
   submitLabel: "Request my free audit",
   successTitle: "Thanks, your audit request is in",
-  successBody: "I'll confirm I've got it by email",
-  privacyNote: "I only use your email to send your review and answer your questions. No mailing list, and I never share it.",
+  successBody: "I’ll confirm I’ve got it by email",
+  privacyNote:
+    "I only use your email to send your review and answer your questions. No mailing list, and I never share it.",
 };
 
-export type AuditCheck = { icon: "gauge" | "smartphone" | "map-pin" | "message-square-text"; title: string; body: string };
+export type AuditCheck = {
+  icon: "gauge" | "smartphone" | "map-pin" | "message-square-text";
+  title: string;
+  body: string;
+};
 
 export const auditChecks: { heading: string; lead: string; items: AuditCheck[] } = {
   heading: "What I look at",
@@ -49,7 +54,7 @@ export const auditChecks: { heading: string; lead: string; items: AuditCheck[] }
     {
       icon: "message-square-text",
       title: "AI search",
-      body: "Whether tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews know about your business and describe it correctly.",
+      body: "Whether tools like ChatGPT, Gemini, Perplexity and Google’s AI Overviews know about your business and describe it correctly.",
     },
   ],
 };
@@ -57,7 +62,7 @@ export const auditChecks: { heading: string; lead: string; items: AuditCheck[] }
 /** No website yet: nothing to audit, so they go to the contact form (Corbin, 2026-12-17). */
 export const auditNoSite = {
   heading: "No website yet?",
-  body: "Then there's nothing to audit yet. Tell me a little about your business instead, and I'll suggest where to start, usually a simple site and your Google listing.",
+  body: "Then there’s nothing to audit yet. Tell me a little about your business instead, and I’ll suggest where to start, usually a simple site and your Google listing.",
   formLine: "No website yet? ",
   link: { label: "Tell me about your business instead", href: "/contact?service=new-website" },
 };
@@ -84,7 +89,7 @@ export const auditFaq: FaqItem[] = [
   {
     question: "Is the website audit really free?",
     answer:
-      "Yes. There's no charge and no obligation. If you'd like help fixing anything I find, we can talk about it, but that's up to you.",
+      "Yes. There’s no charge and no obligation. If you’d like help fixing anything I find, we can talk about it, but that’s up to you.",
   },
   {
     question: "Do I need to give you any passwords or access?",
@@ -93,13 +98,13 @@ export const auditFaq: FaqItem[] = [
   },
   {
     question: "Will you add me to a mailing list?",
-    answer: "No. I use your email to send your review and reply to you. That's it.",
+    answer: "No. I use your email to send your review and reply to you. That’s it.",
   },
 ];
 
 export const auditClosing = {
   heading: "Rather talk to someone first?",
-  body: "Ask a question, or tell me about a project. I'm Corbin, based in Lethbridge, and I answer every message myself.",
+  body: "Ask a question, or tell me about a project. I’m Corbin, based in Lethbridge, and I answer every message myself.",
   linkLabel: "Ask a question first",
 };
 

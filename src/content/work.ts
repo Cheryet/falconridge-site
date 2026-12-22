@@ -32,10 +32,11 @@ export const workPage = {
   heroTitle: "Work",
   heroLead: "Real websites for local businesses, each with a short write-up.",
   gridTitle: "Projects",
-  moreNote: "Falcon Ridge Media is a young studio, so this list is short for now. New projects will be added here as they launch.",
+  moreNote:
+    "Falcon Ridge Media is a young studio, so this list is short for now. New projects will be added here as they launch.",
   cta: {
     title: "Want a site like this?",
-    lead: "Start with a free, plain-language review of your current website, or ask me a question. No obligation.",
+    lead: "Start with a free, plain-language review of your current website, or ask me a question.",
   },
 };
 
@@ -83,7 +84,7 @@ export const hansensCase = {
   challengeIntro:
     "Hansen’s has been family owned and operated since 1976. Three generations work in the business, and the second generation runs it. For a contractor like this, a website has to answer two questions quickly:",
   challengeQuestions: ["Does this company do the job I need?", "How do I reach them?"],
-  /** The original brief in Corbin's or Hansen's own words. Shown only once Corbin supplies it. */
+  /** The original brief in Corbin’s or Hansen’s own words. Shown only once Corbin supplies it. */
   brief: undefined as string | undefined,
   builtTitle: "What I built",
   builtLead:
@@ -102,17 +103,17 @@ export const hansensCase = {
     {
       icon: "history",
       title: "Three generations, one story",
-      body: "A heritage section with a timeline (1976, 1989, 2022): from Roger and Marlene Hansen's single backhoe to Devin running the business today.",
+      body: "A heritage section with a timeline (1976, 1989, 2022): from Roger and Marlene Hansen’s single backhoe to Devin running the business today.",
     },
     {
       icon: "images",
       title: "Their latest work",
-      body: "An Instagram section shows the company's recent posts, so the site keeps showing new jobs without anyone editing it.",
+      body: "An Instagram section shows the company’s recent posts, so the site keeps showing new jobs without anyone editing it.",
     },
     {
       icon: "share",
       title: "A quote request in one step",
-      body: "A short form asks for name, phone, email, the service needed and project details. Sending it opens the visitor's email app with everything filled in.",
+      body: "A short form asks for name, phone, email, the service needed and project details. Sending it opens the visitor’s email app with everything filled in.",
     },
     {
       icon: "smartphone",
@@ -130,7 +131,21 @@ export const hansensCase = {
   measuredLabel: "Measured results",
   results: undefined as string | undefined,
   testimonialTitle: "In their words",
-  testimonial: undefined as { quote: string; by: string } | undefined,
+  /**
+   * Draft written by Corbin’s request (2026-12-21); Hansen’s agreed to a testimonial. It renders only once Hansen’s have
+   * approved this exact wording: then set approved to true. If they change a word, change it here first.
+   * It claims nothing that isn’t in the case study (no results or numbers).
+   */
+  testimonialDraft: {
+    quote:
+      "Corbin made the whole thing easy. He took the time to learn how our business works, and now people can find us, see the work we do and call us straight from their phone.",
+    by: "Hansen’s Excavating",
+    approved: false,
+  },
+  get testimonial(): { quote: string; by: string } | undefined {
+    const t = this.testimonialDraft;
+    return t.approved ? { quote: t.quote, by: t.by } : undefined;
+  },
   liveTitle: "See the live site",
   cta: {
     title: "Run a trade in southern Alberta?",

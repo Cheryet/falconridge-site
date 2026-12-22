@@ -25,14 +25,16 @@ const crumbs: Crumb[] = [
         <FaqJumpLinks groups={faqGroups} />
       </div>
       <div class="col-span-12 grid gap-28 lg:col-span-8">
-        {faqGroups.map((group) => <FaqGroup group={group} />)}
+        {faqGroups.map((group) => (
+          <FaqGroup group={group} />
+        ))}
       </div>
     </div>
   </div>
 
   <CTABand
     title="Still have a question?"
-    lead="Ask me directly, or start with a free, plain-language review of your current website. No obligation."
+    lead="Ask me directly, or start with a free, plain-language review of your current website."
     primary={{ label: "Ask a question", href: "/contact" }}
     secondary={{ label: "Get a free website audit", href: "/free-audit" }}
   />

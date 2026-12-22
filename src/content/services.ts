@@ -16,7 +16,7 @@ export type ServiceContent = {
   metaDescription: string;
   /** Longer description for the Service JSON-LD node. */
   schemaDescription: string;
-  /** Hero lead: the service's one-line promise, twelve words or fewer. */
+  /** Hero lead: the service’s one-line promise, twelve words or fewer. */
   heroLead: string;
   problem: { title: string; lead: string; points: Point[] };
   /** Optional deep-dive section, shown after the problem (used by AI search visibility). */
@@ -36,8 +36,8 @@ export type ServiceContent = {
   related: string[];
   cta: { title: string; lead: string };
   /**
-   * The page's main and second action, in the hero and the closing panel. Defaults to the free audit and
-   * "Ask a question". Set it where an audit isn't the natural next step (Corbin, 2026-12-17).
+   * The page’s main and second action, in the hero and the closing panel. Defaults to the free audit and
+   * "Ask a question". Set it where an audit isn’t the natural next step (Corbin, 2026-12-17).
    */
   actions?: { primary: { label: string; href: string }; secondary: { label: string; href: string } };
 };
@@ -72,7 +72,7 @@ export const servicesOverview = {
   },
   notSure: {
     title: "Not sure what you need?",
-    body: "Start with the free audit: your site (or Google listing), phone layout, speed and AI visibility. You get a plain summary of what to do first, even if that is \"nothing yet\".",
+    body: 'Start with the free audit: your site (or Google listing), phone layout, speed and AI visibility. You get a plain summary of what to do first, even if that is "nothing yet".',
   },
   cta: {
     title: "See where your business stands online",
@@ -87,8 +87,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Fast, mobile-first websites for Lethbridge and southern Alberta businesses. Clear pages, easy contact, built to be found on Google and in AI search.",
     schemaDescription:
       "Custom website design and build for small local businesses in Lethbridge and southern Alberta: mobile-first, fast-loading pages with clear calls to action, on-page SEO basics, structured data and a contact form. Every site is custom-coded.",
-    heroLead:
-      "A fast website, built for phones and designed to make calling you easy.",
+    heroLead: "A fast website, built for phones and designed to make calling you easy.",
     problem: {
       title: "What a new website fixes",
       lead: "People check you online before they call. If your site fails them on a phone, they call the next name.",
@@ -108,12 +107,12 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "Every website project includes all of this. Page count depends on your business.",
       items: [
         { title: "Discovery call", body: "Your work, customers and goals" },
         { title: "Page plan and content help", body: "A page map, and help with the words" },
-        { title: "Custom-coded build", body: "Template-based design on Starter, fully custom on Business" },
+        { title: "Hand-built site", body: "A proven layout on Starter, designed from scratch on Business" },
         { title: "Mobile-first build", body: "Phones first, then tablets and desktops" },
         { title: "Fast loading", body: "Opens quickly, even on a weak signal" },
         { title: "Clear calls to action", body: "Tap-to-call, a form or a booking link" },
@@ -137,7 +136,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Small local businesses that want a site that does a job.",
       goodFit: [
         "Trades and contractors who get most work by phone",
@@ -187,21 +186,20 @@ export const serviceContent: Record<string, ServiceContent> = {
   "website-redesign": {
     metaTitle: "Website redesign in Lethbridge | Falcon Ridge Media",
     metaDescription:
-      "Redesign an old, slow or hard-to-update website. I keep what works, fix what doesn't and protect your Google visibility during the move.",
+      "Redesign an old, slow or hard-to-update website. I keep what works, fix what doesn’t and protect your Google visibility during the move.",
     schemaDescription:
       "Website redesign for small businesses in Lethbridge and southern Alberta: a review of the current site, a new mobile-first design and build, content moved and improved, and redirects set up so existing search visibility is protected.",
-    heroLead:
-      "Rebuild your slow, dated site and keep what already brings customers.",
+    heroLead: "Rebuild your slow, dated site and keep what already brings customers.",
     problem: {
-      title: "Signs it's time for a redesign",
+      title: "Signs it’s time for a redesign",
       lead: "Worth it when your site costs you customers or time, rarely for looks alone.",
       points: [
         {
-          title: "It's hard to use on a phone",
+          title: "It’s hard to use on a phone",
           body: "Tiny text, crowded buttons, pinch and zoom. Phone visitors give up quickly.",
         },
         {
-          title: "It's slow or breaks",
+          title: "It’s slow or breaks",
           body: "Old themes and plugins slow it down. Slow pages lose visitors and Google ground.",
         },
         {
@@ -211,7 +209,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "Everything in a new website, plus the steps that make the move safe.",
       items: [
         { title: "Review of your current site", body: "Speed, phone layout, pages Google sends visitors to" },
@@ -239,7 +237,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "You have a website, but it is not pulling its weight.",
       goodFit: [
         "Sites built years ago that look broken on phones",
@@ -259,9 +257,9 @@ export const serviceContent: Record<string, ServiceContent> = {
           "Rankings can dip during any move, which is why I plan redirects for every old page address and keep content that already performs. That protects most of what you have built up. No one can guarantee rankings, but a careful move avoids the common mistakes.",
       },
       {
-        question: "Can you redesign a site you didn't build?",
+        question: "Can you redesign a site you didn’t build?",
         answer:
-          "Yes. Most redesigns start from someone else's site. I need access to your domain settings, and to the old site if possible. If logins are lost, I help you recover them.",
+          "Yes. Most redesigns start from someone else’s site. I need access to your domain settings, and to the old site if possible. If logins are lost, I help you recover them.",
       },
       {
         question: "Do I have to move away from WordPress?",
@@ -281,7 +279,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: ["web-design", "hosting-maintenance", "local-seo"],
     cta: {
       title: "Find out what your site needs",
-      lead: "My free audit looks at your site's speed, phone layout, Google listing and AI visibility, and tells you whether a redesign is worth it.",
+      lead: "My free audit looks at your site’s speed, phone layout, Google listing and AI visibility, and tells you whether a redesign is worth it.",
     },
   },
 
@@ -291,15 +289,14 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Hosting, updates, backups and small edits for your website, looked after by a real person in Lethbridge. You get on with running your business.",
     schemaDescription:
       "Website hosting and monthly care plans for small businesses in Lethbridge and southern Alberta: fast hosting, security updates, backups, uptime monitoring, small content edits and a monthly check-in.",
-    heroLead:
-      "Hosting, updates, backups and small changes, handled by someone local.",
+    heroLead: "Hosting, updates, backups and small changes, handled by someone local.",
     problem: {
       title: "Why websites need looking after",
       lead: "A site is not finished at launch. Small problems grow if nobody watches.",
       points: [
         {
           title: "Out-of-date details",
-          body: "An old phone number or last year's menu costs you customers and trust.",
+          body: "An old phone number or last year’s menu costs you customers and trust.",
         },
         {
           title: "Security and breakages",
@@ -312,7 +309,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "The routine work that keeps a site healthy. Edit time depends on the plan.",
       items: [
         { title: "Fast, secure hosting", body: "With HTTPS, the browser padlock" },
@@ -337,7 +334,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Owners who want the site to just work, without becoming a web person.",
       goodFit: [
         "Clients whose new site or redesign I just launched",
@@ -352,7 +349,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     },
     faqs: [
       {
-        question: "Can you host a website you didn't build?",
+        question: "Can you host a website you didn’t build?",
         answer:
           "Often, yes. I look at how it is built first. Some sites are easy to move; others are better left where they are, with me handling updates and edits.",
       },
@@ -393,8 +390,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Set up, verify and optimise your Google Business Profile so you show up on Google Maps and local searches in Lethbridge and southern Alberta.",
     schemaDescription:
       "Google Business Profile setup and optimisation for businesses in Lethbridge and southern Alberta: claiming and verification help, complete business details, categories, services, photos, a review routine and ongoing updates.",
-    heroLead:
-      "Your Google listing set up properly, so people choose you.",
+    heroLead: "Your Google listing set up properly, so people choose you.",
     problem: {
       title: "Why your Google listing matters",
       lead: "Local searches often show a map of three businesses before any website. Your profile decides if you are one.",
@@ -414,7 +410,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "A complete, accurate listing that matches your website exactly.",
       items: [
         { title: "Claim or create your profile", body: "Found and claimed, or made new" },
@@ -431,7 +427,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     },
     process: {
       title: "How it works",
-      lead: "Most of it happens in the first weeks, depending on Google's verification.",
+      lead: "Most of it happens in the first weeks, depending on Google’s verification.",
       steps: [
         { title: "Check what exists", body: "What Google and Maps show today, right or wrong." },
         { title: "Claim and verify", body: "You stay the owner. I’m added as a manager." },
@@ -441,7 +437,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Any business serving a local area, at your place or theirs.",
       goodFit: [
         "Trades and contractors who travel to customers",
@@ -467,17 +463,16 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         question: "Will I still own my profile?",
-        answer:
-          "Yes. You stay the primary owner. I’m added as a manager, and you can remove me at any time.",
+        answer: "Yes. You stay the primary owner. I’m added as a manager, and you can remove me at any time.",
       },
       {
         question: "Can you get us more reviews?",
         answer:
-          "I give you an easy routine for asking real customers for reviews. I don’t write reviews or offer rewards for them, because that breaks Google's rules and can get reviews removed.",
+          "I give you an easy routine for asking real customers for reviews. I don’t write reviews or offer rewards for them, because that breaks Google’s rules and can get reviews removed.",
       },
     ],
     pricing: {
-      title: "How it's priced",
+      title: "How it’s priced",
       body: "Profile setup comes with every website package and with the Care and Grow plans, and ongoing upkeep is part of the Grow plan. The pricing page shows what is included where.",
     },
     related: ["local-seo", "ai-search-visibility", "web-design"],
@@ -493,8 +488,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Local SEO for Lethbridge and southern Alberta businesses: clear service pages, consistent listings and Google signals that help nearby customers find you.",
     schemaDescription:
       "Local search engine optimisation for small businesses in Lethbridge and southern Alberta: technical and on-page fixes, location and service pages, consistent business listings, Google Business Profile work and monthly reporting.",
-    heroLead:
-      "Search engine optimisation that gets you found by customers nearby.",
+    heroLead: "Search engine optimisation that gets you found by customers nearby.",
     problem: {
       title: "What local SEO solves",
       lead: "Being on Google is not being found. Local SEO closes that gap.",
@@ -504,17 +498,17 @@ export const serviceContent: Record<string, ServiceContent> = {
           body: "People who know you find you. People searching your service find competitors.",
         },
         {
-          title: "Your details don't match",
+          title: "Your details don’t match",
           body: "Different numbers, addresses or spellings make Google unsure who you are.",
         },
         {
-          title: "Your site doesn't say enough",
+          title: "Your site doesn’t say enough",
           body: "One page listing everything gives Google little. Pages per service and area help.",
         },
       ],
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "The practical work that matters most for a small local business.",
       items: [
         { title: "Local SEO audit", body: "Where you show up today, in plain words" },
@@ -541,7 +535,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Your customers are nearby and search before they buy.",
       goodFit: [
         "Trades and home services covering Lethbridge and nearby towns",
@@ -549,10 +543,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Businesses entering a new town or adding a service",
         "Owners who want steady improvement without paying for ads",
       ],
-      notFit: [
-        "Businesses that need results next week (ads are faster)",
-        "National or online-only businesses",
-      ],
+      notFit: ["Businesses that need results next week (ads are faster)", "National or online-only businesses"],
     },
     faqs: [
       {
@@ -593,11 +584,10 @@ export const serviceContent: Record<string, ServiceContent> = {
       "Help ChatGPT, Gemini, Perplexity and Google AI Overviews understand and mention your business. Honest, practical AI search work for southern Alberta.",
     schemaDescription:
       "AI search visibility for local businesses in Lethbridge and southern Alberta: consistent business details across the web, Google Business Profile work, review routines, structured data, llms.txt, AI-crawler access, quotable page content and local citations, with regular checks of what AI assistants say.",
-    heroLead:
-      "Help ChatGPT, Gemini, Perplexity and Google’s AI describe you accurately.",
+    heroLead: "Help ChatGPT, Gemini, Perplexity and Google’s AI describe you accurately.",
     problem: {
       title: "Why AI search matters locally",
-      lead: "Ask an assistant \"who's a good electrician in Lethbridge?\" and it names a few. Thin or messy information leaves you out.",
+      lead: 'Ask an assistant "who’s a good electrician in Lethbridge?" and it names a few. Thin or messy information leaves you out.',
       points: [
         {
           title: "AI gives a few names, not a page of results",
@@ -608,7 +598,7 @@ export const serviceContent: Record<string, ServiceContent> = {
           body: "They repeat old hours, wrong services or an old phone number found online.",
         },
         {
-          title: "Most small businesses haven't started",
+          title: "Most small businesses haven’t started",
           body: "It is new for everyone. The basics are good local SEO, done carefully.",
         },
       ],
@@ -623,11 +613,11 @@ export const serviceContent: Record<string, ServiceContent> = {
         },
         {
           title: "A complete Google Business Profile",
-          body: "Google's AI Overviews and Gemini draw on Google's own business data. Your categories, services, hours, service area and photos feed directly into how they describe you. Bing Places and Apple Business Connect play a similar role for other tools.",
+          body: "Google’s AI Overviews and Gemini draw on Google’s own business data. Your categories, services, hours, service area and photos feed directly into how they describe you. Bing Places and Apple Business Connect play a similar role for other tools.",
         },
         {
           title: "Reviews, and what they say",
-          body: "Assistants often summarise reviews: how many, how recent and what people mention. A review that says \"fixed our furnace in Coaldale the same day\" tells an AI what you do and where, better than five stars alone.",
+          body: 'Assistants often summarise reviews: how many, how recent and what people mention. A review that says "fixed our furnace in Coaldale the same day" tells an AI what you do and where, better than five stars alone.',
         },
         {
           title: "Clear structured data",
@@ -639,7 +629,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         },
         {
           title: "Quotable, direct answers on your pages",
-          body: "AI tools lift sentences that answer a question directly. \"We repair furnaces and boilers in Lethbridge, Coaldale and Taber\" is quotable. \"Your comfort is our passion\" is not. Plain facts about services, area and process near the top of each page help.",
+          body: 'AI tools lift sentences that answer a question directly. "We repair furnaces and boilers in Lethbridge, Coaldale and Taber" is quotable. "Your comfort is our passion" is not. Plain facts about services, area and process near the top of each page help.',
         },
         {
           title: "Mentions on trusted local sources",
@@ -689,7 +679,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Ready for how people now search, without the hype.",
       goodFit: [
         "Businesses doing well on Google that want AI search too",
@@ -721,7 +711,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Which AI tools does this cover?",
         answer:
-          "The work helps any tool that reads the web, including ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot and Google's AI Overviews. I check the main ones directly in my reports.",
+          "The work helps any tool that reads the web, including ChatGPT, Gemini, Perplexity, Claude, Microsoft Copilot and Google’s AI Overviews. I check the main ones directly in my reports.",
       },
       {
         question: "Does your own website do this?",
@@ -803,7 +793,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
     },
     included: {
-      title: "What's included",
+      title: "What’s included",
       lead: "Each automation is built around how you already work, on tools you already use.",
       items: [
         { title: "A look at your week", body: "Where the repeat tasks are, and which to start with" },
@@ -829,7 +819,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
     },
     audience: {
-      title: "Who it's for",
+      title: "Who it’s for",
       lead: "Owners who spend their evenings on the inbox and the paperwork.",
       goodFit: [
         "Trades and contractors who get quote requests by email or web form",
@@ -880,9 +870,9 @@ export const serviceContent: Record<string, ServiceContent> = {
           "It keeps running as it is, but nobody watches it or fixes it if a step fails. Automations run on my accounts while I look after them, and I move them to your own accounts on request.",
       },
       {
-        question: "Are review requests and reminders allowed under Canada's anti-spam law?",
+        question: "Are review requests and reminders allowed under Canada’s anti-spam law?",
         answer:
-          "They can be. I set them up with consent wording and an unsubscribe line, as Canada's Anti-Spam Legislation (CASL) expects for messages to customers.",
+          "They can be. I set them up with consent wording and an unsubscribe line, as Canada’s Anti-Spam Legislation (CASL) expects for messages to customers.",
       },
       {
         question: "Is my customers' information safe?",

@@ -10,20 +10,18 @@ const { parts } = Astro.props;
 ---
 
 <p class="max-w-[62ch]">
-  {
-    parts.map((p) =>
-      typeof p === "string" ? (
-        p
-      ) : isLinkPart(p) ? (
-        <a href={p.href} class="font-semibold text-link underline underline-offset-4 hover:no-underline">
-          {p.label}
-        </a>
-      ) : isTbdPart(p) ? (
-        <span class="whitespace-normal">
-          {p.lead && <span class="text-ink">{p.lead} </span>}
-          <Tbd>{p.tbd}</Tbd>
-        </span>
-      ) : null,
-    )
-  }
+  {parts.map((p) =>
+    typeof p === "string" ? (
+      p
+    ) : isLinkPart(p) ? (
+      <a href={p.href} class="font-semibold text-link underline underline-offset-4 hover:no-underline">
+        {p.label}
+      </a>
+    ) : isTbdPart(p) ? (
+      <span class="whitespace-normal">
+        {p.lead && <span class="text-ink">{p.lead} </span>}
+        <Tbd>{p.tbd}</Tbd>
+      </span>
+    ) : null,
+  )}
 </p>

@@ -19,47 +19,62 @@ const { title, lead, points, caveat, class: className } = Astro.props;
 <section class:list={["section-l", className]} aria-labelledby="signals-title">
   <div class="container-page">
     <div class="grid-12 items-end gap-y-6" data-reveal>
-      <h2 id="signals-title" class="col-span-12 max-w-[13ch] lg:col-span-6">{title}</h2>
+      <h2 id="signals-title" class="col-span-12 max-w-[13ch] lg:col-span-6">
+        {title}
+      </h2>
       {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
     </div>
 
     <ol class="mt-8 border-t border-ink [counter-reset:signal] lg:mt-10">
-      {
-        points.map((p) => (
-          <li class="[counter-increment:signal]">
-            <details class="group border-b border-rule">
-              <summary class="grid-12 min-h-[4rem] cursor-pointer list-none items-center py-3 [&::-webkit-details-marker]:hidden">
-                <span
-                  class="col-span-2 font-display text-[2rem] leading-none font-bold text-ink-3 tabular-nums before:content-[counter(signal)] sm:col-span-1"
-                  aria-hidden="true"
-                />
-                <h3 class="col-span-8 text-lg sm:col-span-10 lg:col-span-9">{p.title}</h3>
-                <span
-                  class="col-span-2 grid size-8 place-items-center justify-self-end rounded-full border border-rule text-ink-2 transition-transform duration-200 group-open:rotate-45 sm:col-span-1 lg:col-span-2"
-                  aria-hidden="true"
+      {points.map((p) => (
+        <li class="[counter-increment:signal]">
+          <details class="group border-b border-rule">
+            <summary class="grid-12 min-h-[4rem] cursor-pointer list-none items-center py-3 [&::-webkit-details-marker]:hidden">
+              <span
+                class="col-span-2 font-display text-[2rem] leading-none font-bold text-ink-3 tabular-nums before:content-[counter(signal)] sm:col-span-1"
+                aria-hidden="true"
+              />
+              <h3 class="col-span-8 text-lg sm:col-span-10 lg:col-span-9">{p.title}</h3>
+              <span
+                class="col-span-2 grid size-8 place-items-center justify-self-end rounded-full border border-rule text-ink-2 transition-transform duration-200 group-open:rotate-45 sm:col-span-1 lg:col-span-2"
+                aria-hidden="true"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
                 >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-                    <path d="M6 1v10M1 6h10" />
-                  </svg>
-                </span>
-              </summary>
-              <div class="grid-12 pb-8">
-                <p class="col-span-12 max-w-[62ch] text-[1.0625rem] leading-7 text-ink-2 sm:col-span-11 sm:col-start-2">{p.body}</p>
-              </div>
-            </details>
-          </li>
-        ))
-      }
+                  <path d="M6 1v10M1 6h10" />
+                </svg>
+              </span>
+            </summary>
+            <div class="grid-12 pb-8">
+              <p class="col-span-12 max-w-[62ch] text-[1.0625rem] leading-7 text-ink-2 sm:col-span-11 sm:col-start-2">
+                {p.body}
+              </p>
+            </div>
+          </details>
+        </li>
+      ))}
     </ol>
 
     <!-- The caveat is secondary detail: collapsed, but in the HTML for search engines and AI tools. -->
     <details class="caveat group mt-10 border-y border-ink lg:mt-12">
       <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
         <h3 class="text-lg">{caveat.title}</h3>
-        <span class="text-sm font-semibold text-ink-2"><span class="group-open:hidden">Read more</span><span class="hidden group-open:inline">Show less</span></span>
+        <span class="text-sm font-semibold text-ink-2">
+          <span class="group-open:hidden">Read more</span>
+          <span class="hidden group-open:inline">Show less</span>
+        </span>
       </summary>
       <div class="grid max-w-[62ch] gap-4 pb-6">
-        {caveat.body.map((para) => <p class="text-base leading-7 text-ink-2">{para}</p>)}
+        {caveat.body.map((para) => (
+          <p class="text-base leading-7 text-ink-2">{para}</p>
+        ))}
       </div>
     </details>
   </div>

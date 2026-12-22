@@ -22,11 +22,17 @@ const crumbs: Crumb[] = [
   <section class="section-l" aria-labelledby="projects-heading">
     <div class="container-page">
       <div class="grid-12 items-end gap-y-5 pb-12 lg:pb-16">
-        <h2 id="projects-heading" class="col-span-12 lg:col-span-5">{workPage.gridTitle}</h2>
-        <p class="col-span-12 max-w-[48ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-6 lg:col-start-7">{workPage.moreNote}</p>
+        <h2 id="projects-heading" class="col-span-12 lg:col-span-5">
+          {workPage.gridTitle}
+        </h2>
+        <p class="col-span-12 max-w-[48ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-6 lg:col-start-7">
+          {workPage.moreNote}
+        </p>
       </div>
       <div class="flex flex-col gap-24">
-        {caseStudies.map((s) => <CaseStudyCard study={s} headingLevel="h3" />)}
+        {caseStudies.map((s) => (
+          <CaseStudyCard study={s} headingLevel="h3" />
+        ))}
       </div>
     </div>
   </section>

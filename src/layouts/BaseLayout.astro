@@ -40,8 +40,12 @@ const ogSlug = cleanPath === "/" ? "home" : cleanPath.slice(1).replace(/\//g, "-
 const ogImage = ogImageProp ?? (existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : "/og/default.png");
 const ogUrl = new URL(ogImage, site.url).href;
 // The share image's description, from the heading scripts/og.mjs drew on it.
-const ogHeading = ogImageProp ? undefined : (ogAlt as Record<string, string>)[existsSync(`public/og/${ogSlug}.png`) ? ogSlug : "default"];
-const ogImageAlt = ogHeading ? `The Falcon Ridge Media logo above the words “${ogHeading}”` : `The Falcon Ridge Media logo`;
+const ogHeading = ogImageProp
+  ? undefined
+  : (ogAlt as Record<string, string>)[existsSync(`public/og/${ogSlug}.png`) ? ogSlug : "default"];
+const ogImageAlt = ogHeading
+  ? `The Falcon Ridge Media logo above the words “${ogHeading}”`
+  : `The Falcon Ridge Media logo`;
 const graph = [organization(), ...(breadcrumbs ? [breadcrumbsSchema(breadcrumbs)] : []), ...schema];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 ---
@@ -53,7 +57,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="preload" href={jakartaWoff2} as="font" type="font/woff2" crossorigin />
@@ -63,7 +67,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#222831" />
+    <meta name="theme-color" content="#15284b" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -91,8 +95,9 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <a
       href="#main"
       class="sr-only z-50 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >Skip to content</a
     >
+      Skip to content
+    </a>
     <Header />
     <main id="main" class="flex-1" tabindex="-1">
       <slot />

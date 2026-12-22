@@ -21,7 +21,9 @@ import { meta, faq, cta } from "@/content/home";
   <MeetCorbin />
   <HowItWorks />
   <FAQ items={faq.items} title={faq.title}>
-    <ButtonLink slot="aside" href={faq.linkHref} variant="outline">{faq.linkLabel}</ButtonLink>
+    <ButtonLink slot="aside" href={faq.linkHref} variant="outline">
+      {faq.linkLabel}
+    </ButtonLink>
   </FAQ>
   <CTABand title={cta.title} lead={null} call />
 </BaseLayout>

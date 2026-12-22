@@ -5,6 +5,7 @@
  * four columns and the two columns share the other eight, so it never repeats its neighbour's skeleton. Zero JS.
  */
 import { Check, Minus } from "lucide-react";
+import MobileCollapse from "@/components/MobileCollapse.astro";
 
 interface Props {
   title: string;
@@ -21,36 +22,37 @@ const side = variant === "side";
 <section class:list={["section", className]} aria-labelledby="audience-title">
   <div class:list={["container-page", side && "grid-12 gap-y-12"]}>
     <div class:list={side ? "col-span-12 lg:col-span-4" : "grid-12 items-end gap-y-6"}>
-      <h2 id="audience-title" class:list={["max-w-[10ch]", !side && "col-span-12 lg:col-span-6"]}>{title}</h2>
-      {lead && <p class:list={["lead text-ink-2", side ? "mt-6" : "col-span-12 lg:col-span-5 lg:col-start-8"]}>{lead}</p>}
+      <h2 id="audience-title" class:list={["max-w-[10ch]", !side && "col-span-12 lg:col-span-6"]}>
+        {title}
+      </h2>
+      {lead && (
+        <p class:list={["lead text-ink-2", side ? "mt-6" : "col-span-12 lg:col-span-5 lg:col-start-8"]}>{lead}</p>
+      )}
     </div>
     <div class:list={["grid gap-x-8 gap-y-8 md:grid-cols-2", side ? "col-span-12 lg:col-span-8" : "mt-8 lg:mt-10"]}>
       <div>
         <h3 class="text-lg">A good fit for</h3>
         <ul class="mt-3 border-t border-ink" role="list">
-          {
-            goodFit.map((g) => (
-              <li class="flex gap-3 border-b border-rule py-2.5 text-base leading-6">
-                <Check className="mt-1 size-4 shrink-0 text-ink-2" strokeWidth={2} aria-hidden="true" />
-                <span>{g}</span>
-              </li>
-            ))
-          }
+          {goodFit.map((g) => (
+            <li class="flex gap-3 border-b border-rule py-2.5 text-base leading-6">
+              <Check className="mt-1 size-4 shrink-0 text-ink-2" strokeWidth={2} aria-hidden="true" />
+              <span>{g}</span>
+            </li>
+          ))}
         </ul>
       </div>
-      <div>
-        <h3 class="text-lg">Probably not the right fit</h3>
+      <!-- On phones the not-a-fit list folds behind a row with the same words (launch audit F4); its h3 stays for screen readers. -->
+      <MobileCollapse label="Probably not the right fit">
+        <h3 class="text-lg max-lg:sr-only">Probably not the right fit</h3>
         <ul class="mt-3 border-t border-ink" role="list">
-          {
-            notFit.map((n) => (
-              <li class="flex gap-3 border-b border-rule py-2.5 text-base leading-6 text-ink-2">
-                <Minus className="mt-1 size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span>{n}</span>
-              </li>
-            ))
-          }
+          {notFit.map((n) => (
+            <li class="flex gap-3 border-b border-rule py-2.5 text-base leading-6 text-ink-2">
+              <Minus className="mt-1 size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{n}</span>
+            </li>
+          ))}
         </ul>
-      </div>
+      </MobileCollapse>
     </div>
   </div>
 </section>

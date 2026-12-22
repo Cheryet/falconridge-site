@@ -13,7 +13,9 @@
     if (!el || !act || !act.from) return;
     var from = new URL(act.from.url).pathname.replace(/\/$/, "") || "/";
     var here = location.pathname.replace(/\/$/, "") || "/";
-    var pair = (from === "/" && here.indexOf("/work/hansens-excavating") === 0) || (here === "/" && from.indexOf("/work/hansens-excavating") === 0);
+    var pair =
+      (from === "/" && here.indexOf("/work/hansens-excavating") === 0) ||
+      (here === "/" && from.indexOf("/work/hansens-excavating") === 0);
     var r = el.getBoundingClientRect();
     if (!pair || r.bottom <= 0 || r.top >= innerHeight) {
       el.style.viewTransitionName = "none";

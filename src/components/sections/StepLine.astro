@@ -16,19 +16,17 @@ const cols = steps.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
 ---
 
 <ol class:list={["grid", cols, className]}>
-  {
-    steps.map((step, i) => (
-      <li class="relative border-l border-ink pb-10 pl-8 last:pb-0 lg:border-t lg:border-l-0 lg:pt-8 lg:pr-8 lg:pb-0 lg:pl-0">
-        <span
-          class:list={[
-            "absolute top-1.5 -left-1 size-2.5 rounded-full lg:-top-1 lg:left-0",
-            i === 0 ? "bg-primary" : "bg-ridge-mid",
-          ]}
-          aria-hidden="true"
-        />
-        <h3 class="text-xl">{step.title}</h3>
-        <p class="mt-2 max-w-[24rem] text-base leading-6 text-ink-2">{step.body}</p>
-      </li>
-    ))
-  }
+  {steps.map((step, i) => (
+    <li class="relative border-l border-ink pb-10 pl-8 last:pb-0 lg:border-t lg:border-l-0 lg:pt-8 lg:pr-8 lg:pb-0 lg:pl-0">
+      <span
+        class:list={[
+          "absolute top-1.5 -left-1 size-2.5 rounded-full lg:-top-1 lg:left-0",
+          i === 0 ? "bg-primary" : "bg-ridge-mid",
+        ]}
+        aria-hidden="true"
+      />
+      <h3 class="text-xl">{step.title}</h3>
+      <p class="mt-2 max-w-[24rem] text-base leading-6 text-ink-2">{step.body}</p>
+    </li>
+  ))}
 </ol>

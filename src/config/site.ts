@@ -15,7 +15,7 @@ export const site = {
   url: "https://falconridgemedia.ca",
   tagline: "Websites for local businesses in Lethbridge and southern Alberta.",
   description:
-    "Falcon Ridge Media is a one-person web studio in Lethbridge, Alberta. I design, build and look after websites for local businesses, and help them get found on Google and in AI search.",
+    "Falcon Ridge Media is a one-person web studio in Lethbridge, Alberta. Corbin designs, builds and looks after websites for local businesses, and helps them get found on Google and in AI search.",
   owner: "Corbin",
   locale: "en-CA",
 
@@ -101,7 +101,8 @@ export const services: Service[] = [
     href: "/services/website-redesign",
     title: "Website redesign",
     shortTitle: "Website redesign",
-    summary: "Turn an old, slow or hard-to-update site into one that works on phones and makes it easy to get in touch.",
+    summary:
+      "Turn an old, slow or hard-to-update site into one that works on phones and makes it easy to get in touch.",
     group: "build",
     icon: "refresh-cw",
   },
@@ -110,7 +111,8 @@ export const services: Service[] = [
     href: "/services/hosting-maintenance",
     title: "Hosting and care plans",
     shortTitle: "Hosting and care",
-    summary: "Fast hosting, updates, backups and small edits, so your site keeps working without you thinking about it.",
+    summary:
+      "Fast hosting, updates, backups and small edits, so your site keeps working without you thinking about it.",
     group: "build",
     icon: "shield-check",
   },
@@ -137,7 +139,8 @@ export const services: Service[] = [
     href: "/services/ai-search-visibility",
     title: "AI search visibility",
     shortTitle: "AI search visibility",
-    summary: "Make your business easier for ChatGPT, Gemini, Perplexity and Google's AI Overviews to find and describe.",
+    summary:
+      "Make your business easier for ChatGPT, Gemini, Perplexity and Google’s AI Overviews to find and describe.",
     group: "grow",
     icon: "sparkles",
   },
@@ -146,14 +149,18 @@ export const services: Service[] = [
     href: "/services/business-automations",
     title: "Business automations",
     shortTitle: "Business automations",
-    summary: "Sort enquiries, draft replies for you to approve and send follow-ups, so routine office work takes less of your week.",
+    summary:
+      "Sort enquiries, draft replies for you to approve and send follow-ups, so routine office work takes less of your week.",
     group: "grow",
     icon: "workflow",
   },
 ];
 
 export const serviceGroups: Record<ServiceGroup, { title: string; blurb: string }> = {
-  build: { title: "Build and care", blurb: "A new website or a better version of the one you have, kept fast, safe and up to date." },
+  build: {
+    title: "Build and care",
+    blurb: "A new website or a better version of the one you have, kept fast, safe and up to date.",
+  },
   grow: { title: "Grow and save time", blurb: "Get found by more local customers, and hand off routine office work." },
 };
 
@@ -172,7 +179,7 @@ export const footerLinks = {
   ],
 };
 
-/** The one real past project. Spelling confirmed by Corbin: Hansen's. */
+/** The one real past project. Spelling confirmed by Corbin: Hansen’s. */
 export const hansens = {
   name: "Hansen’s Excavating",
   href: "/work/hansens-excavating",

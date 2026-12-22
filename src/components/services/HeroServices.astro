@@ -20,20 +20,18 @@ const count = services.length;
           <span class="text-sm text-ink-2">{site.name}</span>
         </p>
         <ol class="rows" role="list">
-          {
-            services.map((s, i) => (
-              <li class="row">
-                <span class="num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span class="icon">
-                  <ServiceIcon name={s.icon} class="size-4.5" />
-                </span>
-                <span class="title">{s.shortTitle}</span>
-                <span class="group">{serviceGroups[s.group].title}</span>
-              </li>
-            ))
-          }
+          {services.map((s, i) => (
+            <li class="row">
+              <span class="num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="icon">
+                <ServiceIcon name={s.icon} class="size-4.5" />
+              </span>
+              <span class="title">{s.shortTitle}</span>
+              <span class="group">{serviceGroups[s.group].title}</span>
+            </li>
+          ))}
         </ol>
       </div>
 
@@ -46,7 +44,9 @@ const count = services.length;
       </p>
     </div>
   </div>
-  <figcaption class="caption mt-8 text-sm text-ink-2">Everything I do for local businesses, from Lethbridge.</figcaption>
+  <figcaption class="caption mt-8 text-sm text-ink-2">
+    Everything I do for local businesses, from Lethbridge.
+  </figcaption>
 </figure>
 
 <style>

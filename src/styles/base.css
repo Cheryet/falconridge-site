@@ -1,35 +1,178 @@
 /* Hallmark base rules (from the scaffold), on the Navy and Gold tokens. Imported into the base layer. */
-*, *::before, *::after { box-sizing: border-box; border-color: var(--color-rule); }
-html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-ink-3) var(--color-paper); scroll-padding-top: var(--space-3xl); color-scheme: light; }
-body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--color-signal); }
-::selection { background: color-mix(in oklab, var(--color-signal) 22%, transparent); color: var(--color-ink); }
-:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--color-rule);
+}
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scrollbar-color: var(--color-ink-3) var(--color-paper);
+  scroll-padding-top: var(--space-3xl);
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-signal);
+}
+::selection {
+  background: color-mix(in oklab, var(--color-signal) 22%, transparent);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 /* Press: buttons move 1px (ui/button.tsx); other links and summaries dim, eased on --dur-micro rather than snapping. */
-:is(a, summary):not([data-slot="button"]):active { opacity: 0.85; }
-button:disabled, input:disabled, select:disabled, textarea:disabled, [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; transition-property: color, text-decoration-color, opacity; transition-duration: var(--dur-short), var(--dur-short), var(--dur-micro); transition-timing-function: var(--ease-out); }
-summary { transition: opacity var(--dur-micro) var(--ease-out); }
-h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: inherit; }
-h1 { max-width: 20ch; font-size: var(--text-display); }
-h2 { max-width: 30ch; font-size: var(--text-section); }
+:is(a, summary):not([data-slot="button"]):active {
+  opacity: 0.85;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition-property: color, text-decoration-color, opacity;
+  transition-duration: var(--dur-short), var(--dur-short), var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+}
+summary {
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  color: inherit;
+}
+h1 {
+  max-width: 20ch;
+  font-size: var(--text-display);
+}
+h2 {
+  max-width: 30ch;
+  font-size: var(--text-section);
+}
 /* Supporting sections (FAQ blocks, related services, payment terms): a step below the key H2s. */
-h2.h2-s, .h2-s { font-size: var(--text-section-s); }
-h3 { max-width: 40ch; font-size: var(--text-title); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
-h4 { font-size: var(--text-lg); font-weight: 600; letter-spacing: 0; line-height: 1.3; }
-.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
-p { margin: 0; text-wrap: pretty; }
-p:not([class]) { max-width: 65ch; }
-img, video { max-width: 100%; height: auto; display: block; }
-svg { display: block; }
-[hidden] { display: none !important; }
-button, input, select, textarea { font: inherit; }
-.num, .figure, td.num { font-variant-numeric: tabular-nums; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-[data-slot][data-kind] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3)); }
+h2.h2-s,
+.h2-s {
+  font-size: var(--text-section-s);
+}
+h3 {
+  max-width: 40ch;
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  max-width: 52ch;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+p:not([class]) {
+  max-width: 65ch;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+svg {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+.num,
+.figure,
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-slot][data-kind] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3));
+}
 /* A <picture> (the Photo component) lays out as if its <img> were the slot's direct child. */
-[data-slot][data-kind] > picture { display: contents; }
-[data-slot][data-kind] > img, [data-slot][data-kind] > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
-[data-slot][data-kind]:has(> img, > picture) > :not(img):not(picture):not([data-keep]) { display: none !important; }
-[data-slot][data-kind="photo"] > img, [data-slot][data-kind="photo"] > picture > img { filter: saturate(0.82) contrast(1.04); }
-@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+[data-slot][data-kind] > picture {
+  display: contents;
+}
+[data-slot][data-kind] > img,
+[data-slot][data-kind] > picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
+}
+[data-slot][data-kind]:has(> img, > picture) > :not(img):not(picture):not([data-keep]) {
+  display: none !important;
+}
+[data-slot][data-kind="photo"] > img,
+[data-slot][data-kind="photo"] > picture > img {
+  filter: saturate(0.82) contrast(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion),
+  *:not(.keep-motion)::before,
+  *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

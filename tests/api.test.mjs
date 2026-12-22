@@ -63,7 +63,15 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = realFetch;
   Object.assign(console, realConsole);
-  for (const k of ["VERCEL", "VERCEL_ENV", "TURNSTILE_SECRET_KEY", "RESEND_API_KEY", "FORM_TO_EMAIL", "FORM_FROM_EMAIL"]) delete process.env[k];
+  for (const k of [
+    "VERCEL",
+    "VERCEL_ENV",
+    "TURNSTILE_SECRET_KEY",
+    "RESEND_API_KEY",
+    "FORM_TO_EMAIL",
+    "FORM_FROM_EMAIL",
+  ])
+    delete process.env[k];
 });
 
 let n = 0;
@@ -87,7 +95,13 @@ const contactBody = (extra = {}) => ({
 function post(handler, body, { type = "application/json", origin = ORIGIN, raw } = {}) {
   const headers = { "content-type": type };
   if (origin) headers.origin = origin;
-  return handler(new Request("https://falconridgemedia.ca/api/x", { method: "POST", headers, body: raw ?? (type === "application/json" ? JSON.stringify(body) : body) }));
+  return handler(
+    new Request("https://falconridgemedia.ca/api/x", {
+      method: "POST",
+      headers,
+      body: raw ?? (type === "application/json" ? JSON.stringify(body) : body),
+    }),
+  );
 }
 
 test("valid contact submission sends one plain-text email and answers ok", async () => {
@@ -101,7 +115,13 @@ test("valid contact submission sends one plain-text email and answers ok", async
 });
 
 test("valid audit submission (urlencoded, the no-JS fallback) redirects to ?sent=1", async () => {
-  const body = new URLSearchParams({ form: "audit", business: "Test Co", website: "example.ca", email: "a@example.test", "cf-turnstile-response": freshToken("audit") });
+  const body = new URLSearchParams({
+    form: "audit",
+    business: "Test Co",
+    website: "example.ca",
+    email: "a@example.test",
+    "cf-turnstile-response": freshToken("audit"),
+  });
   const res = await post(audit, body.toString(), { type: "application/x-www-form-urlencoded" });
   assert.equal(res.status, 303);
   assert.equal(res.headers.get("location"), "/free-audit?sent=1");
@@ -169,7 +189,11 @@ test("a cross-site Origin is refused", async () => {
 test("HTML in fields stays plain text, and line breaks can't reach the subject", async () => {
   const res = await post(
     contact,
-    contactBody({ name: "<b>Sam</b>\r\nBcc: x@evil.example", message: "<script>alert(1)</script>\nSecond line", turnstileToken: freshToken() })
+    contactBody({
+      name: "<b>Sam</b>\r\nBcc: x@evil.example",
+      message: "<script>alert(1)</script>\nSecond line",
+      turnstileToken: freshToken(),
+    }),
   );
   assert.equal(res.status, 200);
   const email = sent[0].body;
@@ -181,9 +205,15 @@ test("HTML in fields stays plain text, and line breaks can't reach the subject",
 });
 
 test("a reply-to is only ever a validated email address", async () => {
-  const res = await post(contact, contactBody({ email: "sam@example.test\nBcc: x@evil.example", turnstileToken: freshToken() }));
+  const res = await post(
+    contact,
+    contactBody({ email: "sam@example.test\nBcc: x@evil.example", turnstileToken: freshToken() }),
+  );
   assert.equal(res.status, 400);
-  const phoneOnly = await post(contact, contactBody({ email: "", phone: "403 555 0100", turnstileToken: freshToken() }));
+  const phoneOnly = await post(
+    contact,
+    contactBody({ email: "", phone: "403 555 0100", turnstileToken: freshToken() }),
+  );
   assert.equal(phoneOnly.status, 200);
   assert.equal(sent[0].body.reply_to, undefined);
 });
@@ -222,11 +252,15 @@ test("the honeypot answers ok and sends nothing", async () => {
 
 test("logs never contain visitor data or secrets", async () => {
   resendStatus = [500, 500];
-  await post(contact, contactBody({ name: "Unique Name 7781", email: "unique7781@example.test", turnstileToken: freshToken() }));
+  await post(
+    contact,
+    contactBody({ name: "Unique Name 7781", email: "unique7781@example.test", turnstileToken: freshToken() }),
+  );
   await post(contact, contactBody({ turnstileToken: "" }));
   const all = logs.join("\n");
   assert.ok(logs.length > 0);
-  for (const secret of ["Unique Name 7781", "unique7781", "test-key", "test-secret", "Hello, I need"]) assert.ok(!all.includes(secret), `log contains ${secret}`);
+  for (const secret of ["Unique Name 7781", "unique7781", "test-key", "test-secret", "Hello, I need"])
+    assert.ok(!all.includes(secret), `log contains ${secret}`);
 });
 
 test("errors to visitors are generic", async () => {
@@ -234,4 +268,3 @@ test("errors to visitors are generic", async () => {
   const body = await (await post(contact, contactBody({ turnstileToken: freshToken() }))).json();
   assert.equal(body.error, "Your message couldn't be sent right now.");
 });
-

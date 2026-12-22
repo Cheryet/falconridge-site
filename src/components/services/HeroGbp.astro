@@ -49,7 +49,10 @@ const streets = crop(areaMap.streets);
 const rivers = crop(areaMap.rivers);
 const highways = crop(areaMap.highways);
 // The example business sits a little north-east of centre; it is not a real address.
-const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `${(((cy - 5 - box.y) / box.h) * 100).toFixed(1)}%` };
+const pin = {
+  left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`,
+  top: `${(((cy - 5 - box.y) / box.h) * 100).toFixed(1)}%`,
+};
 ---
 
 <figure class="m-0 min-w-0">
@@ -61,9 +64,15 @@ const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `$
     >
       <div class="panel">
         <div class="media" aria-hidden="true">
-          <span class="ph ph-a"><Wrench size={30} strokeWidth={1.5} /></span>
-          <span class="ph ph-b"><Flame size={20} strokeWidth={1.5} /></span>
-          <span class="ph ph-c"><Droplets size={20} strokeWidth={1.5} /></span>
+          <span class="ph ph-a">
+            <Wrench size={30} strokeWidth={1.5} />
+          </span>
+          <span class="ph ph-b">
+            <Flame size={20} strokeWidth={1.5} />
+          </span>
+          <span class="ph ph-c">
+            <Droplets size={20} strokeWidth={1.5} />
+          </span>
           <span class="map">
             <svg viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} preserveAspectRatio="xMidYMid slice">
               <rect x={box.x} y={box.y} width={box.w} height={box.h} class="land" />
@@ -91,22 +100,23 @@ const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `$
           </div>
 
           <span class="actions">
-            {
-              actions.map(({ label, Icon }) => (
-                <span class="action">
-                  <span class="action-icon">
-                    <Icon size={16} strokeWidth={1.75} />
-                  </span>
-                  {label}
+            {actions.map(({ label, Icon }) => (
+              <span class="action">
+                <span class="action-icon">
+                  <Icon size={16} strokeWidth={1.75} />
                 </span>
-              ))
-            }
+                {label}
+              </span>
+            ))}
           </span>
 
           <span class="facts">
             <span class="fact">
               <Clock size={16} strokeWidth={1.75} className="fact-icon" />
-              <span><span class="font-semibold text-success">{example.open}</span><span class="ml-2">{example.closes}</span></span>
+              <span>
+                <span class="font-semibold text-success">{example.open}</span>
+                <span class="ml-2">{example.closes}</span>
+              </span>
             </span>
             <span class="fact">
               <MapPin size={16} strokeWidth={1.75} className="fact-icon" />
@@ -116,13 +126,19 @@ const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `$
 
           <span class="block border-t border-rule pt-3">
             <span class="sub">Services</span>
-            <span class="chips">{example.services.map((s) => <span class="chip">{s}</span>)}</span>
+            <span class="chips">
+              {example.services.map((s) => (
+                <span class="chip">{s}</span>
+              ))}
+            </span>
           </span>
 
           <span class="block border-t border-rule pt-3">
             <span class="sub">Updates</span>
             <span class="post">
-              <span class="post-thumb"><Flame size={18} strokeWidth={1.5} /></span>
+              <span class="post-thumb">
+                <Flame size={18} strokeWidth={1.5} />
+              </span>
               <span class="min-w-0">
                 <span class="block text-sm text-ink">{example.update.body}</span>
                 <span class="mt-1 block text-xs text-ink-2">{example.update.when}</span>
@@ -141,7 +157,9 @@ const pin = { left: `${(((cx + 6 - box.x) / box.w) * 100).toFixed(1)}%`, top: `$
       </div>
     </div>
   </div>
-  <figcaption class="caption mt-8 text-sm text-ink-2">An example profile, filled in the way I’d set up yours. The business is made up.</figcaption>
+  <figcaption class="caption mt-8 text-sm text-ink-2">
+    An example profile, filled in the way I’d set up yours. The business is made up.
+  </figcaption>
 </figure>
 
 <style>

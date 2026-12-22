@@ -26,31 +26,31 @@ const links = [
   <section class="section-l" aria-labelledby="ways-back-title">
     <div class="container-page grid-12 gap-y-10">
       <div class="col-span-12 lg:col-span-4">
-        <h2 id="ways-back-title" class="max-w-[12ch]">Places to pick up from</h2>
+        <h2 id="ways-back-title" class="max-w-[12ch]">
+          Places to pick up from
+        </h2>
       </div>
       <ul class="col-span-12 border-t border-ink lg:col-span-8" role="list">
-        {
-          links.map((l) => (
-            <li class="border-b border-rule">
-              <a
-                href={l.href}
-                class="group grid min-h-[5.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto]"
-              >
-                <span class="col-start-1 row-start-1 font-heading text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
-                  {l.label}
-                </span>
-                <span class="col-span-2 col-start-1 row-start-2 mt-2 text-[0.9375rem] leading-6 text-ink-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0">
-                  {l.text}
-                </span>
-                <ArrowRight
-                  className="col-start-2 row-start-1 size-5 text-ink-2 transition-[color,transform] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none group-hover:text-ink sm:col-start-3"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-              </a>
-            </li>
-          ))
-        }
+        {links.map((l) => (
+          <li class="border-b border-rule">
+            <a
+              href={l.href}
+              class="group grid min-h-[5.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto]"
+            >
+              <span class="col-start-1 row-start-1 font-heading text-xl font-semibold text-ink underline-offset-4 group-hover:underline">
+                {l.label}
+              </span>
+              <span class="col-span-2 col-start-1 row-start-2 mt-2 text-[0.9375rem] leading-6 text-ink-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0">
+                {l.text}
+              </span>
+              <ArrowRight
+                className="col-start-2 row-start-1 size-5 text-ink-2 transition-[color,transform] duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none group-hover:text-ink sm:col-start-3"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

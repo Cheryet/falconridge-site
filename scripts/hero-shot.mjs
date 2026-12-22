@@ -5,7 +5,10 @@ const [url, out] = process.argv.slice(2);
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 });
-for (const [w, h] of [[390, 844], [1440, 900]]) {
+for (const [w, h] of [
+  [390, 844],
+  [1440, 900],
+]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(url, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "astro-dev-toolbar{display:none!important}" });

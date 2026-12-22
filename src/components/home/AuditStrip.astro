@@ -11,6 +11,8 @@ import { auditStrip } from "@/content/home";
 <section class="bg-deep py-10 text-deep-foreground lg:py-12" aria-label="Free website audit">
   <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
     <p class="max-w-[46ch] text-lg leading-7 font-semibold text-pretty">{auditStrip.text}</p>
-    <ButtonLink href={primaryCta.href} size="lg" variant="highlight" class="w-full shrink-0 sm:w-auto">{primaryCta.label}</ButtonLink>
+    <ButtonLink href={primaryCta.href} size="lg" variant="highlight" class="w-full shrink-0 sm:w-auto">
+      {primaryCta.label}
+    </ButtonLink>
   </div>
 </section>

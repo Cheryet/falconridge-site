@@ -10,26 +10,24 @@ interface Props {
 const { segments } = Astro.props;
 ---
 
-{
-  segments.map((s) =>
-    typeof s === "string" ? (
-      s
-    ) : "tbd" in s ? (
-      <Tbd>{s.tbd}</Tbd>
-    ) : "email" in s ? (
-      isTBD(site.email) ? (
-        <Tbd>privacy contact email</Tbd>
-      ) : (
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      )
-    ) : "privacyEmail" in s ? (
-      <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>
-    ) : s.external ? (
-      <a href={s.href} rel="noopener">
-        {s.text}
-      </a>
+{segments.map((s) =>
+  typeof s === "string" ? (
+    s
+  ) : "tbd" in s ? (
+    <Tbd>{s.tbd}</Tbd>
+  ) : "email" in s ? (
+    isTBD(site.email) ? (
+      <Tbd>privacy contact email</Tbd>
     ) : (
-      <a href={s.href}>{s.text}</a>
-    ),
-  )
-}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    )
+  ) : "privacyEmail" in s ? (
+    <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>
+  ) : s.external ? (
+    <a href={s.href} rel="noopener">
+      {s.text}
+    </a>
+  ) : (
+    <a href={s.href}>{s.text}</a>
+  ),
+)}

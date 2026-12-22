@@ -174,10 +174,17 @@ async function verifyTurnstile(token: string, ip: string | null, action: string)
       console.error(`[forms] Turnstile siteverify answered ${res.status}`);
       return false;
     }
-    const data = (await res.json()) as { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
+    const data = (await res.json()) as {
+      success?: boolean;
+      action?: string;
+      hostname?: string;
+      "error-codes"?: string[];
+    };
     if (data.success !== true) {
       // Error codes only (e.g. timeout-or-duplicate for a reused token): never the token or any visitor data.
-      console.warn(`[forms] Turnstile rejected the token: ${(data["error-codes"] ?? []).join(", ") || "no reason given"}`);
+      console.warn(
+        `[forms] Turnstile rejected the token: ${(data["error-codes"] ?? []).join(", ") || "no reason given"}`,
+      );
       return false;
     }
     if (data.action !== action || !siteHosts().includes((data.hostname ?? "").toLowerCase())) {
@@ -201,7 +208,13 @@ async function sendEmail(c: Extract<Checked, { ok: true }>): Promise<boolean> {
     return false;
   }
   const idempotency = crypto.randomUUID();
-  const body = JSON.stringify({ from, to: [to], subject: c.subject, text: c.text, ...(c.replyTo ? { reply_to: c.replyTo } : {}) });
+  const body = JSON.stringify({
+    from,
+    to: [to],
+    subject: c.subject,
+    text: c.text,
+    ...(c.replyTo ? { reply_to: c.replyTo } : {}),
+  });
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
@@ -245,7 +258,10 @@ export function formHandler(opts: { sentPath: string; action: string; fields: Sc
     const done = () =>
       json
         ? Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } })
-        : new Response(null, { status: 303, headers: { Location: `${opts.sentPath}?sent=1`, "Cache-Control": "no-store" } });
+        : new Response(null, {
+            status: 303,
+            headers: { Location: `${opts.sentPath}?sent=1`, "Cache-Control": "no-store" },
+          });
 
     // Honeypot: bots fill every field. Pretend it worked so they don't retry, and send nothing.
     if (str(fields, "fax_number")) return done();

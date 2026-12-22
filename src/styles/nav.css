@@ -200,7 +200,7 @@
   .svc-menu__all:hover svg {
     transform: translateX(4px);
   }
-  @media (max-width: 63.999rem) {
+  @media (max-width: 79.999rem) {
     .svc-menu:popover-open {
       display: none;
     }
@@ -328,7 +328,7 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 80rem) {
     .site-menu[open] {
       display: none;
     }

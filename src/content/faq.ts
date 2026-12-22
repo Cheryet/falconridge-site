@@ -121,7 +121,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How does payment work?",
         answer: [
           "The payment terms are set out in your quote, so there are no surprises. ",
-          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay by card online through Stripe, with no card fees added.",
+          "For a build, 50% is due when you sign the quote and the rest at launch. Monthly plans are billed from your launch date. You pay by card or Apple Pay online through Stripe, with no card fees added.",
         ],
       },
     ],
@@ -191,9 +191,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         id: "one-person",
-        question: "You're one person. What if you're away?",
+        question: "You’re one person. What if you’re away?",
         answer: [
-          "Falcon Ridge Media is me, Corbin, and I keep in touch with clients about any time away. Sites keep running on their own while I'm away.",
+          "Falcon Ridge Media is me, Corbin, and I keep in touch with clients about any time away. Sites keep running on their own while I’m away.",
         ],
       },
       {
@@ -250,7 +250,7 @@ export const faqGroups: FaqGroup[] = [
         id: "ai-search",
         question: "What is AI search visibility?",
         answer: [
-          "It means your business shows up when people ask AI tools like ChatGPT, Gemini, Perplexity or Google's AI Overviews for a business like yours. ",
+          "It means your business shows up when people ask AI tools like ChatGPT, Gemini, Perplexity or Google’s AI Overviews for a business like yours. ",
           "These tools read websites and business listings to build their answers. ",
           "I make sure yours are clear, accurate and easy for them to understand and quote. ",
           "Read more about ",

@@ -33,7 +33,11 @@ export const trust: { label: string; items: TrustItem[] } = {
       title: isTBD(site.phone) ? "A local person, not a call centre" : "Local, real person you can call",
       text: "You talk to the person building your site.",
     },
-    { icon: "gauge", title: "Fast, mobile-first sites", text: "Built for phones first, because that's where your customers are." },
+    {
+      icon: "gauge",
+      title: "Fast, mobile-first sites",
+      text: "Built for phones first, because that’s where your customers are.",
+    },
     { icon: "receipt", title: "Plain-language pricing", text: "Clear starting prices, and I explain what you get." },
   ],
 };
@@ -73,7 +77,7 @@ export const auditStrip = {
   text: "Not sure where your website stands? I’ll review your site and Google listing for free, in plain language.",
 };
 
-/** Meet Corbin. Built from the About page; the photo is the About page's (story.photo in src/content/about.ts). */
+/** Meet Corbin. Built from the About page; the photo is the About page’s (story.photo in src/content/about.ts). */
 export const meetCorbin = {
   title: "Meet Corbin",
   paragraphs: [
@@ -105,8 +109,6 @@ export const howItWorks: { title: string; steps: Step[] } = {
   ],
 };
 
-
-
 export const faq: { title: string; lead: string; linkLabel: string; linkHref: string; items: FaqItem[] } = {
   title: "Questions owners ask first",
   lead: "Short answers to what local business owners ask me most.",
@@ -131,7 +133,7 @@ export const faq: { title: string; lead: string; linkLabel: string; linkHref: st
     {
       question: "What is AI search visibility?",
       answer:
-        "More people now ask tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews for recommendations. AI search visibility is the work of making your business clear and easy for those tools to find and name.",
+        "More people now ask tools like ChatGPT, Gemini, Perplexity and Google’s AI Overviews for recommendations. AI search visibility is the work of making your business clear and easy for those tools to find and name.",
     },
   ],
 };

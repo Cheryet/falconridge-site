@@ -31,7 +31,10 @@ interface Props {
   successBody: string;
 }
 const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody } = Astro.props;
-const serviceOptions = [...services.map((s) => ({ value: s.slug, label: s.shortTitle })), { value: "not-sure", label: f.notSure }];
+const serviceOptions = [
+  ...services.map((s) => ({ value: s.slug, label: s.shortTitle })),
+  { value: "not-sure", label: f.notSure },
+];
 // The presets travel to the script as data, so it needs no copy of the content files.
 const presets = JSON.stringify({
   plans: Object.fromEntries(Object.entries(planEnquiries).map(([k, v]) => [k, v])),
@@ -62,19 +65,46 @@ const presets = JSON.stringify({
         {f.reachLegend}
         <span class="ml-1 font-normal text-ink-2">(required)</span>
       </legend>
-      <p id="contact-reach-hint" class="mt-0.5 mb-2 text-sm text-ink-2">{f.reachHint}</p>
+      <p id="contact-reach-hint" class="mt-0.5 mb-2 text-sm text-ink-2">
+        {f.reachHint}
+      </p>
       <div class="grid gap-4 sm:grid-cols-2">
         <Field id="contact-email" label="Email">
-          <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" class={inputClass} />
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            maxlength="254"
+            class={inputClass}
+          />
         </Field>
         <Field id="contact-phone" label="Phone">
-          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" class={inputClass} />
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            maxlength="40"
+            class={inputClass}
+          />
         </Field>
       </div>
     </fieldset>
 
     <Field id="contact-message" label={f.messageLabel} required hint={f.messageHint} hintSwap class="mt-5">
-      <textarea id="contact-message" name="message" rows="4" required maxlength="5000" aria-describedby="contact-message-hint" class={textareaClass}></textarea>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="4"
+        required
+        maxlength="5000"
+        aria-describedby="contact-message-hint"
+        class={textareaClass}
+      ></textarea>
     </Field>
 
     <details class="fr-more mt-4" data-more>
@@ -90,18 +120,18 @@ const presets = JSON.stringify({
         </div>
         <fieldset class="mt-2 sm:col-span-2" aria-describedby="contact-services-hint">
           <legend class={cn(labelClass, "mb-0")}>{f.servicesLegend}</legend>
-          <p id="contact-services-hint" class="mt-0.5 text-sm text-ink-2">{f.servicesHint}</p>
+          <p id="contact-services-hint" class="mt-0.5 text-sm text-ink-2">
+            {f.servicesHint}
+          </p>
           <div class="mt-3 flex flex-wrap gap-2">
-            {
-              serviceOptions.map((o) => (
-                <label class="fr-chip">
-                  <input type="checkbox" name="services" value={o.value} />
-                  <Plus aria-hidden="true" className="fr-chip-off size-4 shrink-0" strokeWidth={2} />
-                  <Check aria-hidden="true" className="fr-chip-on size-4 shrink-0" strokeWidth={2.75} />
-                  <span>{o.label}</span>
-                </label>
-              ))
-            }
+            {serviceOptions.map((o) => (
+              <label class="fr-chip">
+                <input type="checkbox" name="services" value={o.value} />
+                <Plus aria-hidden="true" className="fr-chip-off size-4 shrink-0" strokeWidth={2} />
+                <Check aria-hidden="true" className="fr-chip-on size-4 shrink-0" strokeWidth={2.75} />
+                <span>{o.label}</span>
+              </label>
+            ))}
           </div>
         </fieldset>
         <Field id="contact-business" label={f.businessLabel}>

@@ -18,7 +18,10 @@ const title = "Falcon Ridge Media | New website coming soon";
 const description =
   "Falcon Ridge Media builds websites for local businesses in Lethbridge and southern Alberta. The new site is almost ready. Email us in the meantime.";
 const ogUrl = new URL("/og/default.png", site.url).href;
-const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [organization()] }).replace(/</g, "\\u003c");
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [organization()] }).replace(
+  /</g,
+  "\\u003c",
+);
 const year = new Date().getFullYear();
 const route = "M-20 548 C 200 544, 380 508, 500 400 S 590 160, 640 -20";
 ---
@@ -59,7 +62,10 @@ const route = "M-20 548 C 200 544, 380 508, 500 400 S 590 160, 640 -20";
   </head>
   <body class="min-h-dvh bg-paper-2">
     <div class="holding grid min-h-dvh grid-cols-[minmax(0,1fr)] lg:grid-cols-12">
-      <main id="main" class="flex flex-col px-[var(--gutter)] pt-8 pb-10 sm:pt-10 lg:col-span-7 lg:pt-12 lg:pb-12 lg:pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))]">
+      <main
+        id="main"
+        class="flex flex-col px-[var(--gutter)] pt-8 pb-10 sm:pt-10 lg:col-span-7 lg:pt-12 lg:pb-12 lg:pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))]"
+      >
         <img src="/logo.svg" alt={site.name} width="177" height="32" class="h-9 w-auto self-start" />
 
         <div class="my-auto pt-16 pb-12 lg:py-20">
@@ -72,13 +78,17 @@ const route = "M-20 548 C 200 544, 380 508, 500 400 S 590 160, 640 -20";
           </p>
 
           <div class="mt-10">
-            <ButtonLink href={`mailto:${site.email}`} size="lg" class="w-full sm:w-auto">Send me an email</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}`} size="lg" class="w-full sm:w-auto">
+              Send me an email
+            </ButtonLink>
           </div>
 
           <ul class="mt-12 max-w-[34rem] border-t border-ink text-[0.9375rem] text-ink-2" role="list">
             <li class="flex items-center gap-3 border-b border-rule py-4">
               <Mail aria-hidden="true" className="size-4 shrink-0" />
-              <a href={`mailto:${site.email}`} class="text-link underline underline-offset-4 hover:no-underline">{site.email}</a>
+              <a href={`mailto:${site.email}`} class="text-link underline underline-offset-4 hover:no-underline">
+                {site.email}
+              </a>
             </li>
             <li class="flex items-center gap-3 border-b border-rule py-4">
               <MapPin aria-hidden="true" className="size-4 shrink-0" />
@@ -87,14 +97,33 @@ const route = "M-20 548 C 200 544, 380 508, 500 400 S 590 160, 640 -20";
           </ul>
         </div>
 
-        <p class="text-sm text-ink-2">&copy; {year} {site.name}</p>
+        <p class="text-sm text-ink-2">
+          &copy; {year} {site.name}
+        </p>
       </main>
 
       <div class="field relative min-h-64 overflow-hidden bg-field lg:col-span-5 lg:min-h-0" aria-hidden="true">
-        <svg class="route pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 600 560" preserveAspectRatio="none">
-          <path d={route} fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <svg
+          class="route pointer-events-none absolute inset-0 h-full w-full"
+          viewBox="0 0 600 560"
+          preserveAspectRatio="none"
+        >
+          <path
+            d={route}
+            fill="none"
+            stroke-width="3"
+            stroke-dasharray="2 14"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
         </svg>
-        <img src="/logo-square-white.svg" alt="" width="320" height="300" class="mark absolute top-1/2 left-1/2 w-[min(52%,320px)] -translate-x-1/2 -translate-y-1/2" />
+        <img
+          src="/logo-square-white.svg"
+          alt=""
+          width="320"
+          height="300"
+          class="mark absolute top-1/2 left-1/2 w-[min(52%,320px)] -translate-x-1/2 -translate-y-1/2"
+        />
       </div>
     </div>
   </body>

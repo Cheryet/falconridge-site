@@ -17,7 +17,10 @@ for (const [file, size] of [
   ["icon-512.png", 512],
 ]) {
   const mark = Math.round(size * 0.6);
-  const falcon = await sharp(Buffer.from(svg), { density: 600 }).resize(mark, mark, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  const falcon = await sharp(Buffer.from(svg), { density: 600 })
+    .resize(mark, mark, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
   await sharp({ create: { width: size, height: size, channels: 4, background: navy } })
     .composite([{ input: falcon, gravity: "center" }])
     .png()

@@ -1,0 +1,16 @@
+---
+/**
+ * The date line for a legal page, set as a quiet card in the light hero (it sits over the route line, so it carries
+ * its own paper). Replaced the draft notice when Corbin approved the text (2026-12-21).
+ */
+interface Props {
+  /** When the wording last changed, e.g. "December 21, 2026". */
+  date: string;
+}
+const { date } = Astro.props;
+---
+
+<dl class="relative mt-10 inline-block rounded-lg border border-rule bg-card px-6 py-5 sm:px-8">
+  <dt class="text-sm text-ink-2">Last updated</dt>
+  <dd class="mt-1 text-[1.0625rem] font-semibold text-ink">{date}</dd>
+</dl>

@@ -25,7 +25,14 @@ const primary = variant === "default" || variant === "highlight";
 const showArrow = arrow ?? primary;
 const label = primary ? await Astro.slots.render("default") : "";
 // Plain text for the CSS copy: drop markup, then undo the entity escaping the slot render applied.
-const entities: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&#x27;": "'" };
+const entities: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&#x27;": "'",
+};
 const labelText = label
   .replace(/<[^>]*>/g, "")
   .replace(/&(amp|lt|gt|quot|#39|#x27);/g, (m) => entities[m] ?? m)
@@ -33,6 +40,15 @@ const labelText = label
   .trim();
 ---
 
-<a href={href} data-slot="button" class={cn(buttonVariants({ variant, size }), className)} {...rest}
-  >{primary ? <span class="btn-roll" data-label={labelText}><span set:html={label} /></span> : <slot />}{showArrow && <ArrowRight aria-hidden="true" data-icon="inline-end" className="btn-arrow size-[18px]" strokeWidth={2.25} />}</a
->
+<a href={href} data-slot="button" class={cn(buttonVariants({ variant, size }), className)} {...rest}>
+  {primary ? (
+    <span class="btn-roll" data-label={labelText}>
+      <span set:html={label} />
+    </span>
+  ) : (
+    <slot />
+  )}
+  {showArrow && (
+    <ArrowRight aria-hidden="true" data-icon="inline-end" className="btn-arrow size-[18px]" strokeWidth={2.25} />
+  )}
+</a>

@@ -49,7 +49,14 @@ const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, priv
 
     <div class="grid gap-6">
       <Field id="audit-business" label="Business name" required>
-        <input id="audit-business" name="business" autocomplete="organization" required maxlength="120" class={inputClass} />
+        <input
+          id="audit-business"
+          name="business"
+          autocomplete="organization"
+          required
+          maxlength="120"
+          class={inputClass}
+        />
       </Field>
 
       <div>
@@ -70,7 +77,12 @@ const { endpoint, turnstileSiteKey, submitLabel, successTitle, successBody, priv
         </Field>
         <p class="mt-3 text-base text-ink-2">
           {auditNoSite.formLine}
-          <a href={auditNoSite.link.href} class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline">{auditNoSite.link.label}</a>
+          <a
+            href={auditNoSite.link.href}
+            class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            {auditNoSite.link.label}
+          </a>
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 /**
- * Privacy policy copy. DRAFT pending legal review (Corbin to have it reviewed before launch).
- * Written to be aware of Canada's PIPEDA and Alberta's PIPA. Open decisions use { tbd }.
+ * Privacy policy copy. Final (Corbin, 2026-12-21); change lastUpdated whenever the wording changes.
+ * Written to be aware of Canada’s PIPEDA and Alberta’s PIPA. Open decisions use { tbd }.
  */
 import type { LegalDocument } from "@/components/legal/types";
 
@@ -9,7 +9,8 @@ export const privacy: LegalDocument = {
   metaTitle: "Privacy policy | Falcon Ridge Media, Lethbridge",
   description:
     "How Falcon Ridge Media in Lethbridge, Alberta collects, uses and protects the details you send through our contact and free audit forms.",
-  lead: "What we collect when you contact us, why we collect it, who else handles it, and how to see or change it. In short: we only ask for what we need to reply to you, and we don't sell it or use it for advertising.",
+  lead: "What we collect when you contact us, why we collect it, who else handles it, and how to see or change it. In short: we only ask for what we need to reply to you, and we don’t sell it or use it for advertising.",
+  lastUpdated: "December 21, 2026",
   path: "/privacy",
   sections: [
     {
@@ -23,7 +24,7 @@ export const privacy: LegalDocument = {
         },
         {
           p: [
-            "We handle personal information in line with Alberta's Personal Information Protection Act (PIPA) and, where it applies, Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). Corbin is the person responsible for privacy at Falcon Ridge Media.",
+            "We handle personal information in line with Alberta’s Personal Information Protection Act (PIPA) and, where it applies, Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA). Corbin is the person responsible for privacy at Falcon Ridge Media.",
           ],
         },
       ],
@@ -53,7 +54,7 @@ export const privacy: LegalDocument = {
         },
         {
           p: [
-            "Please don't send sensitive information (such as health or financial details) through the forms. We don't need it to help you.",
+            "Please don’t send sensitive information (such as health or financial details) through the forms. We don’t need it to help you.",
           ],
         },
         {
@@ -73,12 +74,12 @@ export const privacy: LegalDocument = {
             ["Reply to your message or question"],
             ["Prepare and send the free website audit you asked for"],
             ["Talk with you about a possible project, if you want one"],
-            ["Keep a record of what we discussed, so we don't ask you the same things twice"],
+            ["Keep a record of what we discussed, so we don’t ask you the same things twice"],
           ],
         },
         {
           p: [
-            "By sending a form, you agree to us using your details for these purposes. We won't add you to a mailing list, sell your information, or share it for anyone else's marketing. If we ever want to use it for something new, we'll ask you first.",
+            "By sending a form, you agree to us using your details for these purposes. We won’t add you to a mailing list, sell your information, or share it for anyone else’s marketing. If we ever want to use it for something new, we’ll ask you first.",
           ],
         },
       ],
@@ -89,18 +90,23 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "When you send a form, our website host (Vercel) checks it and passes the details to a transactional email service (Resend), which delivers them as an email to Corbin's business inbox. That inbox is hosted on Google Workspace (Gmail). The website itself does not keep a database of form submissions.",
+            "When you send a form, our website host (Vercel) checks it and passes the details to a transactional email service (Resend), which delivers them as an email to Corbin’s business inbox. That inbox is hosted on Google Workspace (Gmail). The website itself does not keep a database of form submissions.",
           ],
         },
         {
           p: [
-            "These service providers handle your information on our behalf and only to deliver and store our email. Some of them may store or process data outside Canada, including in the United States. When that happens, the information may be accessible to courts and authorities in that country under its laws.",
+            "If you become a client and pay online, the payment goes through Stripe. Stripe receives your name, email address and your card or wallet details (such as Apple Pay) to process the payment. We never see or store your full card number. Stripe handles that information under ",
+            { href: "https://stripe.com/privacy", text: "Stripe’s privacy policy", external: true },
+            ".",
           ],
         },
         {
           p: [
-            "We don't share your information with anyone else unless the law requires us to.",
+            "These service providers handle your information on our behalf and only to deliver and store our email and to process payments. Some of them may store or process data outside Canada, including in the United States. When that happens, the information may be accessible to courts and authorities in that country under its laws.",
           ],
+        },
+        {
+          p: ["We don’t share your information with anyone else unless the law requires us to."],
         },
       ],
     },
@@ -124,14 +130,14 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "This website doesn't use analytics at the moment. If we add it, we'll use a privacy-friendly, cookieless service that counts things like page views without identifying you, and we'll name it on this page first.",
+            "This website doesn’t use analytics at the moment. If we add it, we’ll use a privacy-friendly, cookieless service that counts things like page views without identifying you, and we’ll name it on this page first.",
           ],
         },
         {
           ul: [
             ["No cookies are set for analytics."],
             ["No advertising trackers, retargeting pixels or social media trackers are used."],
-            ["We don't build profiles of individual visitors or follow you across other websites."],
+            ["We don’t build profiles of individual visitors or follow you across other websites."],
           ],
         },
       ],
@@ -143,7 +149,7 @@ export const privacy: LegalDocument = {
         {
           p: [
             "To keep automated spam out of our forms, we use Cloudflare Turnstile. When you load a form, Turnstile runs a short check in your browser to tell people from bots. To do this, Cloudflare processes technical details such as your IP address and browser information. Cloudflare says it does not use this data for advertising. You can read ",
-            { href: "https://www.cloudflare.com/privacypolicy/", text: "Cloudflare's privacy policy", external: true },
+            { href: "https://www.cloudflare.com/privacypolicy/", text: "Cloudflare’s privacy policy", external: true },
             ".",
           ],
         },
@@ -173,7 +179,7 @@ export const privacy: LegalDocument = {
           p: [
             "To make a request, email ",
             { privacyEmail: true },
-            ". We'll reply within 30 days, as Alberta's PIPA requires, and there is no charge for a simple request.",
+            ". We’ll reply within 30 days, as Alberta’s PIPA requires, and there is no charge for a simple request.",
           ],
         },
       ],
@@ -186,11 +192,11 @@ export const privacy: LegalDocument = {
           p: [
             "If you have a question or concern about how we handle your information, please contact us first at ",
             { privacyEmail: true },
-            " and we'll do our best to sort it out.",
+            " and we’ll do our best to sort it out.",
           ],
         },
         {
-          p: ["If you're not satisfied with our answer, you can contact:"],
+          p: ["If you’re not satisfied with our answer, you can contact:"],
         },
         {
           ul: [
@@ -216,7 +222,7 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "If we change how we handle personal information, we'll update this page and the “Last updated” date at the top.",
+            "If we change how we handle personal information, we’ll update this page and the “Last updated” date at the top.",
           ],
         },
       ],
@@ -224,6 +230,6 @@ export const privacy: LegalDocument = {
   ],
   cta: {
     title: "Questions about your information?",
-    lead: "Send a note and I’ll reply personally. No forms you don't need, no mailing lists.",
+    lead: "Send a note and I’ll reply personally. No forms you don’t need, no mailing lists.",
   },
 };

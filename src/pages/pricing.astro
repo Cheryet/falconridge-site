@@ -33,37 +33,95 @@ const crumbs: Crumb[] = [
 ---
 
 <BaseLayout title={p.title} description={p.description} breadcrumbs={crumbs} schema={[faqPage(pricingFaqs)]}>
-  <PageHero title={p.hero.title} lead={p.hero.lead} breadcrumbs={crumbs} primary={primaryCta} secondary={p.hero.secondary}>
-    <PlanStack slot="object" hideOnPhones plans={[...buildPlans, ...monthlyPlans]} caption="Two website builds and two monthly plans, each a “starting at” price in CAD." />
+  <PageHero
+    title={p.hero.title}
+    lead={p.hero.lead}
+    breadcrumbs={crumbs}
+    primary={primaryCta}
+    secondary={p.hero.secondary}
+  >
+    <PlanStack
+      slot="object"
+      hideOnPhones
+      plans={[...buildPlans, ...monthlyPlans]}
+      caption="Two website builds and two monthly plans, each a “starting at” price in CAD."
+    />
     <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-2 gap-y-2 text-[0.9375rem] sm:gap-x-6">
-      <a href={`#${p.build.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.build.title}</a>
-      <a href={`#${p.monthly.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.monthly.title}</a>
-      <a href={`#${p.automations.id}`} class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline">{p.automations.title}</a>
+      <a
+        href={`#${p.build.id}`}
+        class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline"
+      >
+        {p.build.title}
+      </a>
+      <a
+        href={`#${p.monthly.id}`}
+        class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline"
+      >
+        {p.monthly.title}
+      </a>
+      <a
+        href={`#${p.automations.id}`}
+        class="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 font-semibold text-ink transition-colors hover:border-ink sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:text-link sm:underline sm:underline-offset-4 sm:hover:no-underline"
+      >
+        {p.automations.title}
+      </a>
     </nav>
   </PageHero>
 
-  <PlanGroup id={p.build.id} title={p.build.title} lead={p.build.lead} plans={buildPlans} note={p.hero.note} layout="above" class="section-l">
+  <PlanGroup
+    id={p.build.id}
+    title={p.build.title}
+    lead={p.build.lead}
+    plans={buildPlans}
+    note={p.hero.note}
+    layout="above"
+    class="section-l"
+  >
     <Reassurance items={buildReassurance} label="Before you choose a website package" />
   </PlanGroup>
-  <PlanGroup id={p.monthly.id} title={p.monthly.title} lead={p.monthly.lead} plans={monthlyPlans} layout="stack" class="band border-y border-rule bg-paper-2">
+  <PlanGroup
+    id={p.monthly.id}
+    title={p.monthly.title}
+    lead={p.monthly.lead}
+    plans={monthlyPlans}
+    layout="stack"
+    class="band border-y border-rule bg-paper-2"
+  >
     <Reassurance items={monthlyReassurance} label="Before you choose a monthly plan" />
   </PlanGroup>
-  <BundleGroup id={bundlesSection.id} title={bundlesSection.title} lead={bundlesSection.lead} bundles={bundles} class="section-l" />
+  <BundleGroup
+    id={bundlesSection.id}
+    title={bundlesSection.title}
+    lead={bundlesSection.lead}
+    bundles={bundles}
+    class="section-l"
+  />
   <PlanGroup
     id={p.automations.id}
     title={p.automations.title}
     lead={p.automations.lead}
     note={p.automations.note}
     plans={automationPlans}
+    foldOnMobile={["office-bundle"]}
     layout="side"
     class="section-l"
   />
   <IncludedGrid title={p.included.title} lead={p.included.lead} items={includedEverywhere} class="section-l" />
-  <PaymentTerms title={p.terms.title} lead={p.terms.lead} fees={p.terms.fees} terms={paymentTerms} class="section-l border-t border-rule bg-card" />
+  <PaymentTerms
+    title={p.terms.title}
+    lead={p.terms.lead}
+    fees={p.terms.fees}
+    terms={paymentTerms}
+    class="section-l border-t border-rule bg-card"
+  />
 
   <FAQ items={pricingFaqs} title={p.faq.title} lead={p.faq.lead} class="border-t border-rule">
     <p slot="aside" class="text-ink-2">
-      More answers on the <a href="/faq" class="text-link underline underline-offset-4 hover:no-underline">FAQ page</a>.
+      More answers on the{" "}
+      <a href="/faq" class="text-link underline underline-offset-4 hover:no-underline">
+        FAQ page
+      </a>
+      .
     </p>
   </FAQ>
 

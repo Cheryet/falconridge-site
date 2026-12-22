@@ -160,6 +160,8 @@
   --radius-card: 8px;
   --radius-pill: 999px;
   --shadow-card: 0 1px 2px oklch(23% 0.035 262 / 0.06), 0 8px 24px oklch(23% 0.035 262 / 0.08);
-  --shadow-object: 0 2px 4px oklch(23% 0.035 262 / 0.12), 0 24px 48px -12px oklch(23% 0.035 262 / 0.35), 0 60px 100px -40px oklch(23% 0.035 262 / 0.4); /* things set on the page: the hero screens */
+  --shadow-object:
+    0 2px 4px oklch(23% 0.035 262 / 0.12), 0 24px 48px -12px oklch(23% 0.035 262 / 0.35),
+    0 60px 100px -40px oklch(23% 0.035 262 / 0.4); /* things set on the page: the hero screens */
   --tracking-display: -0.028em;
 }

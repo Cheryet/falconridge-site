@@ -20,10 +20,10 @@ export const contactForm = {
   intro: "Your name, a way to reply and a line about what you need. That’s it.",
   submitLabel: "Send message",
   successTitle: "Thanks, your message is on its way",
-  successBody: "I've got it. You'll hear back by email or phone",
+  successBody: "I’ve got it. You’ll hear back by email or phone",
 };
 
-/** The contact form's fields: one step (Corbin, 2026-12-17). */
+/** The contact form’s fields: one step (Corbin, 2026-12-17). */
 export const contactFields = {
   nameLabel: "Your name",
   reachLegend: "Email or phone",
@@ -45,9 +45,15 @@ export const serviceEnquiries: Record<string, { service: string; hint?: string }
     service: "business-automations",
     hint: "Which job do you repeat every week? For example, answering the same enquiry emails. A sentence or two is plenty.",
   },
-  "hosting-maintenance": { service: "hosting-maintenance", hint: "Tell me about your current site and where it is hosted, if you know." },
+  "hosting-maintenance": {
+    service: "hosting-maintenance",
+    hint: "Tell me about your current site and where it is hosted, if you know.",
+  },
   // From /free-audit, for visitors with no website yet.
-  "new-website": { service: "web-design", hint: "What does your business do, and who are your customers? A sentence or two is plenty." },
+  "new-website": {
+    service: "web-design",
+    hint: "What does your business do, and who are your customers? A sentence or two is plenty.",
+  },
 };
 
 export const contactAside = {
@@ -55,7 +61,7 @@ export const contactAside = {
   emailLabel: "Email",
   phoneLabel: "Phone",
   areaHeading: "Where I work",
-  responseHeading: "When you'll hear back",
+  responseHeading: "When you’ll hear back",
 };
 
 export const contactNext = {
@@ -67,7 +73,7 @@ export const contactNext = {
     },
     {
       title: "You get a plain reply",
-      body: "I answer your questions and tell you honestly whether I'm a good fit for what you need.",
+      body: "I answer your questions and tell you honestly whether I’m a good fit for what you need.",
     },
     {
       title: "A short call, if it helps",
@@ -78,7 +84,7 @@ export const contactNext = {
 
 export const contactCta = {
   title: "Not ready to talk yet?",
-  lead: "Start with a free, plain-language review of your website and Google listing. It costs nothing and there's no obligation.",
+  lead: "Start with a free, plain-language review of your website and Google listing. It costs nothing.",
 };
 
 /** The panel that replaces the form after a successful send. The steps are the same ones listed below the form. */
@@ -90,7 +96,7 @@ export const contactSuccess = {
 
 /**
  * "Ask about <plan>" buttons on /pricing link to /contact?plan=<key>. The contact form reads the key, ticks the
- * matching service and starts the message, so the visitor doesn't have to say again which plan they meant.
+ * matching service and starts the message, so the visitor doesn’t have to say again which plan they meant.
  */
 export const planEnquiries: Record<string, { name: string; service: string }> = {
   "starter-site": { name: "Starter site", service: "web-design" },
@@ -98,7 +104,7 @@ export const planEnquiries: Record<string, { name: string; service: string }> = 
   "grow-plan": { name: "Grow plan", service: "local-seo" },
   "care-plan": { name: "Care plan", service: "hosting-maintenance" },
   "one-automation": { name: "One automation", service: "business-automations" },
-  "office-bundle": { name: "Office bundle", service: "business-automations" },
+  "office-bundle": { name: "Office set", service: "business-automations" },
   "automation-care": { name: "Monthly care for automations", service: "business-automations" },
   "get-online": { name: "Get online bundle", service: "web-design" },
   "launch-and-grow": { name: "Launch and grow bundle", service: "web-design" },

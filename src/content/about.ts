@@ -5,6 +5,8 @@
  * built the Hansen’s Excavating site. Everything else is a { tbd } prompt for Corbin to fill.
  */
 
+import corbinPhoto from "@/assets/corbin.png";
+
 /** A run of text: plain string, a visible TBD prompt, or a link. */
 export type Segment = string | { tbd: string } | { text: string; href: string };
 export type RichParagraph = Segment[];
@@ -21,47 +23,38 @@ export const hero = {
 };
 
 /**
- * A paragraph that still has a { tbd } part is waiting on Corbin's own words. Pages render only finished paragraphs,
+ * A paragraph that still has a { tbd } part is waiting on Corbin’s own words. Pages render only finished paragraphs,
  * so the story reads complete without them (no visible [TBD] on the live site). Fill the tbd part to bring it back.
  */
 export const isFinished = (p: RichParagraph) => !p.some((part) => typeof part === "object" && "tbd" in part);
 
 export const story = {
-  heading: "Who you'll be working with",
-  greeting: "Hi, I'm Corbin.",
+  heading: "Who you’ll be working with",
+  greeting: "Hi, I’m Corbin.",
   paragraphs: [
     [
       "I run Falcon Ridge Media on my own. The person you talk to on the first call is the person who designs, builds and looks after your site.",
     ],
-    ["I've been writing software for ", { tbd: "years of experience" }, ". Before this, I ", { tbd: "background: where Corbin has worked or what he has built" }, "."],
     [
-      "I started Falcon Ridge Media because ",
-      { tbd: "why Corbin started the business, in his words" },
-      ".",
+      "I started out as an electrician, working in building automation and controls: the systems that run the heating, lighting and equipment in commercial buildings. That work got me programming, and I moved into software development full time.",
+    ],
+    [
+      "I’ve been writing software for 8 years, from building automation to large-scale web products. Falcon Ridge Media is where I use that for businesses here at home.",
+    ],
+    [
+      "I started it because the way people find a business keeps changing, from Google to Maps to AI assistants, and a lot of good local businesses haven’t been able to keep up. I want people around here to be able to find them.",
     ],
     [
       "My first client project was the website for ",
       { text: "Hansen’s Excavating", href: "/work/hansens-excavating" },
-      ". It's the work I want to keep doing: a clear, fast site built to make calling you easy.",
+      ". It’s the work I want to keep doing: a clear, fast site built to make calling you easy.",
     ],
-    [
-      "If you're near Lethbridge, we can meet in person. Farther out, a phone or video call works just as well.",
-    ],
+    ["If you’re near Lethbridge, we can meet in person. Farther out, a phone or video call works just as well."],
   ] satisfies RichParagraph[],
   signature: { name: "Corbin", role: "Owner and developer, Falcon Ridge Media" },
   photoAlt: "Corbin, owner of Falcon Ridge Media",
-  /** Corbin's portrait (import it from src/assets). Left undefined until he supplies one; the section lays out without it. */
-  photo: undefined as ImageMetadata | undefined,
-};
-
-export const name = {
-  heading: "Why “Falcon Ridge”",
-  paragraphs: [
-    [{ tbd: "the meaning or story behind the name Falcon Ridge, in Corbin's words" }],
-    [
-      "The falcon in the logo, and the open prairie and big sky around Lethbridge, are the idea I built the look around. Calm, local and clear-sighted, which is how I want working with me to feel.",
-    ],
-  ] satisfies RichParagraph[],
+  /** Corbin’s portrait, supplied by Corbin 2026-12-21. Shown on About (hero) and Home (Meet Corbin) via CorbinPortrait. */
+  photo: corbinPhoto as ImageMetadata | undefined,
 };
 
 export const values = {
@@ -71,7 +64,7 @@ export const values = {
     {
       icon: "receipt",
       title: "Honest pricing",
-      body: "You get a clear price in writing before any work starts. No surprise invoices, and no paying for things you don't need.",
+      body: "You get a clear price in writing before any work starts. No surprise invoices, and no paying for things you don’t need.",
     },
     {
       icon: "message",
@@ -81,18 +74,18 @@ export const values = {
     {
       icon: "unlock",
       title: "Yours to keep",
-      body: "Once it's paid for, your website, its design and your words belong to you, and the domain is in your name. If you ever want to move on, you take everything with you.",
+      body: "Once it’s paid for, your website, its design and your words belong to you, and the domain is in your name. If you ever want to move on, you take everything with you.",
     },
   ],
 };
 
 export const area = {
   heading: "Where I work",
-  lead: "I'm based in Lethbridge and work with businesses across southern Alberta, including:",
+  lead: "I’m based in Lethbridge and work with businesses across southern Alberta, including:",
   note: "Not on the list? Get in touch anyway. Most of the work happens online, so distance is rarely a problem.",
 };
 
 export const cta = {
-  title: "Let's talk about your website",
-  lead: "Ask me anything about your website, or start with a free, plain-language review of your current site. No obligation.",
+  title: "Let’s talk about your website",
+  lead: "Ask me anything about your website, or start with a free, plain-language review of your current site.",
 };

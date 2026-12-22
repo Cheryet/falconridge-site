@@ -1,210 +1,874 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link previews: falconridgemedia.ca</title>
-<style>
-  :root { --ink:#111827; --ink2:#4b5563; --rule:#d1d5db; --paper:#f3f4f6; --ok:#15803d; --bad:#b91c1c; --warn:#a16207; }
-  * { box-sizing: border-box; }
-  html, body { overflow-x: clip; }
-  body { margin:0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--paper); }
-  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
-  h1 { font-size: 28px; margin: 0 0 6px; }
-  h2 { font-size: 20px; margin: 48px 0 6px; }
-  .lead { color: var(--ink2); max-width: 75ch; margin: 0; }
-  .note { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--rule); background:#fff; border-radius: 8px; max-width: 90ch; color: var(--ink2); }
-  .grid { display:grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); margin-top: 18px; align-items: start; }
-  .panel { background:#fff; border:1px solid var(--rule); border-radius: 10px; padding: 14px; }
-  .panel h3 { margin:0 0 4px; font-size: 15px; }
-  .verdict { font-size: 13px; font-weight: 600; margin: 0 0 12px; }
-  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
-  .chat { border-radius: 8px; padding: 14px; }
-  img { display:block; max-width:100%; }
-  .ar { aspect-ratio: 1200/630; width:100%; object-fit: cover; }
-  .ar2 { aspect-ratio: 2/1; width:100%; object-fit: cover; }
-  .sq { width: 84px; height: 84px; object-fit: cover; object-position: center; flex: none; }
-  .t { font-weight: 600; } .d { color: var(--ink2); font-size: 13px; } .dom { color: var(--ink2); font-size: 12px; }
-  .clamp1 { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
-  .clamp2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link previews: falconridgemedia.ca</title>
+    <style>
+      :root {
+        --ink: #111827;
+        --ink2: #4b5563;
+        --rule: #d1d5db;
+        --paper: #f3f4f6;
+        --ok: #15803d;
+        --bad: #b91c1c;
+        --warn: #a16207;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        overflow-x: clip;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 48px 0 6px;
+      }
+      .lead {
+        color: var(--ink2);
+        max-width: 75ch;
+        margin: 0;
+      }
+      .note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--rule);
+        background: #fff;
+        border-radius: 8px;
+        max-width: 90ch;
+        color: var(--ink2);
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        margin-top: 18px;
+        align-items: start;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .panel h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .verdict {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      .chat {
+        border-radius: 8px;
+        padding: 14px;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      .ar {
+        aspect-ratio: 1200/630;
+        width: 100%;
+        object-fit: cover;
+      }
+      .ar2 {
+        aspect-ratio: 2/1;
+        width: 100%;
+        object-fit: cover;
+      }
+      .sq {
+        width: 84px;
+        height: 84px;
+        object-fit: cover;
+        object-position: center;
+        flex: none;
+      }
+      .t {
+        font-weight: 600;
+      }
+      .d {
+        color: var(--ink2);
+        font-size: 13px;
+      }
+      .dom {
+        color: var(--ink2);
+        font-size: 12px;
+      }
+      .clamp1 {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .clamp2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
 
-  /* iMessage style */
-  .im { background:#fff; }
-  .im .bubble { max-width: 300px; margin-left:auto; border-radius: 18px; overflow:hidden; background:#e9e9eb; }
-  .im .meta { padding: 8px 12px 10px; }
-  .im .small { display:flex; gap:10px; align-items:center; padding:10px 12px; }
-  .im .icon { width:40px; height:40px; border-radius:8px; background:#fff; display:grid; place-items:center; border:1px dashed var(--bad); font-size:10px; color:var(--bad); text-align:center; line-height:1.1; }
-  /* WhatsApp style */
-  .wa { background:#efeae2; }
-  .wa .bubble { max-width: 320px; margin-left:auto; background:#d9fdd3; border-radius: 8px; padding:4px; }
-  .wa .card { background:#cfe9c6; border-radius:6px; overflow:hidden; }
-  .wa .meta { padding: 6px 8px 8px; }
-  .wa .row { display:flex; gap:0; }
-  .wa .row .meta { flex:1; min-width:0; }
-  .wa .link { padding: 6px 6px 2px; color:#027eb5; font-size: 13px; word-break: break-all; }
-  /* Messenger style */
-  .ms { background:#fff; }
-  .ms .card { max-width: 300px; margin-left:auto; border-radius: 18px; overflow:hidden; border:1px solid #e4e6eb; background:#f0f2f5; }
-  .ms .meta { padding: 8px 12px 10px; }
-  .ms .row { display:flex; align-items:center; }
-  .ms .row .meta { flex:1; min-width:0; }
-  /* Facebook / LinkedIn feed */
-  .feed .card { border:1px solid #dadde1; border-radius: 6px; overflow:hidden; background:#fff; }
-  .feed .meta { padding: 10px 12px; background:#f0f2f5; }
-  .feed .up { text-transform: uppercase; font-size: 12px; color: var(--ink2); }
-  .li .meta { background:#fff; }
-  /* X style */
-  .x .card { border:1px solid #cfd9de; border-radius:16px; overflow:hidden; position:relative; }
-  .x .tag { position:absolute; left:12px; bottom:12px; background: rgba(0,0,0,.77); color:#fff; font-size:13px; padding: 2px 6px; border-radius: 4px; }
-  .x .below { color: #536471; font-size: 13px; margin-top:4px; }
-  .x .sumrow { display:flex; border:1px solid #cfd9de; border-radius:16px; overflow:hidden; }
-  .x .sumrow img { width:130px; height:130px; object-fit: cover; flex:none; border-right:1px solid #cfd9de; }
-  .x .sumrow .meta { padding: 12px; min-width:0; align-self:center; }
-  /* Slack / Discord / Telegram style */
-  .unfurl { display:grid; gap:4px; padding: 2px 0 2px 12px; border-left: 4px solid #dddddd; }
-  .unfurl .site { display:flex; gap:6px; align-items:center; font-size: 13px; font-weight:600; }
-  .unfurl .site img { width:16px; height:16px; }
-  .unfurl .t { color:#1264a3; }
-  .unfurl img.big { border-radius: 6px; width: 100%; max-width: 360px; margin-top: 6px; }
-  .dc { background:#313338; color:#dbdee1; }
-  .dc .embed { min-width:0; background:#2b2d31; border-left: 4px solid #1e293b; border-radius:4px; padding: 10px 14px 14px; display:grid; gap:6px; }
-  .dc .t { color:#00a8fc; } .dc .d { color:#dbdee1; } .dc .dom { color:#b5bac1; }
-  .dc img { border-radius:4px; width: 100%; max-width: 360px; }
-  .tg { background:#8fb08a33; }
-  .tg .bubble { background:#effdde; border-radius: 12px; padding: 8px 10px; max-width: 340px; margin-left:auto; }
-  .tg .q { border-left: 3px solid #3ca33c; padding-left: 8px; display:grid; gap:2px; }
-  .tg .q .site { color:#3ca33c; font-weight:600; font-size:13px; }
-  .tg .rowq { display:flex; gap:8px; }
-  .tg .rowq .sq { width:64px; height:64px; border-radius:6px; }
-  .gm { background:#fff; }
-  .gm .card { max-width: 300px; border-radius: 18px; overflow:hidden; background:#f1f3f4; }
-  .gm .meta { padding: 8px 12px 10px; }
-  /* N/A */
-  .na { display:grid; place-items:center; min-height: 140px; border: 2px dashed var(--rule); border-radius: 8px; color: var(--ink2); text-align:center; padding: 12px; }
-  /* icons */
-  .icons { display:flex; gap: 16px; flex-wrap: wrap; align-items:flex-end; }
-  .icons figure { margin:0; text-align:center; font-size:12px; color:var(--ink2); }
-  .icons .box { display:grid; place-items:center; background:#fff; border:1px solid var(--rule); }
-  .missing { border: 2px dashed var(--bad) !important; color: var(--bad); font-size: 11px; text-align:center; }
-  /* all images */
-  .all { display:grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 18px; }
-  .all figure { margin:0; } .all figcaption { font-size: 12px; color: var(--ink2); margin-top: 4px; }
-  table { border-collapse: collapse; width: 100%; background:#fff; margin-top: 14px; font-size: 14px; }
-  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  th { background: #e5e7eb; font-weight: 600; }
-</style>
-</head>
-<body>
-<main>
-  <h1>Link previews for falconridgemedia.ca</h1>
-  <p class="lead">How a shared link to your homepage shows up in each app, built from the site's real share image, title and description. Every page has its own image in the same style (all 19 at the bottom). Updated 2026-12-18: logo centred so it is never cut off, phone icons added. The earlier version is in <code>before/</code>.</p>
-  <p class="note"><strong>About this mockup:</strong> each panel is drawn to match that app's preview layout, using your real image and text. These are not screenshots from inside the apps; apps change their layouts from time to time. Once falconridgemedia.ca is connected, the free checkers each platform offers (Facebook's Sharing Debugger, LinkedIn's Post Inspector) show the real thing.</p>
+      /* iMessage style */
+      .im {
+        background: #fff;
+      }
+      .im .bubble {
+        max-width: 300px;
+        margin-left: auto;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #e9e9eb;
+      }
+      .im .meta {
+        padding: 8px 12px 10px;
+      }
+      .im .small {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+      }
+      .im .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        border: 1px dashed var(--bad);
+        font-size: 10px;
+        color: var(--bad);
+        text-align: center;
+        line-height: 1.1;
+      }
+      /* WhatsApp style */
+      .wa {
+        background: #efeae2;
+      }
+      .wa .bubble {
+        max-width: 320px;
+        margin-left: auto;
+        background: #d9fdd3;
+        border-radius: 8px;
+        padding: 4px;
+      }
+      .wa .card {
+        background: #cfe9c6;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .wa .meta {
+        padding: 6px 8px 8px;
+      }
+      .wa .row {
+        display: flex;
+        gap: 0;
+      }
+      .wa .row .meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .wa .link {
+        padding: 6px 6px 2px;
+        color: #027eb5;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      /* Messenger style */
+      .ms {
+        background: #fff;
+      }
+      .ms .card {
+        max-width: 300px;
+        margin-left: auto;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #e4e6eb;
+        background: #f0f2f5;
+      }
+      .ms .meta {
+        padding: 8px 12px 10px;
+      }
+      .ms .row {
+        display: flex;
+        align-items: center;
+      }
+      .ms .row .meta {
+        flex: 1;
+        min-width: 0;
+      }
+      /* Facebook / LinkedIn feed */
+      .feed .card {
+        border: 1px solid #dadde1;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .feed .meta {
+        padding: 10px 12px;
+        background: #f0f2f5;
+      }
+      .feed .up {
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--ink2);
+      }
+      .li .meta {
+        background: #fff;
+      }
+      /* X style */
+      .x .card {
+        border: 1px solid #cfd9de;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+      }
+      .x .tag {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(0, 0, 0, 0.77);
+        color: #fff;
+        font-size: 13px;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      .x .below {
+        color: #536471;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .x .sumrow {
+        display: flex;
+        border: 1px solid #cfd9de;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .x .sumrow img {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        flex: none;
+        border-right: 1px solid #cfd9de;
+      }
+      .x .sumrow .meta {
+        padding: 12px;
+        min-width: 0;
+        align-self: center;
+      }
+      /* Slack / Discord / Telegram style */
+      .unfurl {
+        display: grid;
+        gap: 4px;
+        padding: 2px 0 2px 12px;
+        border-left: 4px solid #dddddd;
+      }
+      .unfurl .site {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .unfurl .site img {
+        width: 16px;
+        height: 16px;
+      }
+      .unfurl .t {
+        color: #1264a3;
+      }
+      .unfurl img.big {
+        border-radius: 6px;
+        width: 100%;
+        max-width: 360px;
+        margin-top: 6px;
+      }
+      .dc {
+        background: #313338;
+        color: #dbdee1;
+      }
+      .dc .embed {
+        min-width: 0;
+        background: #2b2d31;
+        border-left: 4px solid #1e293b;
+        border-radius: 4px;
+        padding: 10px 14px 14px;
+        display: grid;
+        gap: 6px;
+      }
+      .dc .t {
+        color: #00a8fc;
+      }
+      .dc .d {
+        color: #dbdee1;
+      }
+      .dc .dom {
+        color: #b5bac1;
+      }
+      .dc img {
+        border-radius: 4px;
+        width: 100%;
+        max-width: 360px;
+      }
+      .tg {
+        background: #8fb08a33;
+      }
+      .tg .bubble {
+        background: #effdde;
+        border-radius: 12px;
+        padding: 8px 10px;
+        max-width: 340px;
+        margin-left: auto;
+      }
+      .tg .q {
+        border-left: 3px solid #3ca33c;
+        padding-left: 8px;
+        display: grid;
+        gap: 2px;
+      }
+      .tg .q .site {
+        color: #3ca33c;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .tg .rowq {
+        display: flex;
+        gap: 8px;
+      }
+      .tg .rowq .sq {
+        width: 64px;
+        height: 64px;
+        border-radius: 6px;
+      }
+      .gm {
+        background: #fff;
+      }
+      .gm .card {
+        max-width: 300px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #f1f3f4;
+      }
+      .gm .meta {
+        padding: 8px 12px 10px;
+      }
+      /* N/A */
+      .na {
+        display: grid;
+        place-items: center;
+        min-height: 140px;
+        border: 2px dashed var(--rule);
+        border-radius: 8px;
+        color: var(--ink2);
+        text-align: center;
+        padding: 12px;
+      }
+      /* icons */
+      .icons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .icons figure {
+        margin: 0;
+        text-align: center;
+        font-size: 12px;
+        color: var(--ink2);
+      }
+      .icons .box {
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border: 1px solid var(--rule);
+      }
+      .missing {
+        border: 2px dashed var(--bad) !important;
+        color: var(--bad);
+        font-size: 11px;
+        text-align: center;
+      }
+      /* all images */
+      .all {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+        margin-top: 18px;
+      }
+      .all figure {
+        margin: 0;
+      }
+      .all figcaption {
+        font-size: 12px;
+        color: var(--ink2);
+        margin-top: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      th {
+        background: #e5e7eb;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Link previews for falconridgemedia.ca</h1>
+      <p class="lead">
+        How a shared link to your homepage shows up in each app, built from the site's real share image, title and
+        description. Every page has its own image in the same style (all 19 at the bottom). Updated 2026-12-18: logo
+        centred so it is never cut off, phone icons added. The earlier version is in <code>before/</code>.
+      </p>
+      <p class="note">
+        <strong>About this mockup:</strong> each panel is drawn to match that app's preview layout, using your real
+        image and text. These are not screenshots from inside the apps; apps change their layouts from time to time.
+        Once falconridgemedia.ca is connected, the free checkers each platform offers (Facebook's Sharing Debugger,
+        LinkedIn's Post Inspector) show the real thing.
+      </p>
 
-  <h2>Summary</h2>
-  <table>
-    <thead><tr><th>Preview style</th><th>Used by</th><th>Shows your logo?</th></tr></thead>
-    <tbody>
-      <tr><td>Large image card</td><td>iMessage, WhatsApp, Messenger, Facebook, X, LinkedIn, Slack, Discord, Telegram, Google Messages</td><td class="ok">Yes: falcon and wordmark, top left of every share image</td></tr>
-      <tr><td>Small thumbnail (square crop)</td><td>WhatsApp and Messenger compact previews, Telegram, X summary card</td><td class="ok">Yes: the logo and heading sit in the middle of every image, so the square crop keeps them whole</td></tr>
-      <tr><td>Android Home Screen icon</td><td>Chrome on Android</td><td class="ok">Yes: the falcon on navy (192 and 512 px, safe inside the round mask)</td></tr>
-      <tr><td>Site icon beside the link</td><td>Slack, Discord, Google results, browser tabs</td><td class="ok">Yes: the falcon (favicon)</td></tr>
-      <tr><td>iPhone icon (Home Screen, some iMessage previews)</td><td>iOS, iPadOS</td><td class="ok">Yes: the falcon on navy (apple-touch-icon, 180 px)</td></tr>
-      <tr><td>Player card</td><td>Video and audio links</td><td>Not applicable: the site has no video or audio to play</td></tr>
-      <tr><td>App card</td><td>App Store and Google Play links</td><td>Not applicable: there is no mobile app</td></tr>
-    </tbody>
-  </table>
-  <p class="note"><strong>Right now, before launch:</strong> the share tags point at falconridgemedia.ca, which isn't connected yet. A link to falconridge-site.vercel.app shared today shows the title and description but <span class="bad">no image</span>. Everything below is how previews will look once the domain is live.</p>
+      <h2>Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Preview style</th>
+            <th>Used by</th>
+            <th>Shows your logo?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Large image card</td>
+            <td>iMessage, WhatsApp, Messenger, Facebook, X, LinkedIn, Slack, Discord, Telegram, Google Messages</td>
+            <td class="ok">Yes: falcon and wordmark, top left of every share image</td>
+          </tr>
+          <tr>
+            <td>Small thumbnail (square crop)</td>
+            <td>WhatsApp and Messenger compact previews, Telegram, X summary card</td>
+            <td class="ok">
+              Yes: the logo and heading sit in the middle of every image, so the square crop keeps them whole
+            </td>
+          </tr>
+          <tr>
+            <td>Android Home Screen icon</td>
+            <td>Chrome on Android</td>
+            <td class="ok">Yes: the falcon on navy (192 and 512 px, safe inside the round mask)</td>
+          </tr>
+          <tr>
+            <td>Site icon beside the link</td>
+            <td>Slack, Discord, Google results, browser tabs</td>
+            <td class="ok">Yes: the falcon (favicon)</td>
+          </tr>
+          <tr>
+            <td>iPhone icon (Home Screen, some iMessage previews)</td>
+            <td>iOS, iPadOS</td>
+            <td class="ok">Yes: the falcon on navy (apple-touch-icon, 180 px)</td>
+          </tr>
+          <tr>
+            <td>Player card</td>
+            <td>Video and audio links</td>
+            <td>Not applicable: the site has no video or audio to play</td>
+          </tr>
+          <tr>
+            <td>App card</td>
+            <td>App Store and Google Play links</td>
+            <td>Not applicable: there is no mobile app</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        <strong>Right now, before launch:</strong> the share tags point at falconridgemedia.ca, which isn't connected
+        yet. A link to falconridge-site.vercel.app shared today shows the title and description but
+        <span class="bad">no image</span>. Everything below is how previews will look once the domain is live.
+      </p>
 
-  <h2>1. Large image card</h2>
-  <p class="lead">The full 1200 × 630 image above the title. This is what most apps show. Each image also has a text description for screen readers (“The Falcon Ridge Media logo above the words …”).</p>
-  <div class="grid">
-    <section class="panel"><h3>iMessage</h3><p class="verdict ok">Logo shown</p>
-      <div class="chat im"><div class="bubble"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="dom">falconridgemedia.ca</div></div></div></div></section>
+      <h2>1. Large image card</h2>
+      <p class="lead">
+        The full 1200 × 630 image above the title. This is what most apps show. Each image also has a text description
+        for screen readers (“The Falcon Ridge Media logo above the words …”).
+      </p>
+      <div class="grid">
+        <section class="panel">
+          <h3>iMessage</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="chat im">
+            <div class="bubble">
+              <img class="ar" src="og/home.png" alt="" />
+              <div class="meta">
+                <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                <div class="dom">falconridgemedia.ca</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel"><h3>WhatsApp (large)</h3><p class="verdict ok">Logo shown</p>
-      <div class="chat wa"><div class="bubble"><div class="card"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses, and helps you get found on Google and AI search.</div><div class="dom">falconridgemedia.ca</div></div></div><div class="link">https://falconridgemedia.ca</div></div></div></section>
+        <section class="panel">
+          <h3>WhatsApp (large)</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="chat wa">
+            <div class="bubble">
+              <div class="card">
+                <img class="ar" src="og/home.png" alt="" />
+                <div class="meta">
+                  <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                  <div class="d clamp2">
+                    Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta
+                    businesses, and helps you get found on Google and AI search.
+                  </div>
+                  <div class="dom">falconridgemedia.ca</div>
+                </div>
+              </div>
+              <div class="link">https://falconridgemedia.ca</div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel"><h3>Messenger (large)</h3><p class="verdict ok">Logo shown</p>
-      <div class="chat ms"><div class="card"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="dom">falconridgemedia.ca</div></div></div></div></section>
+        <section class="panel">
+          <h3>Messenger (large)</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="chat ms">
+            <div class="card">
+              <img class="ar" src="og/home.png" alt="" />
+              <div class="meta">
+                <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                <div class="dom">falconridgemedia.ca</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel feed"><h3>Facebook post</h3><p class="verdict ok">Logo shown</p>
-      <div class="card"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="up">falconridgemedia.ca</div><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d clamp1">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses…</div></div></div></section>
+        <section class="panel feed">
+          <h3>Facebook post</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="card">
+            <img class="ar" src="og/home.png" alt="" />
+            <div class="meta">
+              <div class="up">falconridgemedia.ca</div>
+              <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+              <div class="d clamp1">
+                Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses…
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel feed li"><h3>LinkedIn post</h3><p class="verdict ok">Logo shown</p>
-      <div class="card"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="dom">falconridgemedia.ca</div></div></div></section>
+        <section class="panel feed li">
+          <h3>LinkedIn post</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="card">
+            <img class="ar" src="og/home.png" alt="" />
+            <div class="meta">
+              <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+              <div class="dom">falconridgemedia.ca</div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel x"><h3>X (summary_large_image)</h3><p class="verdict ok">Logo shown (X crops to 2:1, the logo stays)</p>
-      <div class="card"><img class="ar2" src="og/home.png" alt=""><span class="tag">falconridgemedia.ca</span></div><div class="below">From falconridgemedia.ca</div></section>
+        <section class="panel x">
+          <h3>X (summary_large_image)</h3>
+          <p class="verdict ok">Logo shown (X crops to 2:1, the logo stays)</p>
+          <div class="card">
+            <img class="ar2" src="og/home.png" alt="" /><span class="tag">falconridgemedia.ca</span>
+          </div>
+          <div class="below">From falconridgemedia.ca</div>
+        </section>
 
-    <section class="panel"><h3>Slack</h3><p class="verdict ok">Logo shown, falcon icon beside the site name</p>
-      <div class="unfurl"><div class="site"><img src="favicon.svg" alt="">Falcon Ridge Media</div><div class="t">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses, and helps you get found on Google and AI search.</div><img class="big" src="og/home.png" alt=""></div></section>
+        <section class="panel">
+          <h3>Slack</h3>
+          <p class="verdict ok">Logo shown, falcon icon beside the site name</p>
+          <div class="unfurl">
+            <div class="site"><img src="favicon.svg" alt="" />Falcon Ridge Media</div>
+            <div class="t">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+            <div class="d">
+              Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses,
+              and helps you get found on Google and AI search.
+            </div>
+            <img class="big" src="og/home.png" alt="" />
+          </div>
+        </section>
 
-    <section class="panel chat dc"><h3 style="color:#fff">Discord</h3><p class="verdict" style="color:#4ade80">Logo shown</p>
-      <div class="embed"><div class="dom">Falcon Ridge Media</div><div class="t">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses, and helps you get found on Google and AI search.</div><img src="og/home.png" alt=""></div></section>
+        <section class="panel chat dc">
+          <h3 style="color: #fff">Discord</h3>
+          <p class="verdict" style="color: #4ade80">Logo shown</p>
+          <div class="embed">
+            <div class="dom">Falcon Ridge Media</div>
+            <div class="t">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+            <div class="d">
+              Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses,
+              and helps you get found on Google and AI search.
+            </div>
+            <img src="og/home.png" alt="" />
+          </div>
+        </section>
 
-    <section class="panel"><h3>Telegram (large)</h3><p class="verdict ok">Logo shown</p>
-      <div class="chat tg"><div class="bubble"><div class="q"><span class="site">Falcon Ridge Media</span><span class="t">Web design for Lethbridge businesses | Falcon Ridge Media</span><span class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta businesses…</span><img class="ar" style="border-radius:6px;margin-top:4px" src="og/home.png" alt=""></div></div></div></section>
+        <section class="panel">
+          <h3>Telegram (large)</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="chat tg">
+            <div class="bubble">
+              <div class="q">
+                <span class="site">Falcon Ridge Media</span
+                ><span class="t">Web design for Lethbridge businesses | Falcon Ridge Media</span
+                ><span class="d clamp2"
+                  >Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge and southern Alberta
+                  businesses…</span
+                ><img class="ar" style="border-radius: 6px; margin-top: 4px" src="og/home.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel"><h3>Google Messages (Android)</h3><p class="verdict ok">Logo shown</p>
-      <div class="chat gm"><div class="card"><img class="ar" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="dom">falconridgemedia.ca</div></div></div></div></section>
-  </div>
+        <section class="panel">
+          <h3>Google Messages (Android)</h3>
+          <p class="verdict ok">Logo shown</p>
+          <div class="chat gm">
+            <div class="card">
+              <img class="ar" src="og/home.png" alt="" />
+              <div class="meta">
+                <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                <div class="dom">falconridgemedia.ca</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-  <h2>2. Small thumbnail (square crop)</h2>
-  <p class="lead">Compact previews crop the middle square out of the share image. The logo and heading now sit inside that square, so they stay whole.</p>
-  <div class="grid">
-    <section class="panel"><h3>WhatsApp (compact)</h3><p class="verdict ok">Logo shown, nothing cut off</p>
-      <div class="chat wa"><div class="bubble"><div class="card row"><img class="sq" src="og/home.png" alt=""><div class="meta"><div class="t clamp1">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge…</div><div class="dom">falconridgemedia.ca</div></div></div><div class="link">https://falconridgemedia.ca</div></div></div></section>
+      <h2>2. Small thumbnail (square crop)</h2>
+      <p class="lead">
+        Compact previews crop the middle square out of the share image. The logo and heading now sit inside that square,
+        so they stay whole.
+      </p>
+      <div class="grid">
+        <section class="panel">
+          <h3>WhatsApp (compact)</h3>
+          <p class="verdict ok">Logo shown, nothing cut off</p>
+          <div class="chat wa">
+            <div class="bubble">
+              <div class="card row">
+                <img class="sq" src="og/home.png" alt="" />
+                <div class="meta">
+                  <div class="t clamp1">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                  <div class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites for Lethbridge…</div>
+                  <div class="dom">falconridgemedia.ca</div>
+                </div>
+              </div>
+              <div class="link">https://falconridgemedia.ca</div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel"><h3>Messenger (compact)</h3><p class="verdict ok">Logo shown, nothing cut off</p>
-      <div class="chat ms"><div class="card row"><img class="sq" src="og/home.png" alt=""><div class="meta"><div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="dom">falconridgemedia.ca</div></div></div></div></section>
+        <section class="panel">
+          <h3>Messenger (compact)</h3>
+          <p class="verdict ok">Logo shown, nothing cut off</p>
+          <div class="chat ms">
+            <div class="card row">
+              <img class="sq" src="og/home.png" alt="" />
+              <div class="meta">
+                <div class="t clamp2">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+                <div class="dom">falconridgemedia.ca</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel"><h3>Telegram (small)</h3><p class="verdict ok">Logo shown, nothing cut off</p>
-      <div class="chat tg"><div class="bubble"><div class="q rowq"><div style="display:grid;gap:2px;min-width:0"><span class="site">Falcon Ridge Media</span><span class="t clamp1">Web design for Lethbridge businesses</span><span class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites…</span></div><img class="sq" src="og/home.png" alt=""></div></div></div></section>
+        <section class="panel">
+          <h3>Telegram (small)</h3>
+          <p class="verdict ok">Logo shown, nothing cut off</p>
+          <div class="chat tg">
+            <div class="bubble">
+              <div class="q rowq">
+                <div style="display: grid; gap: 2px; min-width: 0">
+                  <span class="site">Falcon Ridge Media</span
+                  ><span class="t clamp1">Web design for Lethbridge businesses</span
+                  ><span class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites…</span>
+                </div>
+                <img class="sq" src="og/home.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="panel x"><h3>X (summary card)</h3><p class="verdict ok">Logo shown, nothing cut off (only used if a page asks for the small card; yours ask for the large one)</p>
-      <div class="sumrow"><img src="og/home.png" alt=""><div class="meta"><div class="dom">falconridgemedia.ca</div><div class="clamp1">Web design for Lethbridge businesses | Falcon Ridge Media</div><div class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites…</div></div></div></section>
-  </div>
+        <section class="panel x">
+          <h3>X (summary card)</h3>
+          <p class="verdict ok">
+            Logo shown, nothing cut off (only used if a page asks for the small card; yours ask for the large one)
+          </p>
+          <div class="sumrow">
+            <img src="og/home.png" alt="" />
+            <div class="meta">
+              <div class="dom">falconridgemedia.ca</div>
+              <div class="clamp1">Web design for Lethbridge businesses | Falcon Ridge Media</div>
+              <div class="d clamp2">Falcon Ridge Media builds fast, mobile-friendly websites…</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-  <h2>3. Icons</h2>
-  <p class="lead">The small square icons apps and phones show next to your name or on a Home Screen.</p>
-  <div class="panel" style="margin-top:18px">
-    <div class="icons">
-      <figure><div class="box" style="width:32px;height:32px"><img src="favicon.svg" width="20" height="20" alt=""></div><figcaption>Browser tab<br><span class="ok">Falcon</span></figcaption></figure>
-      <figure><div class="box" style="width:48px;height:48px;border-radius:50%"><img src="favicon.svg" width="28" height="28" alt=""></div><figcaption>Google results<br><span class="ok">Falcon</span></figcaption></figure>
-      <figure><img src="apple-touch-icon.png" width="72" height="72" style="border-radius:16px" alt=""><figcaption>iPhone Home Screen<br><span class="ok">Falcon</span></figcaption></figure>
-      <figure><img src="icon-512.png" width="72" height="72" style="border-radius:50%" alt=""><figcaption>Android Home Screen<br><span class="ok">Falcon</span></figcaption></figure>
-    </div>
-  </div>
+      <h2>3. Icons</h2>
+      <p class="lead">The small square icons apps and phones show next to your name or on a Home Screen.</p>
+      <div class="panel" style="margin-top: 18px">
+        <div class="icons">
+          <figure>
+            <div class="box" style="width: 32px; height: 32px">
+              <img src="favicon.svg" width="20" height="20" alt="" />
+            </div>
+            <figcaption>Browser tab<br /><span class="ok">Falcon</span></figcaption>
+          </figure>
+          <figure>
+            <div class="box" style="width: 48px; height: 48px; border-radius: 50%">
+              <img src="favicon.svg" width="28" height="28" alt="" />
+            </div>
+            <figcaption>Google results<br /><span class="ok">Falcon</span></figcaption>
+          </figure>
+          <figure>
+            <img src="apple-touch-icon.png" width="72" height="72" style="border-radius: 16px" alt="" />
+            <figcaption>iPhone Home Screen<br /><span class="ok">Falcon</span></figcaption>
+          </figure>
+          <figure>
+            <img src="icon-512.png" width="72" height="72" style="border-radius: 50%" alt="" />
+            <figcaption>Android Home Screen<br /><span class="ok">Falcon</span></figcaption>
+          </figure>
+        </div>
+      </div>
 
-  <h2>4. Player and app cards</h2>
-  <div class="grid">
-    <section class="panel"><h3>Player card</h3><div class="na">Not applicable.<br>Used for video and audio links. The site has none.</div></section>
-    <section class="panel"><h3>App card</h3><div class="na">Not applicable.<br>Used for App Store and Google Play links. There is no app.</div></section>
-  </div>
+      <h2>4. Player and app cards</h2>
+      <div class="grid">
+        <section class="panel">
+          <h3>Player card</h3>
+          <div class="na">Not applicable.<br />Used for video and audio links. The site has none.</div>
+        </section>
+        <section class="panel">
+          <h3>App card</h3>
+          <div class="na">Not applicable.<br />Used for App Store and Google Play links. There is no app.</div>
+        </section>
+      </div>
 
-  <h2>All 19 share images</h2>
-  <p class="lead">Each page shares its own image. All show the stacked logo in the centre, with the page heading under it.</p>
-  <div class="all">
-    <figure><img class="ar" src="og/home.png" alt=""><figcaption>Home</figcaption></figure>
-    <figure><img class="ar" src="og/services.png" alt=""><figcaption>Services</figcaption></figure>
-    <figure><img class="ar" src="og/services-web-design.png" alt=""><figcaption>Website design</figcaption></figure>
-    <figure><img class="ar" src="og/services-website-redesign.png" alt=""><figcaption>Website redesign</figcaption></figure>
-    <figure><img class="ar" src="og/services-hosting-maintenance.png" alt=""><figcaption>Hosting and care</figcaption></figure>
-    <figure><img class="ar" src="og/services-google-business-profile.png" alt=""><figcaption>Google Business Profile</figcaption></figure>
-    <figure><img class="ar" src="og/services-local-seo.png" alt=""><figcaption>Local SEO</figcaption></figure>
-    <figure><img class="ar" src="og/services-ai-search-visibility.png" alt=""><figcaption>AI search visibility</figcaption></figure>
-    <figure><img class="ar" src="og/services-business-automations.png" alt=""><figcaption>Business automations</figcaption></figure>
-    <figure><img class="ar" src="og/work.png" alt=""><figcaption>Work</figcaption></figure>
-    <figure><img class="ar" src="og/work-hansens-excavating.png" alt=""><figcaption>Hansen’s Excavating</figcaption></figure>
-    <figure><img class="ar" src="og/pricing.png" alt=""><figcaption>Pricing</figcaption></figure>
-    <figure><img class="ar" src="og/about.png" alt=""><figcaption>About</figcaption></figure>
-    <figure><img class="ar" src="og/free-audit.png" alt=""><figcaption>Free audit</figcaption></figure>
-    <figure><img class="ar" src="og/contact.png" alt=""><figcaption>Contact</figcaption></figure>
-    <figure><img class="ar" src="og/faq.png" alt=""><figcaption>FAQ</figcaption></figure>
-    <figure><img class="ar" src="og/privacy.png" alt=""><figcaption>Privacy</figcaption></figure>
-    <figure><img class="ar" src="og/terms.png" alt=""><figcaption>Terms</figcaption></figure>
-    <figure><img class="ar" src="og/default.png" alt=""><figcaption>Default (any page without its own)</figcaption></figure>
-  </div>
-</main>
-</body>
+      <h2>All 19 share images</h2>
+      <p class="lead">
+        Each page shares its own image. All show the stacked logo in the centre, with the page heading under it.
+      </p>
+      <div class="all">
+        <figure>
+          <img class="ar" src="og/home.png" alt="" />
+          <figcaption>Home</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services.png" alt="" />
+          <figcaption>Services</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-web-design.png" alt="" />
+          <figcaption>Website design</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-website-redesign.png" alt="" />
+          <figcaption>Website redesign</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-hosting-maintenance.png" alt="" />
+          <figcaption>Hosting and care</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-google-business-profile.png" alt="" />
+          <figcaption>Google Business Profile</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-local-seo.png" alt="" />
+          <figcaption>Local SEO</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-ai-search-visibility.png" alt="" />
+          <figcaption>AI search visibility</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/services-business-automations.png" alt="" />
+          <figcaption>Business automations</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/work.png" alt="" />
+          <figcaption>Work</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/work-hansens-excavating.png" alt="" />
+          <figcaption>Hansen’s Excavating</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/pricing.png" alt="" />
+          <figcaption>Pricing</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/about.png" alt="" />
+          <figcaption>About</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/free-audit.png" alt="" />
+          <figcaption>Free audit</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/contact.png" alt="" />
+          <figcaption>Contact</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/faq.png" alt="" />
+          <figcaption>FAQ</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/privacy.png" alt="" />
+          <figcaption>Privacy</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/terms.png" alt="" />
+          <figcaption>Terms</figcaption>
+        </figure>
+        <figure>
+          <img class="ar" src="og/default.png" alt="" />
+          <figcaption>Default (any page without its own)</figcaption>
+        </figure>
+      </div>
+    </main>
+  </body>
 </html>

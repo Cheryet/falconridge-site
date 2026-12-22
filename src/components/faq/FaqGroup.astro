@@ -14,18 +14,18 @@ const { group } = Astro.props;
 ---
 
 <section id={group.id} aria-labelledby={`${group.id}-title`} class="scroll-mt-28">
-  <h2 id={`${group.id}-title`} class="max-w-[16ch]">{group.title}</h2>
+  <h2 id={`${group.id}-title`} class="max-w-[16ch]">
+    {group.title}
+  </h2>
   <p class="lead mt-5 text-ink-2">{group.blurb}</p>
   <ul class="mt-10 border-t border-ink" role="list">
-    {
-      group.items.map((item) => (
-        <li id={item.id} class="scroll-mt-28">
-          <FaqRow question={item.question}>
-            <FaqAnswer parts={item.answer} />
-          </FaqRow>
-        </li>
-      ))
-    }
+    {group.items.map((item) => (
+      <li id={item.id} class="scroll-mt-28">
+        <FaqRow question={item.question}>
+          <FaqAnswer parts={item.answer} />
+        </FaqRow>
+      </li>
+    ))}
   </ul>
 </section>
 

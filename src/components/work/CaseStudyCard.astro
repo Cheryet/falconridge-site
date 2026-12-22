@@ -40,7 +40,8 @@ const facts = [
         src={study.image}
         alt={study.imageAlt}
         widths={[640, 960, 1280, 1440]}
-        sizes="(min-width: 1440px) 1312px, calc(100vw - 2.5rem)" priority={eager}
+        sizes="(min-width: 1440px) 1312px, calc(100vw - 2.5rem)"
+        priority={eager}
         class="rounded-lg"
       />
     </div>
@@ -48,7 +49,11 @@ const facts = [
   </figure>
 
   <div class="col-span-12 lg:col-span-5">
-    {study.concept && <Badge variant="tag" className="mb-4">Concept</Badge>}
+    {study.concept && (
+      <Badge variant="tag" className="mb-4">
+        Concept
+      </Badge>
+    )}
     <H class="text-[length:var(--text-section)] leading-[1.04] font-(--display-weight) tracking-[-0.025em]">
       <a
         href={study.href}
@@ -61,14 +66,12 @@ const facts = [
   </div>
 
   <dl class="col-span-12 border-t border-ink lg:col-span-7 lg:col-start-6 lg:mt-3">
-    {
-      facts.map((f) => (
-        <div class="grid gap-1 border-b border-rule py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] sm:gap-8">
-          <dt class="text-[0.9375rem] text-ink-2">{f.label}</dt>
-          <dd class="font-semibold">{f.value}</dd>
-        </div>
-      ))
-    }
+    {facts.map((f) => (
+      <div class="grid gap-1 border-b border-rule py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] sm:gap-8">
+        <dt class="text-[0.9375rem] text-ink-2">{f.label}</dt>
+        <dd class="font-semibold">{f.value}</dd>
+      </div>
+    ))}
   </dl>
   <!-- The foot row; the stretched title link is the accessible name, so this stays hidden from assistive tech. -->
   <div

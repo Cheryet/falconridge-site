@@ -141,7 +141,6 @@ No secret values were exposed in this work. Nothing needs rotating. The only key
 - [ ] Submit `sitemap-index.xml` in Google Search Console.
 - [ ] The Google Business Profile's name, phone and website match the site footer exactly.
 
-
 ## Live test (2026-12-17)
 
 Deployed to https://falconridge-site.vercel.app (Vercel Hobby, for testing). Both forms delivered real emails to the Gmail inbox through Resend, with the Turnstile check passing. The first deploy's form functions crashed because the ES module imports had no `.js` extension; fixed in `a1b11b3`. Live checks: 19 routes at 320, 390 and 1440 px, 0 axe violations, all links fine, all security headers set.

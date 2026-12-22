@@ -3,7 +3,10 @@
  * Masthead, one line and one landmark: the first three links on the left, the wordmark centred, the last two and the audit on the right.
  * Each link is a full-height tab: a gold bar marks the current page, an ink-3 bar draws in on hover (styles in src/styles/nav.css).
  * "Services" is a link to /services with a small disclosure button beside it that opens the services menu (native popover, no JS).
- * Under 64rem the links go behind the menu button (MobileMenu, a native dialog) and the wordmark moves to the left edge.
+ * Under 80rem the links go behind the menu button (MobileMenu, a native dialog) and the wordmark moves to the left edge,
+ * with a tap-to-call button beside the menu button so the phone number is one tap away on the first screen.
+ * The switch is at 80rem, not 64rem: the full masthead needs about 1216px, and between 1024 and 1200 the centred
+ * wordmark ran into About (launch audit F1, 2026-12-21).
  */
 import { nav, primaryCta, site, isTBD } from "@/config/site";
 import { Phone } from "lucide-react";
@@ -18,7 +21,8 @@ const path =
     .replace(/\/index$/, "")
     .replace(/\/$/, "") || "/";
 // Work points straight at the case study for now, so any /work page marks it current.
-const isCurrent = (href: string) => path === href || path.startsWith(href + "/") || (href.startsWith("/work/") && path.startsWith("/work"));
+const isCurrent = (href: string) =>
+  path === href || path.startsWith(href + "/") || (href.startsWith("/work/") && path.startsWith("/work"));
 const left = nav.slice(0, 3);
 const right = nav.slice(3);
 ---
@@ -26,58 +30,66 @@ const right = nav.slice(3);
 <header class="site-header sticky top-0 z-(--z-sticky-nav) border-b border-rule bg-paper [@media(max-height:30rem)]:static">
   <nav
     aria-label="Main"
-    class="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-6 lg:h-[4.5rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+    class="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-6 xl:h-[4.5rem] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
   >
-    <ul class="-ml-4 hidden items-stretch self-stretch lg:flex">
-      {
-        left.map((item) =>
-          item.href === "/services" ? (
-            <ServicesMenu item={item} path={path} current={isCurrent(item.href)} />
-          ) : (
-            <li class="flex">
-              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
-                {item.label}
-              </a>
-            </li>
-          ),
-        )
-      }
+    <ul class="-ml-4 hidden items-stretch self-stretch xl:flex">
+      {left.map((item) =>
+        item.href === "/services" ? (
+          <ServicesMenu item={item} path={path} current={isCurrent(item.href)} />
+        ) : (
+          <li class="flex">
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
+              {item.label}
+            </a>
+          </li>
+        ),
+      )}
     </ul>
 
-    <a href="/" class="-m-2 flex shrink-0 items-center p-2 lg:justify-self-center" aria-label={`${site.name}, home`}>
-      <img src="/logo.svg" alt="" width="177" height="32" class="h-7 w-auto lg:h-9" />
+    <a href="/" class="-m-2 flex shrink-0 items-center p-2 xl:justify-self-center" aria-label={`${site.name}, home`}>
+      <img src="/logo.svg" alt="" width="177" height="32" class="h-7 w-auto xl:h-9" />
     </a>
 
-    <div class="hidden items-stretch justify-end self-stretch lg:flex">
+    <div class="hidden items-stretch justify-end self-stretch xl:flex">
       <ul class="flex items-stretch">
-        {
-          right.map((item) => (
-            <li class="flex">
-              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+        {right.map((item) => (
+          <li class="flex">
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="nav-tab">
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
-      {
-        !isTBD(site.phone) && (
-          <a href={`tel:${site.phoneHref}`} class="nav-phone ml-2 inline-flex items-center gap-2 self-center rounded-sm px-2 py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap text-ink tabular-nums hover:text-link">
-            <Phone aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
-            <span class="visually-hidden">Call </span>
-            {site.phone}
-          </a>
-        )
-      }
+      {!isTBD(site.phone) && (
+        <a
+          href={`tel:${site.phoneHref}`}
+          class="nav-phone ml-2 inline-flex items-center gap-2 self-center rounded-sm px-2 py-2.5 text-[0.9375rem] font-semibold whitespace-nowrap text-ink tabular-nums hover:text-link"
+        >
+          <Phone aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+          <span class="visually-hidden">Call </span>
+          {site.phone}
+        </a>
+      )}
       <ButtonLink
         href={primaryCta.href}
         arrow={false}
         class="ml-3 h-10 self-center px-4"
-        aria-current={isCurrent(primaryCta.href) ? "page" : undefined}>Free audit</ButtonLink
+        aria-current={isCurrent(primaryCta.href) ? "page" : undefined}
       >
+        Free audit
+      </ButtonLink>
     </div>
 
-    <div class="col-start-3 justify-self-end lg:hidden">
+    <div class="col-start-3 flex items-center gap-1 justify-self-end xl:hidden">
+      {!isTBD(site.phone) && (
+        <a
+          href={`tel:${site.phoneHref}`}
+          class="inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-paper-2"
+          aria-label={`Call ${site.phone}`}
+        >
+          <Phone aria-hidden="true" className="size-5" strokeWidth={2} />
+        </a>
+      )}
       <MobileMenu items={nav} cta={primaryCta} path={path} />
     </div>
   </nav>

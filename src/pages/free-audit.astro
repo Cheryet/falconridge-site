@@ -13,6 +13,7 @@ import FAQ from "@/components/sections/FAQ.astro";
 import StepLine from "@/components/sections/StepLine.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import AuditForm from "@/components/forms/AuditForm.astro";
+import MobileCollapse from "@/components/MobileCollapse.astro";
 import { Gauge, Smartphone, MapPin, MessageSquareText } from "lucide-react";
 import { site } from "@/config/site";
 import { faqPage } from "@/lib/schema";
@@ -29,7 +30,12 @@ import {
 
 const endpoint: string | undefined = import.meta.env.PUBLIC_FORM_ENDPOINT_AUDIT || undefined;
 
-const checkIcons = { gauge: Gauge, smartphone: Smartphone, "map-pin": MapPin, "message-square-text": MessageSquareText };
+const checkIcons = {
+  gauge: Gauge,
+  smartphone: Smartphone,
+  "map-pin": MapPin,
+  "message-square-text": MessageSquareText,
+};
 const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text-ink-2";
 ---
 
@@ -45,7 +51,9 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
       <div class="col-span-12 lg:col-span-5 lg:row-start-1 lg:pr-8">
         <!-- Below lg the form sits right under the hero, whose h1 says the same thing: the heading stays for screen readers
              (it labels the section) and only the short line shows. -->
-        <h2 id="audit-form-title" class="max-w-[12ch] max-lg:sr-only">{auditForm.heading}</h2>
+        <h2 id="audit-form-title" class="max-w-[12ch] max-lg:sr-only">
+          {auditForm.heading}
+        </h2>
         <p class="lead max-w-[40ch] text-ink-2 lg:mt-4">{auditForm.intro}</p>
       </div>
 
@@ -66,14 +74,17 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
             <dt class={factTitle}>The audit is</dt>
             <dd class="mt-3">
               <ul class="flex flex-wrap gap-x-8 gap-y-2" role="list">
-                {auditHero.reassurance.map((r) => <li class="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{r}</li>)}
+                {auditHero.reassurance.map((r) => (
+                  <li class="font-display text-xl font-semibold tracking-[-0.015em] text-ink">{r}</li>
+                ))}
               </ul>
             </dd>
           </div>
           <div class="border-b border-rule py-6">
             <dt class={factTitle}>When you’ll hear back</dt>
             <dd class="mt-3 max-w-[44ch] text-[1.0625rem] text-ink">
-              I’ll confirm I’ve got your request {site.responseTime}. Your written review follows within {site.auditTurnaround}.
+              I’ll confirm I’ve got your request {site.responseTime}. Your written review follows within{" "}
+              {site.auditTurnaround}.
             </dd>
           </div>
         </dl>
@@ -83,29 +94,39 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
   <section class="section-l border-t border-rule bg-card" aria-labelledby="audit-checks-title">
     <div class="container-page">
-      <h2 id="audit-checks-title" class="max-w-[14ch]">{auditChecks.heading}</h2>
+      <h2 id="audit-checks-title" class="max-w-[14ch]">
+        {auditChecks.heading}
+      </h2>
       <p class="lead mt-5 text-ink-2">{auditChecks.lead}</p>
-      <ul class="mt-12 border-t border-ink" role="list">
-        {
-          auditChecks.items.map((item) => {
+      <!-- On phones and tablets the four checks fold behind one row (launch audit F4); the lead already names them. -->
+      <MobileCollapse label={`See the ${auditChecks.items.length} checks`} class="mt-8 lg:mt-12">
+        <ul class="border-t border-ink" role="list">
+          {auditChecks.items.map((item) => {
             const Icon = checkIcons[item.icon];
             return (
-              <li class="grid-12 min-h-24 items-baseline gap-y-2 border-b border-rule py-7">
+              <li class="grid-12 items-baseline gap-y-2 border-b border-rule py-5 lg:min-h-24 lg:py-7">
                 <h3 class="col-span-12 flex items-center gap-4 text-xl md:col-span-5">
                   <Icon className="size-6 shrink-0 text-ink-2" strokeWidth={1.75} aria-hidden="true" />
                   {item.title}
                 </h3>
-                <p class="col-span-12 max-w-[60ch] pl-10 text-[1.0625rem] leading-7 text-ink-2 md:col-span-7 md:pl-0">{item.body}</p>
+                <p class="col-span-12 max-w-[60ch] pl-10 text-[1.0625rem] leading-7 text-ink-2 md:col-span-7 md:pl-0">
+                  {item.body}
+                </p>
               </li>
             );
-          })
-        }
-      </ul>
+          })}
+        </ul>
+      </MobileCollapse>
       <div class="grid-12 mt-10 gap-y-2 rounded-lg bg-paper-3 px-6 py-8 sm:px-8">
         <h3 class="col-span-12 text-xl md:col-span-5">{auditNoSite.heading}</h3>
         <div class="col-span-12 md:col-span-7">
           <p class="max-w-[60ch] text-[1.0625rem] leading-7 text-ink">{auditNoSite.body}</p>
-          <a href={auditNoSite.link.href} class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-link underline underline-offset-4 hover:no-underline">{auditNoSite.link.label}</a>
+          <a
+            href={auditNoSite.link.href}
+            class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            {auditNoSite.link.label}
+          </a>
         </div>
       </div>
     </div>
@@ -113,7 +134,9 @@ const factTitle = "font-body text-[0.9375rem] font-semibold tracking-normal text
 
   <section class="section" aria-labelledby="audit-steps-title">
     <div class="container-page">
-      <h2 id="audit-steps-title" class="max-w-[14ch]">{auditSteps.heading}</h2>
+      <h2 id="audit-steps-title" class="max-w-[14ch]">
+        {auditSteps.heading}
+      </h2>
       <StepLine steps={auditSteps.items} class="mt-12" />
     </div>
   </section>

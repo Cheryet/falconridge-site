@@ -53,14 +53,12 @@ const caseSchema = {
       caption="The services section of Hansen’s Excavating in Taber, a site I built."
     />
     <dl class="mt-10 grid gap-x-8 border-t border-ink sm:grid-cols-2 lg:mt-12">
-      {
-        c.facts.map((f) => (
-          <div class="border-b border-rule py-4 sm:last:odd:col-span-2">
-            <dt class="text-sm text-ink-2">{f.label}</dt>
-            <dd class="mt-1 font-semibold text-ink">{f.value}</dd>
-          </div>
-        ))
-      }
+      {c.facts.map((f) => (
+        <div class="border-b border-rule py-4 sm:last:odd:col-span-2">
+          <dt class="text-sm text-ink-2">{f.label}</dt>
+          <dd class="mt-1 font-semibold text-ink">{f.value}</dd>
+        </div>
+      ))}
     </dl>
   </PageHero>
 
@@ -106,17 +104,19 @@ const caseSchema = {
   <!-- Split: the challenge -->
   <section class="section border-t border-rule bg-card" aria-labelledby="challenge">
     <div class="container-page grid-12 gap-y-8">
-      <h2 id="challenge" class="col-span-12 max-w-[10ch] lg:col-span-5">{c.challengeTitle}</h2>
+      <h2 id="challenge" class="col-span-12 max-w-[10ch] lg:col-span-5">
+        {c.challengeTitle}
+      </h2>
       <div class="col-span-12 lg:col-span-7 lg:col-start-6">
         <p class="max-w-[52ch] text-[1.0625rem] leading-7 text-ink-2">{c.challengeIntro}</p>
         <ol class="mt-8 border-t border-ink [counter-reset:q]">
-          {
-            c.challengeQuestions.map((q) => (
-              <li class="flex items-baseline gap-5 border-b border-rule py-6 [counter-increment:q] before:w-6 before:shrink-0 before:text-[0.9375rem] before:font-semibold before:text-gold-ink before:tabular-nums before:content-[counter(q)]">
-                <p class="max-w-[22ch] font-display text-[length:var(--text-statement)] leading-[1.15] font-(--display-weight) tracking-[-0.025em] text-ink">{q}</p>
-              </li>
-            ))
-          }
+          {c.challengeQuestions.map((q) => (
+            <li class="flex items-baseline gap-5 border-b border-rule py-6 [counter-increment:q] before:w-6 before:shrink-0 before:text-[0.9375rem] before:font-semibold before:text-gold-ink before:tabular-nums before:content-[counter(q)]">
+              <p class="max-w-[22ch] font-display text-[length:var(--text-statement)] leading-[1.15] font-(--display-weight) tracking-[-0.025em] text-ink">
+                {q}
+              </p>
+            </li>
+          ))}
         </ol>
         {c.brief && <p class="mt-8 border-t border-rule pt-5 text-[1.0625rem] leading-7">{c.brief}</p>}
       </div>
@@ -127,18 +127,20 @@ const caseSchema = {
   <section class="section-l border-t border-rule" aria-labelledby="built">
     <div class="container-page">
       <div class="grid-12 items-end gap-y-5">
-        <h2 id="built" class="col-span-12 lg:col-span-5">{c.builtTitle}</h2>
+        <h2 id="built" class="col-span-12 lg:col-span-5">
+          {c.builtTitle}
+        </h2>
         <p class="lead col-span-12 text-ink-2 lg:col-span-6 lg:col-start-7">{c.builtLead}</p>
       </div>
       <dl class="mt-12 border-t border-ink lg:mt-16">
-        {
-          c.features.map((f) => (
-            <div class="grid-12 gap-y-2 border-b border-rule py-7 lg:py-11">
-              <dt class="col-span-12 font-display text-xl font-semibold tracking-[-0.015em] lg:col-span-5">{f.title}</dt>
-              <dd class="col-span-12 max-w-[56ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-7 lg:col-start-6">{f.body}</dd>
-            </div>
-          ))
-        }
+        {c.features.map((f) => (
+          <div class="grid-12 gap-y-2 border-b border-rule py-7 lg:py-11">
+            <dt class="col-span-12 font-display text-xl font-semibold tracking-[-0.015em] lg:col-span-5">{f.title}</dt>
+            <dd class="col-span-12 max-w-[56ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-7 lg:col-start-6">
+              {f.body}
+            </dd>
+          </div>
+        ))}
       </dl>
       <InlineCta lead="Want this for your business?" class="mt-10 lg:mt-12" />
     </div>
@@ -146,23 +148,26 @@ const caseSchema = {
 
   <!-- Rows: results, testimonial and live link. Only real, confirmed information; the band is left out when none is set. -->
   {(c.results || c.testimonial || hasLiveUrl) && (
-  <section class="band border-t border-rule bg-paper-2" aria-labelledby="results">
-    <div class="container-page grid-12 gap-y-10">
-      <div class="col-span-12 lg:col-span-4">
-        <h2 id="results" class="max-w-[10ch]">{c.results ? c.resultsTitle : c.resultsTitleEmpty}</h2>
-        {(c.results ? c.resultsLead : c.resultsLeadEmpty) && <p class="mt-5 max-w-[36ch] text-[1.0625rem] leading-7 text-ink-2">{c.results ? c.resultsLead : c.resultsLeadEmpty}</p>}
-      </div>
-      <dl class="col-span-12 border-t border-ink lg:col-span-8 lg:col-start-5">
-        {
-          c.results && (
+    <section class="band border-t border-rule bg-paper-2" aria-labelledby="results">
+      <div class="container-page grid-12 gap-y-10">
+        <div class="col-span-12 lg:col-span-4">
+          <h2 id="results" class="max-w-[10ch]">
+            {c.results ? c.resultsTitle : c.resultsTitleEmpty}
+          </h2>
+          {(c.results ? c.resultsLead : c.resultsLeadEmpty) && (
+            <p class="mt-5 max-w-[36ch] text-[1.0625rem] leading-7 text-ink-2">
+              {c.results ? c.resultsLead : c.resultsLeadEmpty}
+            </p>
+          )}
+        </div>
+        <dl class="col-span-12 border-t border-ink lg:col-span-8 lg:col-start-5">
+          {c.results && (
             <div class="grid gap-2 border-b border-rule py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline sm:gap-8">
               <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{c.measuredLabel}</dt>
               <dd class="text-[1.0625rem] leading-7">{c.results}</dd>
             </div>
-          )
-        }
-        {
-          c.testimonial && (
+          )}
+          {c.testimonial && (
             <div class="grid gap-2 border-b border-rule py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline sm:gap-8">
               <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{c.testimonialTitle}</dt>
               <dd>
@@ -170,10 +175,8 @@ const caseSchema = {
                 <p class="mt-2 text-sm text-ink-2">{c.testimonial.by}</p>
               </dd>
             </div>
-          )
-        }
-        {
-          hasLiveUrl && (
+          )}
+          {hasLiveUrl && (
             <div class="grid gap-2 border-b border-rule py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline sm:gap-8">
               <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{c.liveTitle}</dt>
               <dd>
@@ -184,11 +187,10 @@ const caseSchema = {
                 </ButtonLink>
               </dd>
             </div>
-          )
-        }
-      </dl>
-    </div>
-  </section>
+          )}
+        </dl>
+      </div>
+    </section>
   )}
 
   <CTABand title={c.cta.title} lead={c.cta.lead} />

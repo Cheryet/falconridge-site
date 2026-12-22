@@ -6,6 +6,24 @@ import { linkClass } from "./styles";
 ---
 
 <ul class="mt-2 space-y-1">
-  <li>Email: {isTBD(site.email) ? <Tbd>email</Tbd> : <a class={linkClass} href={`mailto:${site.email}`}>{site.email}</a>}</li>
-  <li>Phone: {isTBD(site.phone) ? <Tbd>phone</Tbd> : <a class={linkClass} href={`tel:${site.phoneHref}`}>{site.phone}</a>}</li>
+  <li>
+    Email:{" "}
+    {isTBD(site.email) ? (
+      <Tbd>email</Tbd>
+    ) : (
+      <a class={linkClass} href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+    )}
+  </li>
+  <li>
+    Phone:{" "}
+    {isTBD(site.phone) ? (
+      <Tbd>phone</Tbd>
+    ) : (
+      <a class={linkClass} href={`tel:${site.phoneHref}`}>
+        {site.phone}
+      </a>
+    )}
+  </li>
 </ul>

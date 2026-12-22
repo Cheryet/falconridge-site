@@ -27,7 +27,9 @@ const groups = (Object.keys(serviceGroups) as ServiceGroup[]).map((key) => ({
 ---
 
 <li class="nav-svc flex">
-  <a href={item.href} aria-current={current ? "page" : undefined} class="nav-tab nav-tab--split">{item.label}</a>
+  <a href={item.href} aria-current={current ? "page" : undefined} class="nav-tab nav-tab--split">
+    {item.label}
+  </a>
   <button type="button" popovertarget="services-menu" class="svc-toggle" aria-label="Services menu">
     <svg
       aria-hidden="true"
@@ -38,30 +40,30 @@ const groups = (Object.keys(serviceGroups) as ServiceGroup[]).map((key) => ({
       stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
-      stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg
+      stroke-linejoin="round"
     >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
   </button>
   <div id="services-menu" popover class="svc-menu">
     <div class="svc-menu__groups">
-      {
-        groups.map((group) => (
-          <div>
-            <p id={`svc-group-${group.key}`} class="svc-menu__label">
-              {group.title}
-            </p>
-            <ul aria-labelledby={`svc-group-${group.key}`}>
-              {group.items.map((s) => (
-                <li>
-                  <a href={s.href} class="svc-menu__link" aria-current={path === s.href ? "page" : undefined}>
-                    <span class="svc-menu__name">{s.shortTitle}</span>
-                    <span class="svc-menu__summary">{s.summary}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      {groups.map((group) => (
+        <div>
+          <p id={`svc-group-${group.key}`} class="svc-menu__label">
+            {group.title}
+          </p>
+          <ul aria-labelledby={`svc-group-${group.key}`}>
+            {group.items.map((s) => (
+              <li>
+                <a href={s.href} class="svc-menu__link" aria-current={path === s.href ? "page" : undefined}>
+                  <span class="svc-menu__name">{s.shortTitle}</span>
+                  <span class="svc-menu__summary">{s.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
     <a href={item.href} class="svc-menu__all" aria-current={path === item.href ? "page" : undefined}>
       All services
@@ -74,8 +76,11 @@ const groups = (Object.keys(serviceGroups) as ServiceGroup[]).map((key) => ({
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
-        stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+        stroke-linejoin="round"
       >
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </svg>
     </a>
   </div>
 </li>

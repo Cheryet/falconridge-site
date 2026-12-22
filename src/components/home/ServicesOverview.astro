@@ -11,7 +11,11 @@ import { buildPlans, monthlyPlans, automationPlans } from "@/content/pricing";
 
 const plan = (list: { id: string; price: string }[], id: string) => list.find((p) => p.id === id)?.price ?? "";
 const prices: Record<string, { price: string; unit: string; note?: string }> = {
-  websites: { price: plan(buildPlans, "starter"), unit: "one-time", note: `Care plan from $${plan(monthlyPlans, "care")} a month` },
+  websites: {
+    price: plan(buildPlans, "starter"),
+    unit: "one-time",
+    note: `Care plan from $${plan(monthlyPlans, "care")} a month`,
+  },
   found: { price: plan(monthlyPlans, "grow"), unit: "a month" },
   automations: { price: plan(automationPlans, "one-automation"), unit: "setup" },
 };
@@ -21,32 +25,37 @@ const prices: Record<string, { price: string; unit: string; note?: string }> = {
   <div class="container-page">
     <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <h2 id="services-title">{servicesSection.title}</h2>
-      <ButtonLink href={servicesSection.linkHref} variant="outline" class="max-sm:hidden">{servicesSection.linkLabel}</ButtonLink>
+      <ButtonLink href={servicesSection.linkHref} variant="outline" class="max-sm:hidden">
+        {servicesSection.linkLabel}
+      </ButtonLink>
     </div>
     <ul class="mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-6">
-      {
-        servicesSection.groups.map((g) => {
-          const p = prices[g.id];
-          return (
-            <li class="flex flex-col rounded-xl border border-rule bg-paper p-6 lg:p-8">
-              <h3 class="text-xl">
-                <a href={g.href} class="inline-flex min-h-11 items-center gap-2 rounded-sm underline-offset-4 hover:underline">
-                  {g.title}
-                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
-                </a>
-              </h3>
-              <p class="mt-1 text-base leading-6 text-ink-2">{g.text}</p>
-              <p class="mt-auto pt-5 text-ink">
-                <span class="text-sm text-ink-2">From </span>
-                <span class="font-display text-2xl font-(--display-weight) tabular-nums">${p.price}</span>
-                <span class="text-sm text-ink-2"> {p.unit}</span>
-              </p>
-              {p.note && <p class="mt-1 text-sm text-ink-2">{p.note}</p>}
-            </li>
-          );
-        })
-      }
+      {servicesSection.groups.map((g) => {
+        const p = prices[g.id];
+        return (
+          <li class="flex flex-col rounded-xl border border-rule bg-paper p-6 lg:p-8">
+            <h3 class="text-xl">
+              <a
+                href={g.href}
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm underline-offset-4 hover:underline"
+              >
+                {g.title}
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" strokeWidth={2.25} />
+              </a>
+            </h3>
+            <p class="mt-1 text-base leading-6 text-ink-2">{g.text}</p>
+            <p class="mt-auto pt-5 text-ink">
+              <span class="text-sm text-ink-2">From </span>
+              <span class="font-display text-2xl font-(--display-weight) tabular-nums">${p.price}</span>
+              <span class="text-sm text-ink-2"> {p.unit}</span>
+            </p>
+            {p.note && <p class="mt-1 text-sm text-ink-2">{p.note}</p>}
+          </li>
+        );
+      })}
     </ul>
-    <ButtonLink href={servicesSection.linkHref} variant="outline" class="mt-6 w-full sm:hidden">{servicesSection.linkLabel}</ButtonLink>
+    <ButtonLink href={servicesSection.linkHref} variant="outline" class="mt-6 w-full sm:hidden">
+      {servicesSection.linkLabel}
+    </ButtonLink>
   </div>
 </section>

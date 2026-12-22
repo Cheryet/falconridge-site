@@ -158,7 +158,6 @@
     outline-offset: 2px;
   }
 
-
   /* "Add business details (optional)": a native disclosure, so it works with JavaScript off too. */
   .fr-more > summary {
     display: inline-flex;
@@ -224,6 +223,34 @@
       animation: none;
     }
   }
+
+  /* ── Mobile-only disclosure (components/MobileCollapse.astro) ──────────────────────── */
+  .m-collapse__summary::-webkit-details-marker {
+    display: none;
+  }
+  .m-collapse__summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .m-collapse__summary:hover {
+      background: var(--color-paper-2);
+    }
+  }
+  .m-collapse__chev {
+    transition: transform var(--dur-micro) var(--ease-out);
+  }
+  .m-collapse[open] .m-collapse__chev {
+    transform: rotate(180deg);
+  }
+  .m-collapse[open] > .m-collapse__body {
+    padding-top: var(--space-lg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m-collapse__chev {
+      transition: none;
+    }
+  }
 }
 
 @keyframes faq-a-in {
@@ -247,5 +274,22 @@
 @keyframes fr-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Mobile-only disclosure, desktop: no disclosure, the content just shows. Unlayered on purpose, so it outranks the
+   summary's Tailwind utilities (flex, padding), which sit in the utilities layer. */
+@supports selector(::details-content) {
+  @media (min-width: 64rem) {
+    .m-collapse > .m-collapse__summary {
+      display: none;
+    }
+    .m-collapse::details-content {
+      content-visibility: visible;
+      display: contents;
+    }
+    .m-collapse > .m-collapse__body {
+      padding-top: 0;
+    }
   }
 }

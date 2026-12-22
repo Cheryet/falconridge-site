@@ -6,6 +6,7 @@
  * Two cards side by side from 64rem; stacked below.
  */
 import { Check } from "lucide-react";
+import MobileCollapse from "@/components/MobileCollapse.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
 import Tbd from "@/components/Tbd.astro";
 import { isTBD } from "@/config/site";
@@ -26,16 +27,28 @@ const cad = (n: number) => n.toLocaleString("en-CA");
 <section id={id} aria-labelledby={headingId} class:list={[className]}>
   <div class="container-page grid-12 gap-y-12">
     <div class="col-span-12 grid-12 items-end gap-y-5">
-      <h2 id={headingId} class="col-span-12 max-w-[14ch] lg:col-span-6">{title}</h2>
+      <h2 id={headingId} class="col-span-12 max-w-[14ch] lg:col-span-6">
+        {title}
+      </h2>
       <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>
     </div>
     <div class="col-span-12 grid gap-6 lg:grid-cols-2">
-      {
-        bundles.map((b) => (
-          <article aria-labelledby={`bundle-${b.id}`} data-featured={b.cta.primary ? "" : undefined} class="plan-card flex flex-col rounded-lg bg-card">
-            <h3 id={`bundle-${b.id}`} class="text-[1.75rem] leading-tight">{b.name}</h3>
-            <p class="mt-2 font-display text-xl leading-snug font-semibold text-ink">{b.promise}</p>
-            <ul role="list" class="mt-5 border-t border-rule pt-3">
+      {bundles.map((b) => (
+        <article
+          aria-labelledby={`bundle-${b.id}`}
+          data-featured={b.cta.primary ? "" : undefined}
+          class="plan-card flex flex-col rounded-lg bg-card"
+        >
+          <h3 id={`bundle-${b.id}`} class="text-[1.75rem] leading-tight">
+            {b.name}
+          </h3>
+          <p class="mt-2 font-display text-xl leading-snug font-semibold text-ink">{b.promise}</p>
+          <MobileCollapse
+            label={`What’s in it (${b.parts.length})`}
+            class="mt-5"
+            summaryClass="rounded-none border-x-0 border-b-0 bg-transparent px-0"
+          >
+            <ul role="list" class="border-t border-rule pt-3 max-lg:border-t-0 max-lg:pt-0">
               {b.parts.map((part) => (
                 <li class="flex items-start gap-3 py-2 text-[0.9375rem] leading-6">
                   <Check className="mt-1 size-4 shrink-0 text-gold-ink" aria-hidden="true" strokeWidth={2.25} />
@@ -43,20 +56,31 @@ const cad = (n: number) => n.toLocaleString("en-CA");
                 </li>
               ))}
             </ul>
-            <div class="mt-auto flex flex-col gap-5 border-t border-ink pt-5 sm:flex-row sm:items-end sm:justify-between">
-              <p>
-                <span class="block text-base text-ink-2">Bought separately, from ${cad(b.separately)}</span>
-                {!isTBD(b.price) && <span class="mt-1 block text-base font-semibold text-gold-ink">You save ${cad(b.separately - Number(b.price.replace(/,/g, "")))}</span>}
-                <span class="price mt-2 block">{isTBD(b.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${b.price}</span>}</span>
-                <span class="mt-1.5 block text-base text-ink-2">CAD, then the plan’s monthly price</span>
-              </p>
-              <ButtonLink href={b.cta.href} variant={b.cta.primary ? "default" : "outline"} size="lg" class="w-full sm:w-auto">
-                {b.cta.label}
-              </ButtonLink>
-            </div>
-          </article>
-        ))
-      }
+          </MobileCollapse>
+          <div class="mt-auto flex flex-col gap-5 border-t border-ink pt-5 sm:flex-row sm:items-end sm:justify-between">
+            <p>
+              <span class="block text-base text-ink-2">Bought separately, from ${cad(b.separately)}</span>
+              {!isTBD(b.price) && (
+                <span class="mt-1 block text-base font-semibold text-gold-ink">
+                  You save ${cad(b.separately - Number(b.price.replace(/,/g, "")))}
+                </span>
+              )}
+              <span class="price mt-2 block">
+                {isTBD(b.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${b.price}</span>}
+              </span>
+              <span class="mt-1.5 block text-base text-ink-2">CAD, then the plan’s monthly price</span>
+            </p>
+            <ButtonLink
+              href={b.cta.href}
+              variant={b.cta.primary ? "default" : "outline"}
+              size="lg"
+              class="w-full sm:w-auto"
+            >
+              {b.cta.label}
+            </ButtonLink>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

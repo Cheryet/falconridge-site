@@ -1,0 +1,36 @@
+---
+/**
+ * Folds secondary content behind a disclosure on phones and tablets only (under 64rem), to keep mobile pages short
+ * (launch audit F4, 2026-12-21). On desktop the summary is hidden and the content shows as normal.
+ *
+ * A native <details>: no script, nothing shifts on load, find-in-page still opens it. The desktop override uses
+ * ::details-content (as the FAQ does); a browser without it keeps the disclosure on desktop too, which still works.
+ * Styles in src/styles/faq-forms.css (.m-collapse).
+ */
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** The summary text on phones, e.g. "How it works, step by step". */
+  label: string;
+  class?: string;
+  /** Classes for the summary row, to match where it sits (a band, a card). */
+  summaryClass?: string;
+}
+const { label, class: className, summaryClass } = Astro.props;
+---
+
+<details class={cn("m-collapse", className)}>
+  <summary
+    class={cn(
+      "m-collapse__summary flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-md border border-rule bg-card px-4 text-[0.9375rem] font-semibold text-ink",
+      summaryClass,
+    )}
+  >
+    {label}
+    <ChevronDown aria-hidden="true" className="m-collapse__chev size-4.5 shrink-0 text-ink-2" strokeWidth={2.25} />
+  </summary>
+  <div class="m-collapse__body">
+    <slot />
+  </div>
+</details>

@@ -29,13 +29,11 @@ const aside = Astro.slots.has("aside") ? await Astro.slots.render("aside") : "";
       {aside && <div class="mt-8 max-lg:hidden" set:html={aside} />}
     </div>
     <div class="col-span-12 border-t border-ink lg:col-span-8">
-      {
-        items.map((item, i) => (
-          <FaqRow question={item.question} open={openFirst && i === 0}>
-            <p class="max-w-[62ch]">{item.answer}</p>
-          </FaqRow>
-        ))
-      }
+      {items.map((item, i) => (
+        <FaqRow question={item.question} open={openFirst && i === 0}>
+          <p class="max-w-[62ch]">{item.answer}</p>
+        </FaqRow>
+      ))}
       {aside && <div class="mt-8 lg:hidden" set:html={aside} />}
     </div>
   </div>

@@ -52,14 +52,15 @@ export default function postbuild({ maxImageBytes = 200 * 1024, allow = {} } = {
             const { size } = await stat(file);
             const name = basename(file);
             const allowed = Object.keys(allow).find((prefix) => name.startsWith(prefix));
-            if (size > maxImageBytes && !allowed) over.push(`${file.slice(root.length)} (${Math.round(size / 1024)} KB)`);
+            if (size > maxImageBytes && !allowed)
+              over.push(`${file.slice(root.length)} (${Math.round(size / 1024)} KB)`);
           }
         }
         logger.info(`stripped comments from ${pages} pages`);
         if (over.length) {
           throw new Error(
             `Image budget: ${over.length} delivered image(s) over ${Math.round(maxImageBytes / 1024)} KB:\n  ${over.join("\n  ")}\n` +
-              "Make it smaller (fewer or narrower widths, more compression) or allow it by name in astro.config.mjs."
+              "Make it smaller (fewer or narrower widths, more compression) or allow it by name in astro.config.mjs.",
           );
         }
         logger.info(`image budget: every delivered image is under ${Math.round(maxImageBytes / 1024)} KB`);

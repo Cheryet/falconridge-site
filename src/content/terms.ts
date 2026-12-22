@@ -1,5 +1,5 @@
 /**
- * Website terms of use copy. DRAFT pending legal review (Corbin to have it reviewed before launch).
+ * Website terms of use copy. Final (Corbin, 2026-12-21); change lastUpdated whenever the wording changes.
  * Covers use of this marketing site only. Client project work is under a separate written agreement.
  */
 import type { LegalDocument } from "@/components/legal/types";
@@ -9,7 +9,8 @@ export const terms: LegalDocument = {
   metaTitle: "Terms of use | Falcon Ridge Media, Lethbridge",
   description:
     "The terms for using the Falcon Ridge Media website. Client projects in Lethbridge and southern Alberta are covered by a separate written agreement.",
-  lead: "The ground rules for using this website. They're short, and they only cover the site itself, not the work we do for clients.",
+  lead: "The ground rules for using this website. They’re short, and they only cover the site itself, not the work we do for clients.",
+  lastUpdated: "December 21, 2026",
   path: "/terms",
   sections: [
     {
@@ -18,7 +19,7 @@ export const terms: LegalDocument = {
       blocks: [
         {
           p: [
-            "These terms apply to your use of falconridgemedia.ca, the website of Falcon Ridge Media, a web studio in Lethbridge, Alberta. By using the site, you agree to them. If you don't agree, please don't use the site.",
+            "These terms apply to your use of falconridgemedia.ca, the website of Falcon Ridge Media, a web studio in Lethbridge, Alberta. By using the site, you agree to them. If you don’t agree, please don’t use the site. In these terms, “we”, “us” and “our” mean Falcon Ridge Media, which is run by Corbin.",
           ],
         },
       ],
@@ -34,7 +35,7 @@ export const terms: LegalDocument = {
         },
         {
           p: [
-            "Prices, packages and descriptions on this site are a general guide. They are not an offer, and they only become binding once they're in a signed agreement.",
+            "Prices, packages and descriptions on this site are a general guide. They are not an offer, and they only become binding once they’re in a signed agreement.",
           ],
         },
       ],
@@ -43,7 +44,7 @@ export const terms: LegalDocument = {
       heading: "Using the site",
       id: "using-the-site",
       blocks: [
-        { p: ["You're welcome to read, share and link to this site. Please don't:"] },
+        { p: ["You’re welcome to read, share and link to this site. Please don’t:"] },
         {
           ul: [
             ["Use it for anything unlawful, or to send spam or misleading messages through our forms"],
@@ -75,7 +76,7 @@ export const terms: LegalDocument = {
       blocks: [
         {
           p: [
-            "This site links to other websites, such as client sites and privacy regulators. We don't control those sites and aren't responsible for their content or how they handle your information. A link is not an endorsement.",
+            "This site links to other websites, such as client sites and privacy regulators. We don’t control those sites and aren’t responsible for their content or how they handle your information. A link is not an endorsement.",
           ],
         },
       ],
@@ -121,7 +122,7 @@ export const terms: LegalDocument = {
       blocks: [
         {
           p: [
-            "We may update these terms from time to time. When we do, we'll change the “Last updated” date at the top of this page. Using the site after a change means you accept the updated terms.",
+            "We may update these terms from time to time. When we do, we’ll change the “Last updated” date at the top of this page. Using the site after a change means you accept the updated terms.",
           ],
         },
       ],
@@ -143,7 +144,7 @@ export const terms: LegalDocument = {
     },
   ],
   cta: {
-    title: "Have a question we didn't answer?",
-    lead: "Ask Corbin directly. You'll get a plain answer from a real person in Lethbridge.",
+    title: "Have a question we didn’t answer?",
+    lead: "Ask Corbin directly. You’ll get a plain answer from a real person in Lethbridge.",
   },
 };

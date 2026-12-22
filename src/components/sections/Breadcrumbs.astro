@@ -13,21 +13,19 @@ const { items } = Astro.props;
 
 <nav aria-label="Breadcrumb" class="mb-6 text-sm">
   <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-ink-2">
-    {
-      items.map((c, i) => (
-        <li class="flex items-center gap-1.5">
-          {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-ink-3" strokeWidth={1.75} aria-hidden="true" />}
-          {i === items.length - 1 ? (
-            <span aria-current="page" class="font-semibold text-ink">
-              {c.name}
-            </span>
-          ) : (
-            <a href={c.href} class="crumb-link -mx-1 inline-flex min-h-11 items-center rounded-sm px-1">
-              {c.name}
-            </a>
-          )}
-        </li>
-      ))
-    }
+    {items.map((c, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-ink-3" strokeWidth={1.75} aria-hidden="true" />}
+        {i === items.length - 1 ? (
+          <span aria-current="page" class="font-semibold text-ink">
+            {c.name}
+          </span>
+        ) : (
+          <a href={c.href} class="crumb-link -mx-1 inline-flex min-h-11 items-center rounded-sm px-1">
+            {c.name}
+          </a>
+        )}
+      </li>
+    ))}
   </ol>
 </nav>

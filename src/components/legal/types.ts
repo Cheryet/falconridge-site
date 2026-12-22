@@ -20,6 +20,8 @@ export type LegalDocument = {
   metaTitle: string; // under 60
   description: string; // under 155
   lead: string;
+  /** Shown under the title, e.g. "December 21, 2026". */
+  lastUpdated: string;
   path: string;
   sections: LegalSection[];
   cta: { title: string; lead: string };

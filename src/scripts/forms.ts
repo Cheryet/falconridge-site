@@ -99,7 +99,7 @@ const contact: Spec = {
     { key: "name", id: "contact-name", label: "Your name" },
     { key: "email", id: "contact-email", label: "Email" },
     { key: "phone", id: "contact-phone", label: "Phone" },
-    { key: "message", id: "contact-message", label: "What can I help with?" },
+    { key: "message", id: "contact-message", label: "Message" },
     { key: "website", id: "contact-website", label: "Current website" },
   ],
   validate(form) {
@@ -218,7 +218,17 @@ function enhance(form: HTMLFormElement) {
   /** Shows one note in the live region (or none). Hidden first, then shown next frame, so a repeat is announced again. */
   const note = (name: "sending" | "not-connected" | "failed" | null) => {
     status.querySelectorAll<HTMLElement>("[data-note]").forEach((n) => (n.hidden = true));
-    if (name) requestAnimationFrame(() => ((status.querySelector(`[data-note="${name}"]`) as HTMLElement).hidden = false));
+    if (!name) return;
+    requestAnimationFrame(() => {
+      const shown = status.querySelector(`[data-note="${name}"]`) as HTMLElement;
+      shown.hidden = false;
+      // On a phone the note lands below the fold, under the button that keeps focus (launch audit F9): bring it up.
+      // The live region still announces it; focus doesn't move. "nearest" leaves it alone when it's already on screen.
+      if (name !== "sending") {
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        shown.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "auto" });
+      }
+    });
   };
 
   const showErrors = (errors: Errors, moveFocus: boolean) => {
@@ -242,7 +252,9 @@ function enhance(form: HTMLFormElement) {
     const keys = spec.order.filter((o) => errors[o.key]);
     summary.hidden = keys.length === 0;
     (summary.querySelector("[data-summary-title]") as HTMLElement).textContent =
-      keys.length === 1 ? "There's 1 thing to fix before sending" : `There are ${keys.length} things to fix before sending`;
+      keys.length === 1
+        ? "There's 1 thing to fix before sending"
+        : `There are ${keys.length} things to fix before sending`;
     const list = summary.querySelector("[data-summary-list]") as HTMLElement;
     list.replaceChildren(
       ...keys.map(({ key, id, label }) => {
@@ -257,7 +269,7 @@ function enhance(form: HTMLFormElement) {
         });
         li.append(a);
         return li;
-      })
+      }),
     );
     if (keys.length) spec.onErrors?.(form, errors);
     if (moveFocus && keys.length) {

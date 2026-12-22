@@ -21,7 +21,8 @@
 /* Buttons: colours on --dur-short, the 1px press on --dur-micro. */
 @utility transition-press {
   transition-property: color, background-color, border-color, text-decoration-color, transform, translate;
-  transition-duration: var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-micro), var(--dur-micro);
+  transition-duration:
+    var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-short), var(--dur-micro), var(--dur-micro);
   transition-timing-function: var(--ease-out);
 }
 

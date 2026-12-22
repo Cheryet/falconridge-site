@@ -27,29 +27,27 @@ const { variant, title, rows = [], lines = [], caption, class: className } = Ast
   <div class="stage">
     <div class:list={["sheet", variant]}>
       <p class="sheet-title">{title}</p>
-      {
-        variant === "file" ? (
-          <pre class="file-body">{lines.join("\n")}</pre>
-        ) : (
-          <ol class="rows" role="list">
-            {rows.map((r, i) => (
-              <li class="row">
-                {variant === "steps" ? (
-                  <span class="num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                ) : (
-                  <Check className="tick" strokeWidth={2.25} aria-hidden="true" />
-                )}
-                <span class="min-w-0">
-                  <span class="row-title">{r.title}</span>
-                  {r.body && <span class="row-body">{r.body}</span>}
+      {variant === "file" ? (
+        <pre class="file-body">{lines.join("\n")}</pre>
+      ) : (
+        <ol class="rows" role="list">
+          {rows.map((r, i) => (
+            <li class="row">
+              {variant === "steps" ? (
+                <span class="num" aria-hidden="true">
+                  {i + 1}
                 </span>
-              </li>
-            ))}
-          </ol>
-        )
-      }
+              ) : (
+                <Check className="tick" strokeWidth={2.25} aria-hidden="true" />
+              )}
+              <span class="min-w-0">
+                <span class="row-title">{r.title}</span>
+                {r.body && <span class="row-body">{r.body}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   </div>
   {caption && <figcaption class="caption mt-6 text-sm text-ink-2">{caption}</figcaption>}

@@ -6,10 +6,12 @@ Every number below was measured on 2026-12-17 on the local production build (`as
 not on the live domain. **Measure again on falconridgemedia.ca at launch** and replace the numbers and the date.
 
 ## The goal
+
 A website a busy business owner can use on a phone between jobs. The prices are in plain view, it loads quickly on a
 weak signal, and Google and AI tools can read it easily. It also has to be proof of what I sell.
 
 ## Key decisions
+
 - **Static pages.** Every page is built ahead of time as plain HTML. JavaScript loads only on the two forms.
 - **Published prices.** Every package shows a "starting at" price, so you know the ballpark before you ask.
 - **No tracking cookies.** Nothing on the site follows you around, so there's no cookie banner.
@@ -18,6 +20,7 @@ weak signal, and Google and AI tools can read it easily. It also has to be proof
 - **One person answering.** The forms go straight to my inbox, and I reply within one business day.
 
 ## Accessibility
+
 - The target is WCAG 2.2 AA.
 - axe-core ran on all 19 pages at six screen widths (320 to 1920px): 114 checks with 0 violations.
 - Both forms were completed by keyboard alone, including the error and success states. Errors are listed at the
@@ -25,6 +28,7 @@ weak signal, and Google and AI tools can read it easily. It also has to be proof
 - Tool: axe-core (WCAG 2.0/2.1/2.2 A and AA rules plus best practices), 2026-12-17.
 
 ## Speed
+
 - Lighthouse 13.8.0 mobile ran on all 19 pages, 2026-12-17.
 - **Performance, Accessibility, Best Practices and SEO: 100 on every content page.** The 404 page scores 69 for SEO
   because it is deliberately kept out of search results.
@@ -33,4 +37,5 @@ weak signal, and Google and AI tools can read it easily. It also has to be proof
   script.
 
 ## What it doesn't claim
+
 No visitor numbers, rankings or enquiry counts. Those will only be added once they've been measured.

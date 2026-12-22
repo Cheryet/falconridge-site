@@ -42,18 +42,18 @@ const itemList = {
   <section class="section-l" aria-labelledby="fit-title">
     <div class="container-page grid-12 gap-y-12">
       <div class="col-span-12 lg:col-span-4">
-        <h2 id="fit-title" class="max-w-[11ch]">{c.fit.title}</h2>
+        <h2 id="fit-title" class="max-w-[11ch]">
+          {c.fit.title}
+        </h2>
         <p class="lead mt-6 text-ink-2">{c.fit.lead}</p>
       </div>
       <dl class="col-span-12 m-0 grid gap-x-8 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-        {
-          c.fit.points.map((p) => (
-            <div class="border-t-2 border-ink pt-6 pb-10">
-              <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{p.title}</dt>
-              <dd class="m-0 mt-3 max-w-[40ch] text-[1.0625rem] leading-7 text-ink-2">{p.body}</dd>
-            </div>
-          ))
-        }
+        {c.fit.points.map((p) => (
+          <div class="border-t-2 border-ink pt-6 pb-10">
+            <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{p.title}</dt>
+            <dd class="m-0 mt-3 max-w-[40ch] text-[1.0625rem] leading-7 text-ink-2">{p.body}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -62,11 +62,15 @@ const itemList = {
     <!-- Left-aligned: the heading and text on the left, the action on the right, on a tinted band. -->
     <div class="container-page grid-12 items-center gap-y-6">
       <div class="col-span-12 lg:col-span-8">
-        <h2 id="not-sure-title" class="h2-s">{c.notSure.title}</h2>
+        <h2 id="not-sure-title" class="h2-s">
+          {c.notSure.title}
+        </h2>
         <p class="mt-4 max-w-[60ch] text-[1.0625rem] leading-7 text-ink">{c.notSure.body}</p>
       </div>
       <div class="col-span-12 lg:col-span-4 lg:justify-self-end">
-        <ButtonLink href={primaryCta.href} size="lg" variant="outline">{primaryCta.label}</ButtonLink>
+        <ButtonLink href={primaryCta.href} size="lg" variant="outline">
+          {primaryCta.label}
+        </ButtonLink>
       </div>
     </div>
   </section>

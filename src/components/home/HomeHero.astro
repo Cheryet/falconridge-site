@@ -13,25 +13,59 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
 ---
 
 <section class="hero relative overflow-hidden border-b border-rule bg-paper-2" aria-labelledby="hero-title">
-  <svg class="route pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+  <svg
+    class="route pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 1440 720"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
     <mask id="hero-route-draw" maskUnits="userSpaceOnUse" x="-40" y="0" width="1520" height="720">
-      <path d="M-20 610 C 260 600, 420 520, 640 500 S 1010 430, 1180 300 S 1380 120, 1470 90" pathLength="1" class="route-mask" />
+      <path
+        d="M-20 610 C 260 600, 420 520, 640 500 S 1010 430, 1180 300 S 1380 120, 1470 90"
+        pathLength="1"
+        class="route-mask"
+      />
     </mask>
-    <path d="M-20 610 C 260 600, 420 520, 640 500 S 1010 430, 1180 300 S 1380 120, 1470 90" mask="url(#hero-route-draw)" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" />
+    <path
+      d="M-20 610 C 260 600, 420 520, 640 500 S 1010 430, 1180 300 S 1380 120, 1470 90"
+      mask="url(#hero-route-draw)"
+      fill="none"
+      stroke-width="3"
+      stroke-dasharray="2 14"
+      stroke-linecap="round"
+    />
   </svg>
   <!-- Under 64rem the hero stacks, so the route gets a path of its own: low along the bottom, rising at the right
        edge, behind everything. Static (the draw-in is a wide-screen first-view effect). -->
-  <svg class="route-sm pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-4 97 C 35 97, 60 95, 74 91 S 94 80, 106 72" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  <svg
+    class="route-sm pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M-4 97 C 35 97, 60 95, 74 91 S 94 80, 106 72"
+      fill="none"
+      stroke-width="3"
+      stroke-dasharray="2 14"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+    />
   </svg>
   <div class="container-page grid-12 relative items-center gap-y-14 pt-14 pb-12 lg:min-h-[40rem] lg:pt-16 lg:pb-14">
     <div class="col-span-12 lg:col-span-6 xl:col-span-5">
       <!-- The last two words are joined with a no-break space, so the final word never sits alone on a line. -->
-      <h1 id="hero-title" class="hero-title max-w-[13ch]">{hero.title.replace(/ (\S+)$/, "\u00a0$1")}</h1>
+      <h1 id="hero-title" class="hero-title max-w-[13ch]">
+        {hero.title.replace(/ (\S+)$/, "\u00a0$1")}
+      </h1>
       <p class="lead mt-6 max-w-[30ch] text-ink-2">{hero.lead}</p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <ButtonLink href={hero.primary.href} size="lg" class="w-full sm:w-auto">{hero.primary.label}</ButtonLink>
-        <ButtonLink href={hero.secondary.href} size="lg" variant="outline" class="w-full sm:w-auto">{hero.secondary.label}</ButtonLink>
+        <ButtonLink href={hero.primary.href} size="lg" class="w-full sm:w-auto">
+          {hero.primary.label}
+        </ButtonLink>
+        <ButtonLink href={hero.secondary.href} size="lg" variant="outline" class="w-full sm:w-auto">
+          {hero.secondary.label}
+        </ButtonLink>
       </div>
     </div>
 
@@ -46,8 +80,14 @@ import hansensMobile from "@/assets/work/hansens-mobile.png";
       />
     </div>
 
-    <ul class="col-span-12 mt-4 grid grid-cols-1 border-t border-ink sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4" aria-label={trust.label}>
-      {trust.items.map((t) => <li class="border-b border-rule py-4 text-base font-semibold lg:border-b-0">{t.title}</li>)}
+    <!-- Not on phones (launch audit F4): Meet Corbin and the closing band make the same points further down. -->
+    <ul
+      class="col-span-12 mt-4 grid grid-cols-1 border-t border-ink max-sm:hidden sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4"
+      aria-label={trust.label}
+    >
+      {trust.items.map((t) => (
+        <li class="border-b border-rule py-4 text-base font-semibold lg:border-b-0">{t.title}</li>
+      ))}
     </ul>
   </div>
 </section>

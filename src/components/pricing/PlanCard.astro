@@ -24,11 +24,16 @@ const headingId = `plan-${plan.id}`;
 const featured = Boolean(plan.cta.primary);
 ---
 
-<article aria-labelledby={headingId} data-featured={featured ? "" : undefined} class="plan-card grid rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12">
-
+<article
+  aria-labelledby={headingId}
+  data-featured={featured ? "" : undefined}
+  class="plan-card grid rounded-lg bg-card md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-12"
+>
   <div>
     {plan.suggested && <p class="mb-2 text-[0.9375rem] font-semibold text-gold-ink">{plan.suggested}</p>}
-    <h3 id={headingId} class="text-[1.75rem] leading-tight">{plan.name}</h3>
+    <h3 id={headingId} class="text-[1.75rem] leading-tight">
+      {plan.name}
+    </h3>
     {plan.promise && <p class="mt-2 font-display text-xl leading-snug font-semibold text-ink">{plan.promise}</p>}
     <p class="mt-2 max-w-[44ch] text-base leading-6 text-ink-2">{plan.bestFor}</p>
   </div>
@@ -36,10 +41,17 @@ const featured = Boolean(plan.cta.primary);
   <div class="mt-5 flex flex-col gap-5 border-t border-ink pt-5 md:mt-0 md:border-t-0 md:pt-0">
     <p>
       <span class="block text-base text-ink-2">Starting at</span>
-      <span class="price mt-2 block">{isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}</span>
+      <span class="price mt-2 block">
+        {isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}
+      </span>
       <span class="mt-1.5 block text-base text-ink-2">{billingLabel[plan.billing]}</span>
     </p>
-    <ButtonLink href={plan.cta.href} variant={featured ? "default" : "outline"} size="lg" class="w-full sm:w-auto md:self-start">
+    <ButtonLink
+      href={plan.cta.href}
+      variant={featured ? "default" : "outline"}
+      size="lg"
+      class="w-full sm:w-auto md:self-start"
+    >
       {plan.cta.label}
     </ButtonLink>
     {plan.note && <p class="max-w-[36ch] text-[0.9375rem] leading-6 text-ink-2">{plan.note}</p>}
@@ -51,31 +63,30 @@ const featured = Boolean(plan.cta.primary);
       <ChevronDown aria-hidden="true" className="plan-more__chev size-4.5 shrink-0 text-ink-2" strokeWidth={2.25} />
     </summary>
     <ul role="list" class="mt-1 md:columns-2 md:gap-x-12">
-      {
-        plan.included.map((item) => (
-          <li class="flex break-inside-avoid items-start gap-3 py-2 text-[0.9375rem] leading-6">
-            <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
-            <span>{item}</span>
-          </li>
-        ))
-      }
+      {plan.included.map((item) => (
+        <li class="flex break-inside-avoid items-start gap-3 py-2 text-[0.9375rem] leading-6">
+          <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
+          <span>{item}</span>
+        </li>
+      ))}
     </ul>
-    {
-      plan.shared && (
-        <>
-          <p class="mt-4 border-t border-rule pt-4 text-[0.9375rem] font-semibold text-ink-2">{plan.sharedLabel}</p>
-          <ul role="list" class="mt-1 md:columns-2 md:gap-x-12">
-            {plan.shared.map((item) => (
-              <li class="flex break-inside-avoid items-start gap-3 py-2 text-[0.9375rem] leading-6 text-ink-2">
-                <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )
-    }
-    <a href={plan.more.href} class="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
+    {plan.shared && (
+      <>
+        <p class="mt-4 border-t border-rule pt-4 text-[0.9375rem] font-semibold text-ink-2">{plan.sharedLabel}</p>
+        <ul role="list" class="mt-1 md:columns-2 md:gap-x-12">
+          {plan.shared.map((item) => (
+            <li class="flex break-inside-avoid items-start gap-3 py-2 text-[0.9375rem] leading-6 text-ink-2">
+              <Check className="mt-1 size-4 shrink-0 text-ink-2" aria-hidden="true" strokeWidth={2.25} />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <a
+      href={plan.more.href}
+      class="mt-2 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline"
+    >
       {plan.more.label}
     </a>
   </details>

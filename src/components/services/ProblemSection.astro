@@ -26,120 +26,129 @@ const id = "problem-title";
 ---
 
 <section class:list={["section-l", className]} aria-labelledby={id}>
-  {
-    variant === "desktop" && (
-      <div class="container-page">
-        <div class="grid-12 items-center gap-y-10">
-          <div class="col-span-12 lg:col-span-5">
-            <h2 id={id} class="max-w-[12ch]">{title}</h2>
-            {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
-            <a href={hansens.href} class="mt-8 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline">
-              Read the Hansen’s case study
-            </a>
-          </div>
-          <figure class="col-span-12 m-0 lg:col-span-7">
-            <div data-slot="service-desktop" data-kind="product" data-alt="The Hansen's Excavating home page at desktop width" class="aspect-[1440/824] rounded-lg">
-              <Photo
-                src={hansensDesktop}
-                alt="The home page of the Hansen’s Excavating website, with the company name and a link to get in touch"
-                widths={[640, 960, 1280, 1440]}
-                sizes="(min-width: 1440px) 756px, (min-width: 1024px) 54vw, 100vw"
-                class="rounded-lg"
-              />
-            </div>
-            <figcaption class="mt-3 text-sm text-ink-2">Hansen’s Excavating in Taber, a site I designed and built.</figcaption>
-          </figure>
-        </div>
-        <ul class="mt-10 grid gap-x-8 border-t border-ink sm:mt-16 sm:grid-cols-3 lg:mt-20" role="list">
-          {
-            points.map((p) => (
-              <li class="border-b border-rule pt-5 pb-6 sm:border-b-0 sm:pt-6 sm:pb-8">
-                <h3 class="text-xl">{p.title}</h3>
-                <p class="mt-3 max-w-[38ch] text-base leading-6 text-ink-2">{p.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    )
-  }
-
-  {
-    variant === "phone" && (
-      <div class="container-page grid-12 items-center gap-y-14">
-        <div class="col-span-12 lg:col-span-7">
-          <h2 id={id} class="max-w-[14ch]">{title}</h2>
+  {variant === "desktop" && (
+    <div class="container-page">
+      <div class="grid-12 items-center gap-y-10">
+        <div class="col-span-12 lg:col-span-5">
+          <h2 id={id} class="max-w-[12ch]">
+            {title}
+          </h2>
           {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
-          <dl class="mt-12 border-t border-ink">
-            {
-              points.map((p) => (
-                <div class="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                  <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{p.title}</dt>
-                  <dd class="m-0 text-base leading-6 text-ink-2">{p.body}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <a
+            href={hansens.href}
+            class="mt-8 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline"
+          >
+            Read the Hansen’s case study
+          </a>
         </div>
-        <figure class="col-span-12 m-0 justify-self-center sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9">
-          <div data-slot="service-phone" data-kind="product" data-alt="The Hansen's Excavating site on a phone" class="mx-auto aspect-[780/1558] w-[12rem] rounded-[1.5rem] sm:w-[17rem] sm:rounded-[1.75rem] lg:w-[19rem]">
+        <figure class="col-span-12 m-0 lg:col-span-7">
+          <div
+            data-slot="service-desktop"
+            data-kind="product"
+            data-alt="The Hansen's Excavating home page at desktop width"
+            class="aspect-[1440/824] rounded-lg"
+          >
             <Photo
-              src={hansensMobile}
-              alt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
-              widths={[304, 608]}
-              sizes="304px"
-              class="rounded-[1.75rem]"
+              src={hansensDesktop}
+              alt="The home page of the Hansen’s Excavating website, with the company name and a link to get in touch"
+              widths={[640, 960, 1280, 1440]}
+              sizes="(min-width: 1440px) 756px, (min-width: 1024px) 54vw, 100vw"
+              class="rounded-lg"
             />
           </div>
-          <figcaption class="mx-auto mt-4 max-w-[19rem] text-sm text-ink-2">
-            A site I built: Hansen’s Excavating on a phone, easy to read and call from.
+          <figcaption class="mt-3 text-sm text-ink-2">
+            Hansen’s Excavating in Taber, a site I designed and built.
           </figcaption>
         </figure>
       </div>
-    )
-  }
+      <ul class="mt-10 grid gap-x-8 border-t border-ink sm:mt-16 sm:grid-cols-3 lg:mt-20" role="list">
+        {points.map((p) => (
+          <li class="border-b border-rule pt-5 pb-6 sm:border-b-0 sm:pt-6 sm:pb-8">
+            <h3 class="text-xl">{p.title}</h3>
+            <p class="mt-3 max-w-[38ch] text-base leading-6 text-ink-2">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 
-  {
-    variant === "rows" && (
-      <div class="container-page grid-12 gap-y-12">
-        <div class="col-span-12 lg:col-span-4">
-          <h2 id={id} class="max-w-[12ch]">{title}</h2>
-          {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
-        </div>
-        <ul class="col-span-12 border-t border-ink lg:col-span-8" role="list">
-          {
-            points.map((p) => (
-              <li class="grid gap-x-8 gap-y-2 border-b border-rule py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:py-8 lg:py-10">
-                <h3 class="max-w-[16ch]">{p.title}</h3>
-                <p class="text-[1.0625rem] leading-7 text-ink-2">{p.body}</p>
-              </li>
-            ))
-          }
-        </ul>
+  {variant === "phone" && (
+    <div class="container-page grid-12 items-center gap-y-14">
+      <div class="col-span-12 lg:col-span-7">
+        <h2 id={id} class="max-w-[14ch]">
+          {title}
+        </h2>
+        {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
+        <dl class="mt-12 border-t border-ink">
+          {points.map((p) => (
+            <div class="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <dt class="font-display text-xl font-semibold tracking-[-0.015em]">{p.title}</dt>
+              <dd class="m-0 text-base leading-6 text-ink-2">{p.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    )
-  }
+      <figure class="col-span-12 m-0 justify-self-center sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9">
+        <div
+          data-slot="service-phone"
+          data-kind="product"
+          data-alt="The Hansen's Excavating site on a phone"
+          class="mx-auto aspect-[780/1558] w-[12rem] rounded-[1.5rem] sm:w-[17rem] sm:rounded-[1.75rem] lg:w-[19rem]"
+        >
+          <Photo
+            src={hansensMobile}
+            alt="The Hansen’s Excavating home page on a phone, with the company name over a photo of a dozer at work"
+            widths={[304, 608]}
+            sizes="304px"
+            class="rounded-[1.75rem]"
+          />
+        </div>
+        <figcaption class="mx-auto mt-4 max-w-[19rem] text-sm text-ink-2">
+          A site I built: Hansen’s Excavating on a phone, easy to read and call from.
+        </figcaption>
+      </figure>
+    </div>
+  )}
 
-  {
-    variant === "columns" && (
-      <div class="container-page">
-        <div class="grid-12 items-end gap-y-6">
-          <h2 id={id} class="col-span-12 max-w-[14ch] lg:col-span-6">{title}</h2>
-          {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
-        </div>
-        <ul class="mt-14 grid gap-x-8 sm:grid-cols-3 lg:mt-16" role="list">
-          {
-            points.map((p) => (
-              <li class="border-t-2 border-ink pt-5 pb-6 sm:pt-8 sm:pb-10">
-                <h3 class="max-w-[16ch] text-[clamp(1.5rem,1.2vw+1rem,2rem)] leading-[1.12] font-(--display-weight) tracking-[-0.02em]">{p.title}</h3>
-                <p class="mt-5 max-w-[38ch] text-[1.0625rem] leading-7 text-ink-2">{p.body}</p>
-              </li>
-            ))
-          }
-        </ul>
+  {variant === "rows" && (
+    <div class="container-page grid-12 gap-y-12">
+      <div class="col-span-12 lg:col-span-4">
+        <h2 id={id} class="max-w-[12ch]">
+          {title}
+        </h2>
+        {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
       </div>
-    )
-  }
+      <ul class="col-span-12 border-t border-ink lg:col-span-8" role="list">
+        {points.map((p) => (
+          <li class="grid gap-x-8 gap-y-2 border-b border-rule py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:py-8 lg:py-10">
+            <h3 class="max-w-[16ch]">{p.title}</h3>
+            <p class="text-[1.0625rem] leading-7 text-ink-2">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {variant === "columns" && (
+    <div class="container-page">
+      <div class="grid-12 items-end gap-y-6">
+        <h2 id={id} class="col-span-12 max-w-[14ch] lg:col-span-6">
+          {title}
+        </h2>
+        {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
+      </div>
+      <ul class="mt-14 grid gap-x-8 sm:grid-cols-3 lg:mt-16" role="list">
+        {points.map((p) => (
+          <li class="border-t-2 border-ink pt-5 pb-6 sm:pt-8 sm:pb-10">
+            <h3 class="max-w-[16ch] text-[clamp(1.5rem,1.2vw+1rem,2rem)] leading-[1.12] font-(--display-weight) tracking-[-0.02em]">
+              {p.title}
+            </h3>
+            <p class="mt-5 max-w-[38ch] text-[1.0625rem] leading-7 text-ink-2">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 </section>
 
 <style>

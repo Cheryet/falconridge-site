@@ -7,7 +7,8 @@
 // direction, and only when it is on screen on both sides; otherwise it would fly in from off screen. Elsewhere the
 // normal page fade runs.
 const pairs = (from: string, to: string) =>
-  (from === "/" && to.startsWith("/work/hansens-excavating")) || (from.startsWith("/work/hansens-excavating") && to === "/");
+  (from === "/" && to.startsWith("/work/hansens-excavating")) ||
+  (from.startsWith("/work/hansens-excavating") && to === "/");
 const onScreen = (el: Element) => {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < innerHeight;
@@ -22,7 +23,9 @@ addEventListener("pageswap", (e) => {
   if (!pairs(location.pathname.replace(/\/$/, "") || "/", to) || !onScreen(el)) el.style.viewTransitionName = "none";
 });
 // Coming back to this page from the back/forward cache: restore the name for the next navigation.
-addEventListener("pageshow", () => document.querySelector<HTMLElement>("[data-vt-work]")?.style.removeProperty("view-transition-name"));
+addEventListener("pageshow", () =>
+  document.querySelector<HTMLElement>("[data-vt-work]")?.style.removeProperty("view-transition-name"),
+);
 // The arriving page's half of the check ("pagereveal") lives in public/js/motion-first.js: it must be registered
 // before the first render, which a deferred module script can miss.
 

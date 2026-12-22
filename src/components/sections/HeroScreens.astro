@@ -23,22 +23,38 @@ const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, s
 
 <figure class="m-0 min-w-0">
   <div class:list={["stage", { "phone-only": !desktop, "desk-only": !phone, settle: eager }]}>
-    {
-      desktop && (
-        <div class="desk" data-slot="hero-desktop" data-kind="product" data-alt={desktopAlt} data-vt-work={shared ? "" : undefined}>
-          <Photo src={desktop} alt={desktopAlt} widths={[480, 640, 720, 960, 1280]} sizes="(min-width: 1024px) 760px, 92vw" priority={eager} />
-        </div>
-      )
-    }
-    {
-      phone && (
-        <div class="phone" data-slot="hero-phone" data-kind="product" data-alt={phoneAlt}>
-          <Photo src={phone} alt={phoneAlt} widths={[240, 480]} sizes="(min-width: 1024px) 240px, 40vw" priority={eager} />
-        </div>
-      )
-    }
+    {desktop && (
+      <div
+        class="desk"
+        data-slot="hero-desktop"
+        data-kind="product"
+        data-alt={desktopAlt}
+        data-vt-work={shared ? "" : undefined}
+      >
+        <Photo
+          src={desktop}
+          alt={desktopAlt}
+          widths={[480, 640, 720, 960, 1280]}
+          sizes="(min-width: 1024px) 760px, 92vw"
+          priority={eager}
+        />
+      </div>
+    )}
+    {phone && (
+      <div class="phone" data-slot="hero-phone" data-kind="product" data-alt={phoneAlt}>
+        <Photo
+          src={phone}
+          alt={phoneAlt}
+          widths={[240, 480]}
+          sizes="(min-width: 1024px) 240px, 40vw"
+          priority={eager}
+        />
+      </div>
+    )}
   </div>
-  {caption && <figcaption class:list={["caption mt-6 text-sm text-ink-2", desktop && "lg:mt-16"]}>{caption}</figcaption>}
+  {caption && (
+    <figcaption class:list={["caption mt-6 text-sm text-ink-2", desktop && "lg:mt-16"]}>{caption}</figcaption>
+  )}
 </figure>
 
 <script>
@@ -78,15 +94,6 @@ const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, s
     border-radius: 24px;
     outline: 6px solid var(--color-ink);
     transform: rotateY(-10deg) rotateX(5deg) translateZ(80px);
-  }
-  /* Stacked under the text (below 64rem) the pair is small, and a phone on the left covers the start of the desktop
-     capture's headline. There it stands in the right corner instead, over the capture's least busy part. */
-  @media (width < 64rem) {
-    .phone {
-      left: auto;
-      right: 0;
-      transform: rotateY(-10deg) rotateX(5deg) translateZ(40px);
-    }
   }
   /* A phone alone stands taller and centred in its column. */
   .phone-only {
@@ -153,10 +160,15 @@ const { desktop, desktopAlt = "", phone, phoneAlt = "", caption, eager = true, s
       left: 0;
       transform: rotateY(-10deg) rotateX(5deg);
     }
+    /* Stacked under the text the phone stands in the right corner, on the stage's bottom edge, and small enough
+       that its top (about 34% of the stage width down) clears the capture's headline (ends about 27% down). At 28%
+       it covered the end of "Hansen's Excavating" (launch audit F2, 2026-12-21). */
     .phone {
-      width: 28%;
+      width: 21%;
       left: auto;
       right: 2%;
+      bottom: 0;
+      border-radius: 16px;
       outline-width: 4px;
     }
     .phone-only .phone {

@@ -5,6 +5,7 @@
  * - "wide": the head block split across the top, the rows full width with the numeral at graphic size on the left.
  */
 import type { Point } from "@/content/services";
+import MobileCollapse from "@/components/MobileCollapse.astro";
 
 interface Props {
   title: string;
@@ -14,17 +15,21 @@ interface Props {
   class?: string;
 }
 const { title, lead, steps, variant = "side", class: className } = Astro.props;
+// On phones the steps fold behind one row (launch audit F4); the heading and lead still say what happens.
+const label = `See the ${steps.length} steps`;
 ---
 
 <section class:list={["section-l", className]} aria-labelledby="process-title">
-  {
-    variant === "side" ? (
-      <div class="container-page grid-12 gap-y-8">
-        <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-          <h2 id="process-title" class="max-w-[11ch]">{title}</h2>
-          {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
-        </div>
-        <ol class="col-span-12 border-t border-ink [counter-reset:step] lg:col-span-8">
+  {variant === "side" ? (
+    <div class="container-page grid-12 gap-y-8">
+      <div class="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+        <h2 id="process-title" class="max-w-[11ch]">
+          {title}
+        </h2>
+        {lead && <p class="lead mt-6 text-ink-2">{lead}</p>}
+      </div>
+      <MobileCollapse label={label} class="col-span-12 lg:col-span-8">
+        <ol class="border-t border-ink [counter-reset:step]">
           {steps.map((step) => (
             <li class="grid gap-x-8 gap-y-1 border-b border-rule py-4 [counter-increment:step] sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-5">
               <h3 class="flex items-baseline gap-4 text-lg before:w-6 before:shrink-0 before:text-[0.9375rem] before:font-semibold before:text-ink-2 before:tabular-nums before:content-[counter(step)]">
@@ -34,14 +39,18 @@ const { title, lead, steps, variant = "side", class: className } = Astro.props;
             </li>
           ))}
         </ol>
+      </MobileCollapse>
+    </div>
+  ) : (
+    <div class="container-page">
+      <div class="grid-12 items-end gap-y-6">
+        <h2 id="process-title" class="col-span-12 max-w-[13ch] lg:col-span-6">
+          {title}
+        </h2>
+        {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
       </div>
-    ) : (
-      <div class="container-page">
-        <div class="grid-12 items-end gap-y-6">
-          <h2 id="process-title" class="col-span-12 max-w-[13ch] lg:col-span-6">{title}</h2>
-          {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
-        </div>
-        <ol class="mt-8 border-t border-ink [counter-reset:step] lg:mt-10">
+      <MobileCollapse label={label} class="mt-8 lg:mt-10">
+        <ol class="border-t border-ink [counter-reset:step]">
           {steps.map((step) => (
             <li class="grid-12 items-baseline gap-y-1 border-b border-rule py-4 [counter-increment:step] lg:py-5">
               <span
@@ -49,13 +58,15 @@ const { title, lead, steps, variant = "side", class: className } = Astro.props;
                 aria-hidden="true"
               />
               <h3 class="col-span-10 text-lg sm:col-span-11 lg:col-span-4">{step.title}</h3>
-              <p class="col-span-12 text-base leading-6 text-ink-2 sm:col-span-11 sm:col-start-2 lg:col-span-6 lg:col-start-7">{step.body}</p>
+              <p class="col-span-12 text-base leading-6 text-ink-2 sm:col-span-11 sm:col-start-2 lg:col-span-6 lg:col-start-7">
+                {step.body}
+              </p>
             </li>
           ))}
         </ol>
-      </div>
-    )
-  }
+      </MobileCollapse>
+    </div>
+  )}
 </section>
 
 <style>

@@ -24,10 +24,18 @@ interface Props {
   /** Plays the steps through once when the graph comes into view. */
   demo?: boolean;
 }
-const { caption = "An example of how a new email enquiry could be handled. You approve every reply.", demo = false } = Astro.props;
+const { caption = "An example of how a new email enquiry could be handled. You approve every reply.", demo = false } =
+  Astro.props;
 
-
-type Step = { icon: LucideIcon; title: string; detail: string; x: number; y: number; approve?: boolean; branches?: boolean };
+type Step = {
+  icon: LucideIcon;
+  title: string;
+  detail: string;
+  x: number;
+  y: number;
+  approve?: boolean;
+  branches?: boolean;
+};
 const steps: Step[] = [
   { icon: Mail, title: "New email arrives", detail: "To your business inbox", x: 30, y: 16 },
   { icon: Split, title: "Sort by type", detail: "What is the email about?", x: 530, y: 16, branches: true },
@@ -56,7 +64,9 @@ const wires: Wire[] = [
   { path: "M470 624 H526", end: [530, 624], dir: "right", d: 1060 },
 ];
 const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
-  dir === "right" ? `M${x - 11} ${y - 8} L${x} ${y} L${x - 11} ${y + 8}` : `M${x - 8} ${y - 11} L${x} ${y} L${x + 8} ${y - 11}`;
+  dir === "right"
+    ? `M${x - 11} ${y - 8} L${x} ${y} L${x - 11} ${y + 8}`
+    : `M${x - 8} ${y - 11} L${x} ${y} L${x + 8} ${y - 11}`;
 ---
 
 <figure class="m-0 min-w-0" data-auto-demo={demo ? "" : undefined}>
@@ -73,46 +83,49 @@ const arrow = ([x, y]: [number, number], dir: Wire["dir"]) =>
 
         <div class="graph">
           <svg class="wires" viewBox="0 0 1000 704" aria-hidden="true">
-            {
-              wires.map((w) => (
-                <g class:list={["wire", { quiet: w.quiet }]} style={`--d: ${w.d}ms`}>
-                  <path d={w.path} pathLength="1" class="line" />
-                  <path d={arrow(w.end, w.dir)} class="tip" />
-                </g>
-              ))
-            }
+            {wires.map((w) => (
+              <g class:list={["wire", { quiet: w.quiet }]} style={`--d: ${w.d}ms`}>
+                <path d={w.path} pathLength="1" class="line" />
+                <path d={arrow(w.end, w.dir)} class="tip" />
+              </g>
+            ))}
           </svg>
 
           <ol class="flow" aria-label="Steps in the example automation">
-            {
-              steps.map((s, i) => (
-                <li class:list={["node", { approve: s.approve }]} style={`--x: ${s.x}; --y: ${s.y}; --i: ${i}`} data-node={i + 1}>
-                  {demo && <span class="ring" aria-hidden="true" />}
-                  <span class="chip" aria-hidden="true">
-                    <s.icon strokeWidth={1.75} />
-                  </span>
-                  <span class="min-w-0">
-                    <span class="title">{s.title}</span>
-                    <span class="detail">{s.detail}</span>
-                    {s.branches && (
-                      <ul class="branches" aria-label="Types">
-                        {branches.map((b) => (
-                          <li style={`--bx: ${b.x - s.x}; --by: ${214 - s.y}`} data-branch={b.label === "Quote request" ? "match" : undefined}>
-                            {b.label}
-                            {b.note && (
-                              <span class="note text-ink-2">
-                                <span class="sep">: </span>
-                                {b.note.toLowerCase()}
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </span>
-                </li>
-              ))
-            }
+            {steps.map((s, i) => (
+              <li
+                class:list={["node", { approve: s.approve }]}
+                style={`--x: ${s.x}; --y: ${s.y}; --i: ${i}`}
+                data-node={i + 1}
+              >
+                {demo && <span class="ring" aria-hidden="true" />}
+                <span class="chip" aria-hidden="true">
+                  <s.icon strokeWidth={1.75} />
+                </span>
+                <span class="min-w-0">
+                  <span class="title">{s.title}</span>
+                  <span class="detail">{s.detail}</span>
+                  {s.branches && (
+                    <ul class="branches" aria-label="Types">
+                      {branches.map((b) => (
+                        <li
+                          style={`--bx: ${b.x - s.x}; --by: ${214 - s.y}`}
+                          data-branch={b.label === "Quote request" ? "match" : undefined}
+                        >
+                          {b.label}
+                          {b.note && (
+                            <span class="note text-ink-2">
+                              <span class="sep">: </span>
+                              {b.note.toLowerCase()}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </span>
+              </li>
+            ))}
           </ol>
         </div>
       </div>

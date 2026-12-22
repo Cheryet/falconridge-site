@@ -54,7 +54,8 @@ const crumbs: Crumb[] = [
 ];
 // "Website design" reads "website design" mid-sentence; names and acronyms (Google, AI) keep their capitals.
 const name = service.shortTitle;
-const inSentence = /^[A-Z][a-z]/.test(name) && !name.startsWith("Google") ? name[0].toLowerCase() + name.slice(1) : name;
+const inSentence =
+  /^[A-Z][a-z]/.test(name) && !name.startsWith("Google") ? name[0].toLowerCase() + name.slice(1) : name;
 /**
  * The hero object per page. Hansen's (design, build and hosting setup of a new site) is honest proof only for web design
  * and hosting; the other pages show their own content: the redesign's steps, the parts of a Google listing we fill in,
@@ -77,31 +78,64 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
 ---
 
 <BaseLayout title={c.metaTitle} description={c.metaDescription} breadcrumbs={crumbs} schema={schema}>
-  <PageHero title={service.title} lead={c.heroLead} breadcrumbs={crumbs} primary={actions.primary} secondary={actions.secondary}>
-    {hero === "website-redesign" && <HeroSheet slot="object" class="max-lg:hidden" variant="steps" title={c.process.title} rows={c.process.steps} caption="The six steps of a redesign, from this page." />}
+  <PageHero
+    title={service.title}
+    lead={c.heroLead}
+    breadcrumbs={crumbs}
+    primary={actions.primary}
+    secondary={actions.secondary}
+  >
+    {hero === "website-redesign" && (
+      <HeroSheet
+        slot="object"
+        class="max-lg:hidden"
+        variant="steps"
+        title={c.process.title}
+        rows={c.process.steps}
+        caption="The six steps of a redesign, from this page."
+      />
+    )}
     {hero === "google-business-profile" && <HeroGbp slot="object" />}
     {hero === "local-seo" && <HeroMap slot="object" />}
     {hero === "business-automations" && <HeroAutomation slot="object" demo />}
-    {hero === "ai-search-visibility" && <HeroSheet slot="object" class="max-lg:hidden" variant="file" title="falconridgemedia.ca/llms.txt" lines={llmsLines} caption="The start of this site’s own llms.txt, the plain summary AI assistants can read." />}
+    {hero === "ai-search-visibility" && (
+      <HeroSheet
+        slot="object"
+        class="max-lg:hidden"
+        variant="file"
+        title="falconridgemedia.ca/llms.txt"
+        lines={llmsLines}
+        caption="The start of this site’s own llms.txt, the plain summary AI assistants can read."
+      />
+    )}
   </PageHero>
 
   <ProblemSection title={c.problem.title} lead={c.problem.lead} points={c.problem.points} variant={layout.problem} />
 
-  {
-    c.deepDive && (
-      <SignalList
-        title={c.deepDive.title}
-        lead={c.deepDive.lead}
-        points={c.deepDive.points}
-        caveat={c.deepDive.caveat}
-        class="border-y border-rule bg-card"
-      />
-    )
-  }
+  {c.deepDive && (
+    <SignalList
+      title={c.deepDive.title}
+      lead={c.deepDive.lead}
+      points={c.deepDive.points}
+      caveat={c.deepDive.caveat}
+      class="border-y border-rule bg-card"
+    />
+  )}
 
-  <IncludedList title={c.included.title} lead={c.included.lead} items={c.included.items} class={c.deepDive ? undefined : "border-y border-rule bg-card"} />
+  <IncludedList
+    title={c.included.title}
+    lead={c.included.lead}
+    items={c.included.items}
+    class={c.deepDive ? undefined : "border-y border-rule bg-card"}
+  />
 
-  <ProcessSteps title={c.process.title} lead={c.process.lead} steps={c.process.steps} variant={layout.process} class={c.deepDive ? "border-t border-rule" : undefined} />
+  <ProcessSteps
+    title={c.process.title}
+    lead={c.process.lead}
+    steps={c.process.steps}
+    variant={layout.process}
+    class={c.deepDive ? "border-t border-rule" : undefined}
+  />
 
   <AudienceFit
     title={c.audience.title}
@@ -116,5 +150,11 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
 
   <RelatedServices slugs={c.related} />
 
-  <CTABand title={c.cta.title} lead={c.cta.lead} primary={actions.primary} secondary={actions.secondary} pricing={c.pricing} />
+  <CTABand
+    title={c.cta.title}
+    lead={c.cta.lead}
+    primary={actions.primary}
+    secondary={actions.secondary}
+    pricing={c.pricing}
+  />
 </BaseLayout>

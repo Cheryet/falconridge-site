@@ -17,7 +17,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "Intersecti
         io.unobserve(e.target);
       });
     },
-    { rootMargin: "0px 0px -8% 0px" }
+    { rootMargin: "0px 0px -8% 0px" },
   );
   const fold = innerHeight;
   els.forEach((el) => {

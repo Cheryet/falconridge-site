@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { site, services, isTBD } from "@/config/site";
+import { buildPlans, monthlyPlans, automationPlans, bundles, billingLabel } from "@/content/pricing";
 
 /** /llms.txt: plain summary for AI assistants. Built from site config so it never drifts from the site. */
 export const GET: APIRoute = () => {
@@ -12,6 +13,14 @@ export const GET: APIRoute = () => {
     .filter(Boolean)
     .join("\n");
 
+  // Starting prices straight from the pricing page, so AI tools quote the same numbers.
+  const price = (p: { name: string; price: string; billing: keyof typeof billingLabel }) =>
+    `- ${p.name}: from $${p.price} ${billingLabel[p.billing]}`;
+  const prices = [
+    ...[...buildPlans, ...monthlyPlans, ...automationPlans].map(price),
+    ...bundles.map((b) => `- ${b.name} bundle (a build and a monthly plan together): from $${b.price} CAD`),
+  ].join("\n");
+
   const body = `# ${site.name}
 
 > ${site.description}
@@ -21,6 +30,12 @@ ${site.name} is based in ${site.address.locality}, ${site.address.regionName}, C
 ## Services
 
 ${services.map((s) => `- [${s.title}](${site.url}${s.href}): ${s.summary}`).join("\n")}
+
+## Starting prices
+
+${prices}
+
+What each plan includes, minimum terms and payment: ${site.url}/pricing
 
 ## Key pages
 

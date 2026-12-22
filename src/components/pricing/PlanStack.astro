@@ -20,20 +20,20 @@ const { plans, caption, hideOnPhones = false } = Astro.props;
 <figure class="m-0 min-w-0" data-hide-phone={hideOnPhones ? "" : undefined}>
   <div class="stage">
     <ul class="stack" role="list" aria-label="Our packages">
-      {
-        plans.map((plan, i) => (
-          <li class="card rounded-lg border border-rule bg-card" style={`--i: ${i}`}>
-            <div class="min-w-0">
-              <p class="font-display text-xl leading-tight font-semibold text-ink">{plan.name}</p>
-            </div>
-            <div class="price-col">
-              <p class="text-sm text-ink-2">Starting at</p>
-              <p class="mt-1">{isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="font-semibold tabular-nums">${plan.price}</span>}</p>
-              <p class="mt-1 text-sm text-ink-2">{billingLabel[plan.billing]}</p>
-            </div>
-          </li>
-        ))
-      }
+      {plans.map((plan, i) => (
+        <li class="card rounded-lg border border-rule bg-card" style={`--i: ${i}`}>
+          <div class="min-w-0">
+            <p class="font-display text-xl leading-tight font-semibold text-ink">{plan.name}</p>
+          </div>
+          <div class="price-col">
+            <p class="text-sm text-ink-2">Starting at</p>
+            <p class="mt-1">
+              {isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="font-semibold tabular-nums">${plan.price}</span>}
+            </p>
+            <p class="mt-1 text-sm text-ink-2">{billingLabel[plan.billing]}</p>
+          </div>
+        </li>
+      ))}
     </ul>
   </div>
   {caption && <figcaption class="caption mt-6 text-sm text-ink-2 lg:mt-10">{caption}</figcaption>}

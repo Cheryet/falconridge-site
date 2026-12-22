@@ -4,7 +4,6 @@ import PageHero from "@/components/sections/PageHero.astro";
 import CorbinPortrait from "@/components/sections/CorbinPortrait.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import StorySection from "@/components/about/StorySection.astro";
-import NameSection from "@/components/about/NameSection.astro";
 import ValuesSection from "@/components/about/ValuesSection.astro";
 import AreaSection from "@/components/about/AreaSection.astro";
 import { site } from "@/config/site";
@@ -39,13 +38,21 @@ const aboutPage = {
 
 <BaseLayout title={meta.title} description={meta.description} breadcrumbs={crumbs} schema={[aboutPage]}>
   <PageHero title={hero.title} lead={hero.lead} breadcrumbs={crumbs}>
-    <div slot="object" class="mx-auto w-full max-w-[22rem] max-lg:max-w-[16rem] lg:mr-0">
-      <CorbinPortrait sizes="(min-width: 64rem) 22rem, 16rem" eager />
+    <div slot="object" class="mx-auto w-full max-w-[16rem] lg:max-w-none">
+      <CorbinPortrait
+        sizes="(min-width: 90rem) 40rem, (min-width: 64rem) 45vw, 16rem"
+        class="lg:aspect-[5/4] lg:object-[50%_12%]"
+        eager
+      />
     </div>
   </PageHero>
   <StorySection />
-  <NameSection />
   <ValuesSection />
   <AreaSection />
-  <CTABand title={cta.title} lead={cta.lead} primary={{ label: "Ask me a question", href: "/contact" }} secondary={{ label: "Get a free website audit", href: "/free-audit" }} />
+  <CTABand
+    title={cta.title}
+    lead={cta.lead}
+    primary={{ label: "Ask me a question", href: "/contact" }}
+    secondary={{ label: "Get a free website audit", href: "/free-audit" }}
+  />
 </BaseLayout>

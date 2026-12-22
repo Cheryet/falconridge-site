@@ -24,7 +24,7 @@ export type Plan = {
   /** "Starting at" price in CAD, without the $ sign. */
   price: string;
   billing: Billing;
-  /** What this plan gives that the other doesn't, first in the dropdown. */
+  /** What this plan gives that the other doesn’t, first in the dropdown. */
   included: string[];
   /** What it shares with the other plan in its group, listed after its own items under `sharedLabel`. */
   shared?: string[];
@@ -35,7 +35,7 @@ export type Plan = {
   more: { label: string; href: string };
 };
 
-/** A build and a monthly plan sold together (pricing mockup, 2026-12-17). The bundle price is Corbin's call. */
+/** A build and a monthly plan sold together (pricing mockup, 2026-12-17). The bundle price is Corbin’s call. */
 export type Bundle = {
   id: string;
   name: string;
@@ -89,7 +89,7 @@ export const pricingPage = {
     title: "Payment terms",
     lead: "How paying works, what changes cost and what happens if either of us stops.",
     /** Every fee from the terms below, shown before the table opens. Keep in step with paymentTerms. */
-    fees: "50% deposit to start a build, the rest at launch. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees and no GST added.",
+    fees: "50% deposit to start a build, the rest at launch. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees.",
   },
   faq: {
     title: "Pricing questions",
@@ -97,14 +97,14 @@ export const pricingPage = {
   },
   cta: {
     title: "Not sure which package fits?",
-    lead: "Start with a free website audit. You get a short, plain-language review of your site and Google listing, and a suggestion for which package makes sense. No obligation.",
+    lead: "Start with a free website audit. You get a short, plain-language review of your site and Google listing, and a suggestion for which package makes sense.",
   },
 };
 
 /**
  * What a pair of plans has in common, and where they differ. One source for both views:
- * Each card's "What you get" dropdown lists its own cells first (`rows`), then the `shared` items under their own label.
- * A row cell is the full line as it should read in that list; null means the plan doesn't include it.
+ * Each card’s "What you get" dropdown lists its own cells first (`rows`), then the `shared` items under their own label.
+ * A row cell is the full line as it should read in that list; null means the plan doesn’t include it.
  */
 export type CompareRow = { label: string; cells: (string | null)[] };
 export type Comparison = { shared: string[]; rows: CompareRow[] };
@@ -120,10 +120,19 @@ export const buildCompare: Comparison = {
     "Your Google Business Profile set up",
   ],
   rows: [
-    { label: "Pages", cells: ["Up to five pages: who you are, what you do and how to reach you", "Up to ten pages, with a page for each service, so each one can show up in Google on its own"] },
+    {
+      label: "Pages",
+      cells: [
+        "Up to five pages: who you are, what you do and how to reach you",
+        "Up to ten pages, with a page for each service, so each one can show up in Google on its own",
+      ],
+    },
     {
       label: "Design",
-      cells: ["A proven layout set up with your logo, colours and photos, so you are online quickly", "Designed around your business, not a template other sites also use"],
+      cells: [
+        "A proven layout set up with your logo, colours and photos, so you are online quickly",
+        "Designed around your business, not a template other sites also use",
+      ],
     },
     {
       label: "Search",
@@ -132,7 +141,13 @@ export const buildCompare: Comparison = {
         "Set up for local search, so you can show up when people nearby search for what you do",
       ],
     },
-    { label: "AI search", cells: [null, "Written so ChatGPT and Google’s AI answers can understand your business and describe it correctly"] },
+    {
+      label: "AI search",
+      cells: [
+        null,
+        "Written so ChatGPT and Google’s AI answers can understand your business and describe it correctly",
+      ],
+    },
   ],
 };
 
@@ -146,22 +161,41 @@ export const monthlyCompare: Comparison = {
     "Small edits, like new photos, hours or prices, done within 2 business days (up to 2 hours a month)",
   ],
   rows: [
-    { label: "Google Business Profile", cells: ["Your Google Business Profile set up properly", "Your Google profile kept active: new posts and photos, and replies to your reviews"] },
-    { label: "Each month", cells: ["A monthly check-in on how the site is doing", "Each month, a plain-language report on the calls and clicks your site brought in"] },
-    { label: "Local SEO", cells: [null, "Work on your rankings every month, so more people searching nearby find you before a competitor"] },
-    { label: "AI search", cells: [null, "I check what ChatGPT and Google’s AI say about you, and fix what is wrong or missing"] },
+    {
+      label: "Google Business Profile",
+      cells: [
+        "Your Google Business Profile set up properly",
+        "Your Google profile kept active: new posts and photos, and replies to your reviews",
+      ],
+    },
+    {
+      label: "Each month",
+      cells: [
+        "A monthly check-in on how the site is doing",
+        "Each month, a plain-language report on the calls and clicks your site brought in",
+      ],
+    },
+    {
+      label: "Local SEO",
+      cells: [null, "Work on your rankings every month, so more people searching nearby find you before a competitor"],
+    },
+    {
+      label: "AI search",
+      cells: [null, "I check what ChatGPT and Google’s AI say about you, and fix what is wrong or missing"],
+    },
     { label: "Analytics", cells: [null, "Visitor numbers for your site, private and with no cookie banner"] },
   ],
 };
 
-/** A plan's own items (the rows), for the top of its dropdown; the shared items follow under their own label. */
-const own = (c: Comparison, i: number) => c.rows.map((r) => r.cells[i]).filter((x): x is string => x !== null && x !== TBD);
+/** A plan’s own items (the rows), for the top of its dropdown; the shared items follow under their own label. */
+const own = (c: Comparison, i: number) =>
+  c.rows.map((r) => r.cells[i]).filter((x): x is string => x !== null && x !== TBD);
 
 export const buildPlans: Plan[] = [
   {
     id: "starter",
     name: "Starter site",
-    promise: "Get online properly",
+    promise: "A simple site that works",
     bestFor: "Best for new businesses, small shops and anyone without a website yet",
     price: "1,499",
     billing: "one-time",
@@ -255,7 +289,7 @@ export const automationPlans: Plan[] = [
   },
   {
     id: "office-bundle",
-    name: "Office bundle",
+    name: "Office set",
     bestFor: "Best for a few repeat jobs that feed each other, from the first enquiry to the final invoice",
     price: "1,499",
     billing: "setup",
@@ -266,7 +300,7 @@ export const automationPlans: Plan[] = [
       "Replies saved as drafts: nothing goes out in your name until you approve it",
       "Error alerts, an off switch and handover notes for each one",
     ],
-    cta: { label: "Ask about the Office bundle", href: "/contact?plan=office-bundle", primary: false },
+    cta: { label: "Ask about the Office set", href: "/contact?plan=office-bundle", primary: false },
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
   {
@@ -316,7 +350,8 @@ export const bundles: Bundle[] = [
       "One business automation, for example new enquiries sorted with draft replies for you to approve, with its running costs covered for 3 months",
       "After that, keep the plans you want, or leave with 30 days’ notice",
     ],
-    separately: priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow") + priceOf(automationPlans, "one-automation"),
+    separately:
+      priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow") + priceOf(automationPlans, "one-automation"),
     price: "3,799",
     cta: { label: "Ask about Launch and grow", href: "/contact?plan=launch-and-grow", primary: true },
   },
@@ -349,7 +384,7 @@ export const includedEverywhere: IncludedItem[] = [
   },
   {
     title: "A local person to talk to",
-    text: "You deal with Corbin directly, here in Lethbridge. No ticket queues or account managers.",
+    text: "You deal with me directly, here in Lethbridge. No ticket queues or account managers.",
   },
 ];
 
@@ -358,16 +393,28 @@ export type Term = { label: string; value: string; tbdNote?: string };
 
 export const paymentTerms: Term[] = [
   { label: "Quote", value: "A written quote before any work starts. Always free, and valid for 30 days." },
-  { label: "What you sign", value: "The quote and a short service agreement, which set out the scope, price, timeline and ownership." },
-  { label: "Deposit to start a build", value: "50% when you sign. Refundable until design work starts; after that it covers the work done." },
+  {
+    label: "What you sign",
+    value: "The quote and a short service agreement, which set out the scope, price, timeline and ownership.",
+  },
+  {
+    label: "Deposit to start a build",
+    value: "50% when you sign. Refundable until design work starts; after that it covers the work done.",
+  },
   { label: "Balance on a build", value: "The rest at launch." },
-  { label: "Revisions", value: "As many as you need within the agreed scope. Work beyond it is billed at $70 an hour." },
+  {
+    label: "Revisions",
+    value: "As many as you need within the agreed scope. Work beyond it is billed at $70 an hour.",
+  },
   { label: "If your content is delayed", value: "Your deposit holds your place for 3 months." },
   { label: "Monthly plans", value: "Billed from your launch date, with a 3-month minimum, then month to month." },
-  { label: "Cancelling or changing a plan", value: "After the first 3 months, with 30 days’ notice. Moving from Grow to Care takes 30 days’ notice at any time." },
+  {
+    label: "Cancelling or changing a plan",
+    value:
+      "After the first 3 months, with 30 days’ notice. Moving from Grow to Care takes 30 days’ notice at any time.",
+  },
   { label: "Hourly work", value: "$70 an hour, for anything beyond a plan or the agreed scope." },
-  { label: "How you can pay", value: "By card, online through Stripe. No card fees are added." },
-  { label: "Taxes", value: "No GST is added to the listed prices." },
+  { label: "How you can pay", value: "By card or Apple Pay, online through Stripe. No card fees are added." },
   { label: "Moving to another host", value: "A flat $99 if you leave a plan and want me to move your site for you." },
 ];
 

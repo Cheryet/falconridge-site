@@ -9,7 +9,6 @@
 /* Hallmark · dropped #trust-title, #contact-aside-title · the trust strip became the hero list and the contact aside became the facts list beside the form */
 /* Hallmark · waive 77 · the plan pair, the pricing hint and the not-sure bands are one line and an action on paper-2 · a band that hands the visitor to pricing or the audit is the job on these pages */
 /* Hallmark · waive 71 · the space above the last FAQ row in a group is the gap between groups, measured as its own · the rows sit in one bordered list per group */
-/* Hallmark · waive 81 · the corbin slot on About holds its TBD marker until Corbin sends a photo · inventing a portrait would break the no-invented-people rule */
 /* Hallmark · waive 49b · the Hansen's Excavating project title on /work wraps at 320px at display size · a client's name cannot be shortened */
 /* Hallmark · dropped /free-audit · as a literal footer href only; the footer's duplicate audit button went in the polish pass, and the audit link still renders 4 or more times on every page through the header, mobile menu and CTABand props */
 /* Hallmark · dropped onClick={() => setOpen((o) => !o)}, onClick={() => setOpen(false)} · the React MobileNav island became a native modal dialog (MobileMenu.astro) opened by command buttons, with a small inline script fallback */

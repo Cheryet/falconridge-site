@@ -2,20 +2,25 @@
 /**
  * Proof strip: one sentence and one link. The hero above already shows the Hansen's Excavating site on a laptop and a
  * phone, so this section only says what the job was and where to read more. No results or quotes: none are confirmed.
+ * Not on phones (launch audit F4): there the hero button, screenshot and caption already lead to the case study.
  */
 import { ArrowRight } from "lucide-react";
 import { featuredWork } from "@/content/home";
 import { hansens } from "@/config/site";
 ---
 
-<section class="border-t border-rule py-10 lg:py-12" aria-labelledby="work-title">
+<section class="border-t border-rule py-10 max-sm:hidden lg:py-12" aria-labelledby="work-title">
   <div class="container-page grid-12 items-center gap-y-3">
-    <h2 id="work-title" class="col-span-12 text-[length:var(--text-title)] lg:col-span-3">{featuredWork.title}</h2>
+    <h2 id="work-title" class="col-span-12 text-[length:var(--text-title)] lg:col-span-3">
+      {featuredWork.title}
+    </h2>
     <p class="col-span-12 max-w-[52ch] text-[1.0625rem] leading-7 text-ink-2 lg:col-span-6">{featuredWork.summary}</p>
     <a
       href={hansens.href}
       class="col-span-12 -mx-1 inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm px-1 text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline lg:col-span-3 lg:justify-self-end"
-      >{featuredWork.linkLabel}<ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.25} /></a
     >
+      {featuredWork.linkLabel}
+      <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.25} />
+    </a>
   </div>
 </section>

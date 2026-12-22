@@ -3,8 +3,9 @@
  * What's included, as a compact checklist: the head block split across the top, then one list (two columns from
  * 48rem), each line the item in bold followed by what it means for you. Zero JS.
  */
-import { Check } from "lucide-react";
 import type { Point } from "@/content/services";
+import MobileCollapse from "@/components/MobileCollapse.astro";
+import Item from "./IncludedItem.astro";
 
 interface Props {
   title: string;
@@ -13,26 +14,35 @@ interface Props {
   class?: string;
 }
 const { title, lead, items, class: className } = Astro.props;
+// On phones and tablets the first six show and the rest fold behind "See all" (launch audit F4). Six, an even
+// number, so the two-column list reads as one on desktop. Short lists stay whole.
+const FIRST = 6;
+const head = items.length > FIRST + 1 ? items.slice(0, FIRST) : items;
+const rest = items.length > FIRST + 1 ? items.slice(FIRST) : [];
 ---
 
 <section class:list={["section-l", className]} aria-labelledby="included-title">
   <div class="container-page">
     <div class="grid-12 items-end gap-y-6">
-      <h2 id="included-title" class="col-span-12 max-w-[12ch] lg:col-span-6">{title}</h2>
+      <h2 id="included-title" class="col-span-12 max-w-[12ch] lg:col-span-6">
+        {title}
+      </h2>
       {lead && <p class="lead col-span-12 text-ink-2 lg:col-span-5 lg:col-start-8">{lead}</p>}
     </div>
     <ul class="mt-8 grid gap-x-10 border-t border-ink md:grid-cols-2 lg:mt-10" role="list">
-      {
-        items.map((item) => (
-          <li class="flex gap-3 border-b border-rule py-3.5 text-base leading-6">
-            <Check className="mt-1 size-4 shrink-0 text-ink-2" strokeWidth={2.25} aria-hidden="true" />
-            <span>
-              <strong class="font-semibold text-ink">{item.title}.</strong> <span class="text-ink-2">{item.body}</span>
-            </span>
-          </li>
-        ))
-      }
+      {head.map((item) => (
+        <Item item={item} />
+      ))}
     </ul>
+    {rest.length > 0 && (
+      <MobileCollapse label={`See all ${items.length} included`} class="max-lg:mt-4">
+        <ul class="grid gap-x-10 md:grid-cols-2 max-lg:border-t max-lg:border-ink" role="list">
+          {rest.map((item) => (
+            <Item item={item} />
+          ))}
+        </ul>
+      </MobileCollapse>
+    )}
   </div>
 </section>
 

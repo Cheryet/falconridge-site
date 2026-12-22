@@ -7,13 +7,17 @@ interface Props {
 const { items, label } = Astro.props;
 ---
 
-<ul class:list={["grid gap-x-10 gap-y-6 border-t border-ink pt-8", items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2 lg:max-w-[50rem]"]} aria-label={label}>
-  {
-    items.map((r) => (
-      <li>
-        <p class="font-semibold text-ink">{r.title}</p>
-        <p class="mt-1 text-base leading-6 text-ink-2">{r.text}</p>
-      </li>
-    ))
-  }
+<ul
+  class:list={[
+    "grid gap-x-10 gap-y-6 border-t border-ink pt-8",
+    items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2 lg:max-w-[50rem]",
+  ]}
+  aria-label={label}
+>
+  {items.map((r) => (
+    <li>
+      <p class="font-semibold text-ink">{r.title}</p>
+      <p class="mt-1 text-base leading-6 text-ink-2">{r.text}</p>
+    </li>
+  ))}
 </ul>
