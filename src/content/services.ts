@@ -112,7 +112,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       items: [
         { title: "Discovery call", body: "Your work, customers and goals" },
         { title: "Page plan and content help", body: "A page map, and help with the words" },
-        { title: "Hand-built site", body: "A proven layout on Starter, designed from scratch on Business" },
+        { title: "Hand-built site", body: "Designed from scratch for your business, on every package" },
         { title: "Mobile-first build", body: "Phones first, then tablets and desktops" },
         { title: "Fast loading", body: "Opens quickly, even on a weak signal" },
         { title: "Clear calls to action", body: "Tap-to-call, a form or a booking link" },

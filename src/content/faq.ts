@@ -68,7 +68,7 @@ export const faqGroups: FaqGroup[] = [
         question: "How long does a website take?",
         answer: [
           "It depends mostly on the size of the site and how quickly I get your content. ",
-          "A small site with a few pages is quicker than a larger custom one. ",
+          "A small site with a few pages is quicker than a larger one with a page for each service. ",
           "We agree on a timeline in writing before work starts, so you know when to expect it. ",
           "Typically 2 to 3 weeks for a Starter site, 2 to 4 weeks for a redesign and 4 to 6 weeks for a Business site. The clock starts once I have your content, and I can usually start within a week of a signed quote.",
         ],
@@ -101,7 +101,7 @@ export const faqGroups: FaqGroup[] = [
         id: "cost",
         question: "How much does a website cost?",
         answer: [
-          "It depends on how many pages you need and how much of the design is custom, and you get a clear price in writing before any work starts. ",
+          "It depends mostly on how many pages you need, and you get a clear price in writing before any work starts. ",
           "Building the site is a one-time fee, and ongoing hosting and care is a monthly fee. ",
           "Prices are in Canadian dollars and listed on the ",
           { label: "pricing page", href: "/pricing" },

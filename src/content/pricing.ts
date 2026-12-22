@@ -110,9 +110,11 @@ export type CompareRow = { label: string; cells: (string | null)[] };
 export type Comparison = { shared: string[]; rows: CompareRow[] };
 
 /** Starter (cells[0]) and Business (cells[1]). Corbin, 2026-12-17: every site is custom-coded, and both include the
- * words. Written as what the customer gets (Corbin, 2026-12-17 pricing mockup). */
+ * words. Corbin, 2026-12-22: every site is designed from scratch, Starter included, so design is shared, not a row;
+ * Business steps up on pages, a page per service, local SEO and AI search. Written as what the customer gets (Corbin, 2026-12-17 pricing mockup). */
 export const buildCompare: Comparison = {
   shared: [
+    "Designed from scratch for your business, with your logo, colours and photos",
     "Custom-coded, so it loads fast and has no plugins to break",
     "The words written for you, ready for you to change anything you like",
     "Looks right on phones, tablets and computers",
@@ -125,13 +127,6 @@ export const buildCompare: Comparison = {
       cells: [
         "Up to five pages: who you are, what you do and how to reach you",
         "Up to ten pages, with a page for each service, so each one can show up in Google on its own",
-      ],
-    },
-    {
-      label: "Design",
-      cells: [
-        "A proven layout set up with your logo, colours and photos, so you are online quickly",
-        "Designed around your business, not a template other sites also use",
       ],
     },
     {
@@ -451,7 +446,7 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Can I start with a Starter site and move up later?",
     answer:
-      "Usually, yes. Many businesses start small and add pages or custom design as they grow. Ask me and I’ll quote what it would take.",
+      "Usually, yes. Many businesses start small and move up as they grow, adding a page for each service and local SEO. Ask me and I’ll quote what it would take.",
   },
   {
     question: "How are business automations priced?",
