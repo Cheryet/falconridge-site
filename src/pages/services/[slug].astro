@@ -14,6 +14,7 @@ import HeroSheet from "@/components/services/HeroSheet.astro";
 import HeroMap from "@/components/services/HeroMap.astro";
 import HeroGbp from "@/components/services/HeroGbp.astro";
 import HeroAutomation from "@/components/services/HeroAutomation.astro";
+import HeroCapture from "@/components/services/HeroCapture.astro";
 import { services, site, primaryCta, secondaryCta, type Service } from "@/config/site";
 import { service as serviceSchema, faqPage, type Crumb } from "@/lib/schema";
 import { serviceContent, type ServiceContent } from "@/content/services";
@@ -35,9 +36,10 @@ const { service, content: c } = Astro.props;
  * Compositions per page, so neighbouring service pages (in menu order) never share a skeleton:
  * the two build services show the real Hansen's site as proof; the others set their own content large.
  */
-type Layout = { problem: "desktop" | "phone" | "rows" | "columns"; process: "side" | "wide" };
+type Layout = { problem: "phone" | "rows" | "columns"; process: "side" | "wide" };
 const layouts: Record<string, Layout> = {
-  "web-design": { problem: "desktop", process: "side" },
+  // The Hansen's capture is the hero object here (2026-12-22), so the problem section is rows, not a split with it.
+  "web-design": { problem: "rows", process: "side" },
   "website-redesign": { problem: "phone", process: "wide" },
   "hosting-maintenance": { problem: "columns", process: "side" },
   "google-business-profile": { problem: "rows", process: "wide" },
@@ -95,6 +97,7 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
         caption="The six steps of a redesign, from this page."
       />
     )}
+    {hero === "web-design" && <HeroCapture slot="object" />}
     {hero === "google-business-profile" && <HeroGbp slot="object" />}
     {hero === "local-seo" && <HeroMap slot="object" />}
     {hero === "business-automations" && <HeroAutomation slot="object" demo />}

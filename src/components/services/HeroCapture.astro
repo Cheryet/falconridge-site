@@ -1,0 +1,74 @@
+---
+/**
+ * The web design hero object: the real Hansen's Excavating home page at desktop width, set in the same perspective and
+ * shadow as the other service-page heroes (HeroSheet). No drawn browser chrome. Moved up from "What a new website
+ * fixes" (Corbin, 2026-12-22), with that section's case study link now in the caption.
+ */
+import Photo from "@/components/Photo.astro";
+import { hansens } from "@/config/site";
+import hansensDesktop from "@/assets/work/hansens-desktop.png";
+---
+
+<figure class="m-0 min-w-0">
+  <div class="stage">
+    <div
+      class="capture"
+      data-slot="service-desktop"
+      data-kind="product"
+      data-alt="The Hansen's Excavating home page at desktop width"
+    >
+      <Photo
+        src={hansensDesktop}
+        alt="The home page of the Hansen’s Excavating website, with the company name and a link to get in touch"
+        widths={[640, 960, 1280, 1440]}
+        sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 92vw"
+        priority
+      />
+    </div>
+  </div>
+  <figcaption class="caption mt-6 text-sm text-ink-2">
+    Hansen’s Excavating in Taber, a site I designed and built.{" "}
+    <a
+      href={hansens.href}
+      class="font-semibold whitespace-nowrap text-link underline underline-offset-4 hover:no-underline"
+    >
+      Read the case study
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    perspective: 1700px;
+    padding-block: 1rem;
+  }
+  .capture {
+    width: min(100%, 40rem);
+    aspect-ratio: 1440 / 824;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-object);
+    transform: rotateY(-16deg) rotateX(8deg) rotateZ(-1.5deg);
+  }
+  .capture :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .caption {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 64rem) {
+    .capture {
+      border-radius: 8px;
+      transform: rotateY(-8deg) rotateX(5deg) rotateZ(-1deg);
+    }
+  }
+</style>
