@@ -23,6 +23,8 @@ export type ServiceContent = {
   /** The hero headline when it isn't the service name. The name then sits above it as a small label, and stays the
    * page title and breadcrumb, for search (business automations, 2026-12-22). */
   heroTitle?: string;
+  /** The button and short line under the interactive examples (business automations). */
+  examplesAction?: { label: string; href: string; note: string };
   deepDive?: {
     title: string;
     lead: string;
@@ -891,12 +893,17 @@ export const serviceContent: Record<string, ServiceContent> = {
     },
     related: ["web-design", "google-business-profile", "hosting-maintenance"],
     cta: {
-      title: "What would you hand off first?",
-      lead: "Tell me about the task you repeat most. I’ll tell you plainly whether an automation would help.",
+      title: "Where are jobs slipping away?",
+      lead: "Tell me in a sentence or two. I’ll tell you plainly whether an automation would help.",
     },
     actions: {
-      primary: { label: "Tell me about a repeat task", href: "/contact?service=business-automations" },
+      primary: { label: "Tell me what’s slipping", href: "/contact?service=business-automations" },
       secondary: { label: "See automation prices", href: "/pricing#automations" },
+    },
+    examplesAction: {
+      label: "Tell me what’s slipping",
+      href: "/contact?service=business-automations",
+      note: "I started out as an electrician, working in building automation and controls. I know what a busy week on the tools does to the inbox.",
     },
   },
 };

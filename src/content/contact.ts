@@ -11,8 +11,8 @@ export const contactMeta = {
 };
 
 export const contactHero = {
-  title: "Let’s talk about your website",
-  lead: `Tell me what you need. I’m Corbin, I’ll build your site, and I reply ${site.responseTime}.`,
+  title: "Let’s talk about your business",
+  lead: `Tell me what you need. I’m Corbin, I do the work myself, and I reply ${site.responseTime}.`,
 };
 
 export const contactForm = {
@@ -43,7 +43,7 @@ export const contactFields = {
 export const serviceEnquiries: Record<string, { service: string; hint?: string }> = {
   "business-automations": {
     service: "business-automations",
-    hint: "Which job do you repeat every week? For example, answering the same enquiry emails. A sentence or two is plenty.",
+    hint: "Where are jobs slipping away? For example, quotes nobody follows up. A sentence or two is plenty.",
   },
   "hosting-maintenance": {
     service: "hosting-maintenance",

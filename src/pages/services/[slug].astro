@@ -17,6 +17,7 @@ import HeroAutomation from "@/components/services/HeroAutomation.astro";
 import HeroCapture from "@/components/services/HeroCapture.astro";
 import AutomationDemo from "@/components/AutomationDemo.astro";
 import CareChoice from "@/components/pricing/CareChoice.astro";
+import ButtonLink from "@/components/ButtonLink.astro";
 import { services, site, primaryCta, secondaryCta, type Service } from "@/config/site";
 import { service as serviceSchema, faqPage, type Crumb } from "@/lib/schema";
 import { serviceContent, type ServiceContent } from "@/content/services";
@@ -130,6 +131,14 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
         <div class="mt-8 lg:mt-10">
           <AutomationDemo />
         </div>
+        {c.examplesAction && (
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-10">
+            <ButtonLink href={c.examplesAction.href} size="lg" class="w-full shrink-0 sm:w-auto">
+              {c.examplesAction.label}
+            </ButtonLink>
+            <p class="max-w-[60ch] text-base leading-6 text-ink-2">{c.examplesAction.note}</p>
+          </div>
+        )}
       </div>
     </section>
   )}
