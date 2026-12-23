@@ -24,8 +24,10 @@ interface Props {
   /** Plays the steps through once when the graph comes into view. */
   demo?: boolean;
 }
-const { caption = "An example of how a new email enquiry could be handled. You approve every reply.", demo = false } =
-  Astro.props;
+const {
+  caption = "An example of how a new email enquiry could be handled. You approve every personal reply.",
+  demo = false,
+} = Astro.props;
 
 type Step = {
   icon: LucideIcon;

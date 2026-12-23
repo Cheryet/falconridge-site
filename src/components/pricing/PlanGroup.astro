@@ -16,6 +16,8 @@ interface Props {
   id: string;
   title: string;
   lead: string;
+  /** A short question set in bold before the lead. */
+  leadQuestion?: string;
   plans: Plan[];
   /** A small line under the lead. */
   note?: string;
@@ -24,7 +26,17 @@ interface Props {
   foldOnMobile?: string[];
   class?: string;
 }
-const { id, title, lead, plans, note, layout = "side", foldOnMobile = [], class: className } = Astro.props;
+const {
+  id,
+  title,
+  lead,
+  leadQuestion,
+  plans,
+  note,
+  layout = "side",
+  foldOnMobile = [],
+  class: className,
+} = Astro.props;
 const headingId = `${id}-title`;
 const hasAfter = Astro.slots.has("default");
 ---
@@ -36,7 +48,9 @@ const hasAfter = Astro.slots.has("default");
         <h2 id={headingId} class="max-w-[11ch]">
           {title}
         </h2>
-        <p class="lead mt-5 text-ink-2">{lead}</p>
+        <p class="lead mt-5 text-ink-2">
+          {leadQuestion && <strong class="font-semibold text-ink">{leadQuestion}</strong>} {lead}
+        </p>
         {note && <p class="mt-6 max-w-[40ch] border-t border-rule pt-5 text-base leading-6 text-ink-2">{note}</p>}
       </div>
     )}

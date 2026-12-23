@@ -7,6 +7,7 @@ import PlanGroup from "@/components/pricing/PlanGroup.astro";
 import PlanStack from "@/components/pricing/PlanStack.astro";
 import BundleGroup from "@/components/pricing/BundleGroup.astro";
 import Reassurance from "@/components/pricing/Reassurance.astro";
+import CareChoice from "@/components/pricing/CareChoice.astro";
 import IncludedGrid from "@/components/pricing/IncludedGrid.astro";
 import PaymentTerms from "@/components/pricing/PaymentTerms.astro";
 import { primaryCta } from "@/config/site";
@@ -99,13 +100,16 @@ const crumbs: Crumb[] = [
   <PlanGroup
     id={p.automations.id}
     title={p.automations.title}
+    leadQuestion={p.automations.leadQuestion}
     lead={p.automations.lead}
     note={p.automations.note}
     plans={automationPlans}
     foldOnMobile={["office-bundle"]}
     layout="side"
     class="section-l"
-  />
+  >
+    <CareChoice />
+  </PlanGroup>
   <IncludedGrid title={p.included.title} lead={p.included.lead} items={includedEverywhere} class="section-l" />
   <PaymentTerms
     title={p.terms.title}

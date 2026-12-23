@@ -17,5 +17,11 @@ export default [
   },
   // Generic shadcn wrapper: the control is associated where it is used.
   { files: ["src/components/ui/label.tsx"], rules: { "jsx-a11y/label-has-associated-control": "off" } },
+  // AutomationDemo.astro is supplied finished (WEBSITE-UPDATE.md, 2026-12-22) and kept exactly as delivered: its script
+  // opts out of type checking with @ts-nocheck and has one unused value from a destructure.
+  {
+    files: ["src/components/AutomationDemo.astro", "src/components/AutomationDemo.astro/*.ts"],
+    rules: { "@typescript-eslint/ban-ts-comment": "off", "@typescript-eslint/no-unused-vars": "off" },
+  },
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
 ];

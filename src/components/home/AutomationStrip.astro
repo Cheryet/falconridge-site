@@ -1,0 +1,27 @@
+---
+/**
+ * The strip under the home hero: one heading, one sentence and one link to the automation examples. Same layout,
+ * colours and link style as the Hansen's strip it replaced (the hero already shows Hansen's and links to the case
+ * study). Shown on phones too, stacked and kept under about 200px tall.
+ */
+import { ArrowRight } from "lucide-react";
+import { automationStrip } from "@/content/home";
+---
+
+<section class="border-t border-rule py-5 sm:py-10 lg:py-12" aria-labelledby="automation-strip-title">
+  <div class="container-page grid-12 items-center gap-y-1 sm:gap-y-3">
+    <h2 id="automation-strip-title" class="col-span-12 text-[length:var(--text-title)] lg:col-span-3">
+      {automationStrip.title}
+    </h2>
+    <p class="col-span-12 max-w-[52ch] text-base leading-6 text-ink-2 sm:text-[1.0625rem] sm:leading-7 lg:col-span-6">
+      {automationStrip.text}
+    </p>
+    <a
+      href={automationStrip.href}
+      class="col-span-12 -mx-1 inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm px-1 text-[0.9375rem] font-semibold text-link underline underline-offset-4 hover:no-underline lg:col-span-3 lg:justify-self-end"
+    >
+      {automationStrip.linkLabel}
+      <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.25} />
+    </a>
+  </div>
+</section>

@@ -17,7 +17,11 @@ const prices: Record<string, { price: string; unit: string; note?: string }> = {
     note: `Care plan from $${plan(monthlyPlans, "care")} a month`,
   },
   found: { price: plan(monthlyPlans, "grow"), unit: "a month" },
-  automations: { price: plan(automationPlans, "one-automation"), unit: "setup" },
+  automations: {
+    price: plan(automationPlans, "one-automation"),
+    unit: "setup",
+    note: `Care is $${plan(automationPlans, "automation-care")} a month, required for the first 3 months`,
+  },
 };
 ---
 

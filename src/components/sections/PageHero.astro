@@ -13,6 +13,8 @@ import type { Crumb } from "@/lib/schema";
 
 interface Props {
   title: string;
+  /** A small label above the headline, e.g. the service name when the headline says something else. */
+  label?: string;
   lead?: string;
   breadcrumbs?: Crumb[];
   primary?: { label: string; href: string };
@@ -22,7 +24,7 @@ interface Props {
   /** Less padding above and below, for Free audit and Contact. */
   compact?: boolean;
 }
-const { title, lead, breadcrumbs, primary, secondary, route: showRoute = false, compact = false } = Astro.props;
+const { title, label, lead, breadcrumbs, primary, secondary, route: showRoute = false, compact = false } = Astro.props;
 const hasObject = Astro.slots.has("object");
 // Without an object the hero is shorter, so the route keeps low and only rises past the text on the right.
 const route = hasObject
@@ -79,6 +81,7 @@ const route = hasObject
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
     <div class:list={["grid-12 items-center gap-y-12", breadcrumbs ? "mt-8 lg:mt-10" : "mt-4 lg:mt-8"]}>
       <div class:list={["col-span-12", hasObject ? "lg:col-span-6" : "lg:col-span-9"]}>
+        {label && <p class="mb-3 text-[0.9375rem] font-semibold text-ink-2">{label}</p>}
         <h1 class="page-title max-w-[16ch]">{title}</h1>
         {lead && <p class:list={["lead text-ink-2", compact ? "mt-4 max-w-[64ch]" : "mt-6 max-w-[40ch]"]}>{lead}</p>}
         <slot />

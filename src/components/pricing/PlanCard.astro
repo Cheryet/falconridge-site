@@ -9,6 +9,8 @@
  * the name saying who it suits. Under the name, the plan's promise: what the customer gets. Grow has a note under its
  * button. The dropdown lists what this plan gives first, then what it shares with its neighbour (`shared`).
  * A TBD price renders as a visible <Tbd> marker at price size.
+ * Automation cards have a `heading`: the plan name then sits above it as a small label. A `flat` price drops
+ * "Starting at", and a `priceNote` sits right beside the price at reading size, not in small print.
  */
 import { Check, ChevronDown } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink.astro";
@@ -31,8 +33,9 @@ const featured = Boolean(plan.cta.primary);
 >
   <div>
     {plan.suggested && <p class="mb-2 text-[0.9375rem] font-semibold text-gold-ink">{plan.suggested}</p>}
+    {plan.heading && <p class="mb-2 text-[0.9375rem] font-semibold text-ink-2">{plan.name}</p>}
     <h3 id={headingId} class="text-[1.75rem] leading-tight">
-      {plan.name}
+      {plan.heading ?? plan.name}
     </h3>
     {plan.promise && <p class="mt-2 font-display text-xl leading-snug font-semibold text-ink">{plan.promise}</p>}
     <p class="mt-2 max-w-[44ch] text-base leading-6 text-ink-2">{plan.bestFor}</p>
@@ -40,11 +43,21 @@ const featured = Boolean(plan.cta.primary);
 
   <div class="mt-5 flex flex-col gap-5 border-t border-ink pt-5 md:mt-0 md:border-t-0 md:pt-0">
     <p>
-      <span class="block text-base text-ink-2">Starting at</span>
-      <span class="price mt-2 block">
-        {isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}
+      {!plan.flat && <span class="mb-2 block text-base text-ink-2">Starting at</span>}
+      <span class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span class="price block">
+          {isTBD(plan.price) ? <Tbd>price</Tbd> : <span class="tabular-nums">${plan.price}</span>}
+        </span>
+        {plan.priceNote && (
+          <span class="rounded-md border border-rule bg-paper-2 px-2.5 py-1 text-[0.9375rem] leading-5 font-semibold text-ink">
+            {plan.priceNote}
+          </span>
+        )}
       </span>
-      <span class="mt-1.5 block text-base text-ink-2">{billingLabel[plan.billing]}</span>
+      <span class="mt-1.5 block text-base text-ink-2">
+        {billingLabel[plan.billing]}
+        {plan.billingNote && `, ${plan.billingNote}`}
+      </span>
     </p>
     <ButtonLink
       href={plan.cta.href}

@@ -66,7 +66,7 @@ export const servicesSection = {
     {
       id: "automations",
       title: "Automations",
-      text: "Repeat office jobs, like sorting enquiries and drafting replies for you to approve, set up for you.",
+      text: "Quotes followed up, enquiries answered and reviews asked for, so fewer jobs slip away.",
       href: "/services/business-automations",
     },
   ],
@@ -89,12 +89,17 @@ export const meetCorbin = {
   linkHref: "/about",
 };
 
+/** The Hansen's capture in the hero. */
 export const featuredWork = {
-  title: "Hansen’s Excavating",
-  /** One sentence: the hero already shows the site, so this section only says what the job was. */
-  summary: "My first client project: a one-page site for a family excavation and trucking company in Taber.",
   imageAlt: "The home page of the Hansen’s Excavating website, with the company name and a link to get in touch",
-  linkLabel: "Read the Hansen’s case study",
+};
+
+/** The strip under the hero (WEBSITE-UPDATE.md, 2026-12-22). It replaced the Hansen's strip, which repeated the hero. */
+export const automationStrip = {
+  title: "Busy week?",
+  text: "I can set up quote follow-ups, quick replies to new enquiries and review requests, so fewer jobs slip away while you’re working.",
+  linkLabel: "See how it works",
+  href: "/services/business-automations#examples",
 };
 
 export type Step = { icon: "phone-call" | "pen-tool" | "rocket" | "sprout"; title: string; text: string };

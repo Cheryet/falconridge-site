@@ -1,0 +1,20 @@
+---
+/**
+ * "After the first 3 months, you choose": the two ways on from automation care, set as the reassurance lines under a
+ * pricing group (Reassurance) with a heading. Under the care plan on /pricing (an h3 there) and near the price note on
+ * /services/business-automations (h2). Corbin asked for this choice to be clear: don't shorten or hide it.
+ */
+import Reassurance from "./Reassurance.astro";
+import { automationCareChoice } from "@/content/pricing";
+
+interface Props {
+  heading?: "h2" | "h3";
+}
+const { heading = "h3" } = Astro.props;
+const Heading = heading;
+---
+
+<div>
+  <Heading class="mb-5 text-xl">{automationCareChoice.title}</Heading>
+  <Reassurance items={automationCareChoice.items} label={automationCareChoice.title} />
+</div>

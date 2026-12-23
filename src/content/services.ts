@@ -20,6 +20,9 @@ export type ServiceContent = {
   heroLead: string;
   problem: { title: string; lead: string; points: Point[] };
   /** Optional deep-dive section, shown after the problem (used by AI search visibility). */
+  /** The hero headline when it isn't the service name. The name then sits above it as a small label, and stays the
+   * page title and breadcrumb, for search (business automations, 2026-12-22). */
+  heroTitle?: string;
   deepDive?: {
     title: string;
     lead: string;
@@ -726,25 +729,26 @@ export const serviceContent: Record<string, ServiceContent> = {
   "business-automations": {
     metaTitle: "Business automations in Lethbridge | Falcon Ridge Media",
     metaDescription:
-      "Automations that sort enquiries, draft replies you approve, log leads and send reminders, for Lethbridge and southern Alberta businesses.",
+      "Quotes followed up, enquiries answered and reviews asked for, so your business loses fewer jobs to a busy week. One automation from $999.",
     schemaDescription:
       "Business automations for small businesses in Lethbridge and southern Alberta: new email enquiries sorted, with draft replies the owner approves before sending, leads logged in a spreadsheet, quote requests added to a calendar or job list, review requests after a job and invoice reminders, built on the email, spreadsheet and calendar tools the business already uses.",
-    heroLead: "Routine office work handled for you, with you approving what matters.",
+    heroTitle: "Stop losing jobs to a busy week",
+    heroLead: "I set up the follow-ups, replies and review requests you never get to, so fewer jobs slip away.",
     problem: {
-      title: "Where the office time goes",
-      lead: "None of these jobs is hard. They just never stop, and they land on you after a full day of work.",
+      title: "Where the jobs slip away",
+      lead: "You’re good at the work. It’s the messages around it that get dropped when you’re busy.",
       points: [
         {
           title: "Enquiries wait for an answer",
           body: "A quote request sits in the inbox until evening. By then, the customer may have called someone else.",
         },
         {
-          title: "Details get typed twice",
-          body: "Names, numbers and job notes copied by hand from email into a sheet, a calendar and an invoice.",
+          title: "Quotes go quiet",
+          body: "You sent the price and never heard back. Some of those people just needed a nudge.",
         },
         {
-          title: "Follow-ups slip",
-          body: "Review requests and payment reminders depend on you remembering them on a busy day.",
+          title: "Good work goes unseen",
+          body: "Your customers are happy, but nobody asked them for a review, so the next person can’t tell.",
         },
       ],
     },
@@ -753,34 +757,38 @@ export const serviceContent: Record<string, ServiceContent> = {
       lead: "An automation is a set of steps that runs by itself when something happens, like a new email or a finished job. You agree the steps once, and they run the same way every time. These are common ones for local trades and shops.",
       points: [
         {
-          title: "New email enquiries, sorted and drafted",
-          body: "Each new email is sorted by type: a quote request, a question or something else. For quotes and questions, a reply is drafted in your words and waits for you to approve it. The sender is added to your sheet, and you get a short text saying who wrote and what they need. Everything else stays in your inbox as usual.",
+          title: "Answer new leads while they’re still looking",
+          body: "The reply is already written when you see the message. Each new email is sorted by type: a quote request, a question or something else. For quotes and questions, a reply is drafted in your words and waits for you to approve it. The sender is added to your sheet, and you get a short text saying who wrote and what they need. Everything else stays in your inbox as usual.",
         },
         {
-          title: "Website form follow-up",
-          body: "When someone fills in the contact form on your website, they get a short note saying you have their message, and the details go straight into your sheet or job list, so nothing gets lost in the inbox.",
+          title: "Win quotes you’d have let slip",
+          body: "When a quote goes quiet, a polite follow-up goes out on day 3 and day 7, in your words. It stops as soon as they reply, and you get a text so you can call them.",
         },
         {
-          title: "Missed-call follow-up",
-          body: "If your phone service can send missed-call alerts, the caller can get a text back saying you will call them soon, and the call is added to your list for the day. I check what your phone service supports before promising this one.",
+          title: "Let people know you got their message",
+          body: "They hear back right away instead of wondering and calling the next name on the list. When someone fills in the contact form on your website, they get a short note saying you have their message, and the details go straight into your sheet or job list, so nothing gets lost in the inbox.",
         },
         {
-          title: "Quote requests into your calendar or job list",
-          body: "A request for a site visit or a quote becomes an entry in your calendar or job list, with the address, the job and the contact details filled in, ready for you to confirm a time.",
+          title: "Turn missed calls into call-backs",
+          body: "You were on a ladder. They still hear from you. If your phone service can send missed-call alerts, the caller can get a text back saying you will call them soon, and the call is added to your list for the day. I check what your phone service supports before promising this one.",
         },
         {
-          title: "Review requests after a job",
-          body: "When you mark a job as done, the customer gets a short thank-you with a link to leave a Google review. You choose the wording and how long after the job it goes out.",
+          title: "Stop typing the same details twice",
+          body: "Get part of your evening back. A request for a site visit or a quote becomes an entry in your calendar or job list, with the address, the job and the contact details filled in, ready for you to confirm a time.",
         },
         {
-          title: "Invoice reminders",
-          body: "When an invoice passes its due date, a polite reminder goes out from your own email on a schedule you choose. It stops as soon as the invoice is marked paid.",
+          title: "Get more reviews without having to ask",
+          body: "More reviews help new customers trust you. When you mark a job as done, the customer gets a short thank-you with a link to leave a Google review. You choose the wording and how long after the job it goes out.",
+        },
+        {
+          title: "Get paid without the awkward call",
+          body: "A polite reminder goes out for you. When an invoice passes its due date, a polite reminder goes out from your own email on a schedule you choose. It stops as soon as the invoice is marked paid.",
         },
       ],
       caveat: {
         title: "You stay in charge",
         body: [
-          "Replies to customers are saved as drafts. Nothing goes out in your name until you approve it, unless you decide that a simple note, like \u201cwe got your message\u201d, can send on its own.",
+          "Personal replies are saved as drafts, and nothing sends until you approve it. Routine messages, like a quote follow-up or a review request, go out on their own in wording you approved first. You can pause them any time.",
           "I don’t automate the calls that need you: pricing a job, handling a complaint, or anything you would not want sent without a look.",
         ],
       },
@@ -792,7 +800,10 @@ export const serviceContent: Record<string, ServiceContent> = {
         { title: "A look at your week", body: "Where the repeat tasks are, and which to start with" },
         { title: "The steps in plain words", body: "Written out for you to check before I build" },
         { title: "Built on your tools", body: "Gmail or Outlook, Google Sheets, your calendar" },
-        { title: "Drafts, not blind replies", body: "You approve what customers receive" },
+        {
+          title: "Drafts, not blind replies",
+          body: "You approve personal replies one by one, and the wording of routine messages once",
+        },
         { title: "Testing on real examples", body: "Run on past emails or jobs before it goes live" },
         { title: "Error alerts", body: "If a step fails, I hear about it" },
         { title: "An off switch", body: "Pause it any time; your data stays where it is" },
@@ -821,7 +832,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Small teams that want follow-ups to happen without a sticky note",
       ],
       notFit: [
-        "Businesses that want customer emails sent with no human check",
+        "Businesses that want personal replies sent with no human check",
         "Larger companies with an IT team and custom software",
         "Work that is different every time, with no repeat steps",
       ],
@@ -835,7 +846,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Will it email my customers without me?",
         answer:
-          "Not unless you want it to. Replies are saved as drafts for you to read, edit and send. A simple note such as \u201cwe got your message\u201d can send on its own if you choose.",
+          "Only the routine messages you’ve agreed to, like a quote follow-up, a review request or a \u201cwe got your message\u201d note. You approve the wording first. Personal replies are saved as drafts for you to read, edit and send.",
       },
       {
         question: "Who writes the draft replies?",
@@ -850,7 +861,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "How long does setup take, and what does it cost?",
         answer:
-          "Usually about 2 weeks once you have approved the written steps. The price depends on how many steps and tools are involved, and after the first call you get a timeline and a quote, including any ongoing cost, before any work starts.",
+          "Usually about 2 weeks once you have approved the written steps. The price depends on how many steps and tools are involved, and after the first call you get a timeline and a quote, including monthly care, before any work starts.",
       },
       {
         question: "What happens if something breaks?",
@@ -860,7 +871,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "What happens to the automation if I stop monthly care?",
         answer:
-          "It keeps running as it is, but nobody watches it or fixes it if a step fails. Automations run on my accounts while I look after them, and I move them to your own accounts on request.",
+          "Automations run on my accounts while I look after them, so monthly care is part of the setup for at least the first 3 months. After that you can stop with 30 days’ notice, and I move the automation to accounts in your name for a flat $99. You then pay for the tools directly, roughly $50 to $70 a month, and I can fix things at an hourly rate if you need me.",
       },
       {
         question: "Are review requests and reminders allowed under Canada’s anti-spam law?",
@@ -870,12 +881,12 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         question: "Is my customers' information safe?",
         answer:
-          "The automation gets access only to the accounts a task needs. Customer details stay in your own email, sheets and calendar. If an AI tool helps write drafts, I tell you which one and what it sees. You can remove access at any time.",
+          "The automation gets access only to the accounts a task needs. Your records stay in your own email, sheets and calendar. Details pass through the tools that run the automation, and I tell you which ones before we start. If an AI tool helps write drafts, I tell you which one and what it sees. You can remove access at any time.",
       },
     ],
     pricing: {
       title: "How automations are priced",
-      body: "Each automation is a one-time setup, quoted before work starts based on the steps and tools involved, with optional monthly care after launch. One automation starts at $499 and monthly care at $129.",
+      body: "Each automation is a one-time setup, quoted before work starts based on the steps and tools involved. One automation starts at $999. Monthly care is $149, covers the tools, and is required for the first 3 months. After that, you keep care or run it yourself.",
       href: "/pricing#automations",
     },
     related: ["web-design", "google-business-profile", "hosting-maintenance"],

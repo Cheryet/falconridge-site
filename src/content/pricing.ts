@@ -17,6 +17,14 @@ export type Plan = {
   promise?: string;
   /** Who the package suits: one short "Best for…" line, no full stop. */
   bestFor: string;
+  /** Automation cards (WEBSITE-UPDATE.md, 2026-12-22): the heading, with `name` as the small label above it. */
+  heading?: string;
+  /** A flat price, not a "starting at" figure: the "Starting at" label is left out. */
+  flat?: boolean;
+  /** Added after the billing label, e.g. "one flat price for up to three automations". */
+  billingNote?: string;
+  /** Set right beside the price, at reading size, e.g. "Required for the first 3 months". */
+  priceNote?: string;
   /** Shown above the name on the suggested plan: why it is suggested. */
   suggested?: string;
   /** A short line under the button (Grow: what it costs against one job). */
@@ -61,7 +69,7 @@ export const pricingPage = {
     title: "Pricing for local businesses",
     lead: "Website builds, monthly care and office automations, all on one page.",
     /** Shown under the builds head block, beside the first prices. */
-    note: "Every price is a “starting at” figure in Canadian dollars, so you know the ballpark before we talk.",
+    note: "Every price is a “starting at” figure in Canadian dollars, so you know the ballpark before we talk. The exception is automation care, a flat $149 a month.",
     secondary: secondaryCta,
   },
   build: {
@@ -77,9 +85,11 @@ export const pricingPage = {
   automations: {
     id: "automations",
     title: "Business automations",
-    lead: "A one-time setup for each automation, and optional monthly care once it is running.",
+    /** Set in bold before the lead. */
+    leadQuestion: "What’s one lost job worth to you?",
+    lead: "If one saved job leaves you $1,000, a single automation has paid for its setup. After that, it keeps working on every quote, message and finished job. If the numbers don’t add up for your business, I’ll tell you.",
     /** Shown under the lead. Same promise as the automations service FAQ. */
-    note: "After the first call you get a timeline and a quote, including any ongoing cost, before any work starts.",
+    note: "After the first call you get a timeline and a quote, including monthly care, before any work starts.",
   },
   included: {
     title: "Included in every website",
@@ -89,7 +99,7 @@ export const pricingPage = {
     title: "Payment terms",
     lead: "How paying works, what changes cost and what happens if either of us stops.",
     /** Every fee from the terms below, shown before the table opens. Keep in step with paymentTerms. */
-    fees: "50% deposit to start a build, the rest when you approve the finished site, before it goes live. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host. No card fees.",
+    fees: "50% deposit to start a build, the rest when you approve the finished site, before it goes live. $70 an hour beyond a plan or the agreed scope. $99 to move your site to another host, or an automation to your own accounts. No card fees.",
   },
   faq: {
     title: "Pricing questions",
@@ -263,13 +273,16 @@ export const buildReassurance: { title: string; text: string }[] = [
   },
 ];
 
-/** Automation prices: a one-time setup plus optional monthly care. Set by Corbin 2026-12-16. */
+/** Automation prices: a one-time setup plus monthly care, required for the first 3 months. Set by Corbin 2026-12-16;
+ * prices, care limits and wording updated 2026-12-22 (WEBSITE-UPDATE.md). */
 export const automationPlans: Plan[] = [
   {
     id: "one-automation",
     name: "One automation",
-    bestFor: "Best for one repeat task that eats your week, like answering new email enquiries",
-    price: "499",
+    heading: "Stop losing work in one place",
+    bestFor:
+      "Pick the gap that costs you the most: quotes nobody followed up, messages that waited too long, or happy customers who never left a review. I fix that one.",
+    price: "999",
     billing: "setup",
     included: [
       "One automation, for example new email enquiries sorted, with draft replies waiting for your approval",
@@ -285,14 +298,16 @@ export const automationPlans: Plan[] = [
   {
     id: "office-bundle",
     name: "Office set",
-    bestFor: "Best for a few repeat jobs that feed each other, from the first enquiry to the final invoice",
-    price: "1,499",
+    heading: "Look after every customer, start to finish",
+    bestFor:
+      "New enquiries get a quick answer, quotes get followed up, and finished jobs lead to review requests. $498 less than buying the three separately.",
+    price: "2,499",
     billing: "setup",
     included: [
-      "A few connected automations, built and tested one at a time",
-      "Choose from website form follow-up, quote requests into your calendar or job list, review requests after a job and invoice reminders",
+      "Three connected automations, built and tested one at a time",
+      "Usually enquiry replies, quote follow-up and review requests. You can swap one for website form follow-up, quote requests into your calendar or invoice reminders",
       "Details go into your sheet, calendar or job list once, not typed twice",
-      "Replies saved as drafts: nothing goes out in your name until you approve it",
+      "You approve every personal reply before it goes out. Follow-ups and review requests send on their own, in wording you approved",
       "Error alerts, an off switch and handover notes for each one",
     ],
     cta: { label: "Ask about the Office set", href: "/contact?plan=office-bundle", primary: false },
@@ -301,21 +316,44 @@ export const automationPlans: Plan[] = [
   {
     id: "automation-care",
     name: "Monthly care for automations",
-    bestFor: "Best for owners who want someone watching their automations, after launch",
-    price: "129",
+    heading: "It keeps working, and you don’t have to think about it",
+    bestFor:
+      "One flat price for up to three automations. It covers the tools they run on. I watch them, and if something breaks, I fix it.",
+    price: "149",
     billing: "monthly",
+    flat: true,
+    billingNote: "one flat price for up to three automations",
+    priceNote: "Required for the first 3 months",
     included: [
       "The automation tools it runs on, with no separate subscriptions for you to pay",
       "I watch for errors and get an alert if a step fails",
       "Fixes when something breaks, such as after a password change, and a note on what happened",
-      "Small changes as your business changes, like new wording, hours or services",
-      "Customer details stay in your own email, sheets and calendar",
+      "Your records stay in your own email, sheets and calendar",
       "Pause it or remove access at any time",
+      "Up to 500 texts and one small change a month. Extra changes are billed at an hourly rate",
+      "A fourth automation gets its own quote",
+      "Required for the first 3 months, $447 in total. Then keep care or run it yourself",
     ],
     cta: { label: "Ask about automation care", href: "/contact?plan=automation-care", primary: false },
     more: { label: "More about business automations", href: "/services/business-automations" },
   },
 ];
+
+/** Shown right under the care plan on /pricing and near the price note on /services/business-automations. Corbin asked
+ * for this choice to be clear (2026-12-22): don't shorten or hide it. */
+export const automationCareChoice = {
+  title: "After the first 3 months, you choose",
+  items: [
+    {
+      title: "Keep care, $149 a month.",
+      text: "I keep running it, watching it and fixing it. Stop any time with 30 days’ notice.",
+    },
+    {
+      title: "Run it yourself, $99 once.",
+      text: "I move it to accounts in your name. You pay for the tools directly, roughly $50 to $70 a month. If something breaks, I can fix it at an hourly rate.",
+    },
+  ],
+};
 
 const priceOf = (plans: Plan[], id: string) => Number(plans.find((p) => p.id === id)!.price.replace(/,/g, ""));
 
@@ -343,11 +381,11 @@ export const bundles: Bundle[] = [
       "The Business site: a page for each service, designed around your business",
       "The Grow plan for your first 3 months: rankings, your Google profile and a monthly report",
       "One business automation, for example new enquiries sorted with draft replies for you to approve, with its running costs covered for 3 months",
-      "After that, keep the plans you want, or leave with 30 days’ notice",
+      "After that, keep the plans you want, or leave with 30 days’ notice. Care for the automation is $149 a month, or I move it to your own accounts for a flat $99",
     ],
     separately:
       priceOf(buildPlans, "business") + 3 * priceOf(monthlyPlans, "grow") + priceOf(automationPlans, "one-automation"),
-    price: "3,799",
+    price: "4,299",
     cta: { label: "Ask about Launch and grow", href: "/contact?plan=launch-and-grow", primary: true },
   },
 ];
@@ -415,6 +453,10 @@ export const paymentTerms: Term[] = [
   { label: "Hourly work", value: "$70 an hour, for anything beyond a plan or the agreed scope." },
   { label: "How you can pay", value: "By card or Apple Pay, online through Stripe. No card fees are added." },
   { label: "Moving to another host", value: "A flat $99 if you leave a plan and want me to move your site for you." },
+  {
+    label: "Moving an automation to your own accounts",
+    value: "A flat $99, any time after the first 3 months of care. You then pay for the tools it uses directly.",
+  },
 ];
 
 export const pricingFaqs: FaqItem[] = [
@@ -431,7 +473,7 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "Do I have to sign up for a monthly plan?",
     answer:
-      "No. Monthly plans are optional. Your site does need hosting somewhere to stay online, and the Care plan is the simplest way to cover that, but you can choose to host it elsewhere.",
+      "No. Monthly plans are optional. Your site does need hosting somewhere to stay online, and the Care plan is the simplest way to cover that, but you can choose to host it elsewhere. Automations are the exception. They run on my accounts at first, so they need care for the first 3 months, at $149 a month. After that, you keep care or run them yourself.",
   },
   {
     question: "Why do you show “starting at” prices?",
@@ -451,7 +493,12 @@ export const pricingFaqs: FaqItem[] = [
   {
     question: "How are business automations priced?",
     answer:
-      "Each automation is quoted on its own, based on the steps and tools involved. After the first call you get a timeline and a quote, including any ongoing cost such as optional monthly care, before any work starts.",
+      "Each automation is quoted on its own, based on the steps and tools involved. After the first call you get a timeline and a quote, including monthly care, before any work starts.",
+  },
+  {
+    question: "Why does one automation cost $999?",
+    answer:
+      "Because it’s built around how you work, tested on your real jobs and set up in your own words, and then it keeps going. It follows up on the quotes you’d forget and answers the messages you’d get to on Sunday night. If a typical job leaves you $1,000 or more, saving one covers the setup. If your jobs are smaller than that, ask me first, and I’ll tell you honestly whether it’s worth it.",
   },
   {
     question: "How do I know which package is right for me?",

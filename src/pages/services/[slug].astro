@@ -15,6 +15,8 @@ import HeroMap from "@/components/services/HeroMap.astro";
 import HeroGbp from "@/components/services/HeroGbp.astro";
 import HeroAutomation from "@/components/services/HeroAutomation.astro";
 import HeroCapture from "@/components/services/HeroCapture.astro";
+import AutomationDemo from "@/components/AutomationDemo.astro";
+import CareChoice from "@/components/pricing/CareChoice.astro";
 import { services, site, primaryCta, secondaryCta, type Service } from "@/config/site";
 import { service as serviceSchema, faqPage, type Crumb } from "@/lib/schema";
 import { serviceContent, type ServiceContent } from "@/content/services";
@@ -81,7 +83,8 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
 
 <BaseLayout title={c.metaTitle} description={c.metaDescription} breadcrumbs={crumbs} schema={schema}>
   <PageHero
-    title={service.title}
+    title={c.heroTitle ?? service.title}
+    label={c.heroTitle ? service.title : undefined}
     lead={c.heroLead}
     breadcrumbs={crumbs}
     primary={actions.primary}
@@ -114,6 +117,22 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
   </PageHero>
 
   <ProblemSection title={c.problem.title} lead={c.problem.lead} points={c.problem.points} variant={layout.problem} />
+
+  <!-- The interactive examples (WEBSITE-UPDATE.md, 2026-12-22). id="examples": the homepage links here; scroll-mt
+       keeps the heading clear of the sticky header. Once per page. -->
+  {hero === "business-automations" && (
+    <section id="examples" class="section-l scroll-mt-24 border-t border-rule" aria-labelledby="examples-title">
+      <div class="container-page">
+        <h2 id="examples-title" class="max-w-[16ch]">
+          See what it does for you
+        </h2>
+        <p class="lead mt-5 max-w-[48ch] text-ink-2">Pick one and watch what your customer sees, and what you get.</p>
+        <div class="mt-8 lg:mt-10">
+          <AutomationDemo />
+        </div>
+      </div>
+    </section>
+  )}
 
   {c.deepDive && (
     <SignalList
@@ -152,6 +171,15 @@ const actions = c.actions ?? { primary: primaryCta, secondary: secondaryCta };
   <FAQ items={c.faqs} title={`Questions about ${inSentence}`} />
 
   <RelatedServices slugs={c.related} />
+
+  <!-- The choice after the first 3 months of care, right above the closing band's price note. -->
+  {hero === "business-automations" && (
+    <section class="section border-t border-rule">
+      <div class="container-page">
+        <CareChoice heading="h2" />
+      </div>
+    </section>
+  )}
 
   <CTABand
     title={c.cta.title}

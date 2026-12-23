@@ -149,8 +149,7 @@ export const services: Service[] = [
     href: "/services/business-automations",
     title: "Business automations",
     shortTitle: "Business automations",
-    summary:
-      "Sort enquiries, draft replies for you to approve and send follow-ups, so routine office work takes less of your week.",
+    summary: "Quotes followed up, enquiries answered and reviews asked for, so fewer jobs slip away.",
     group: "grow",
     icon: "workflow",
   },

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { site, services, isTBD } from "@/config/site";
-import { buildPlans, monthlyPlans, automationPlans, bundles, billingLabel } from "@/content/pricing";
+import { buildPlans, monthlyPlans, automationPlans, bundles, billingLabel, type Plan } from "@/content/pricing";
 
 /** /llms.txt: plain summary for AI assistants. Built from site config so it never drifts from the site. */
 export const GET: APIRoute = () => {
@@ -14,8 +14,11 @@ export const GET: APIRoute = () => {
     .join("\n");
 
   // Starting prices straight from the pricing page, so AI tools quote the same numbers.
-  const price = (p: { name: string; price: string; billing: keyof typeof billingLabel }) =>
-    `- ${p.name}: from $${p.price} ${billingLabel[p.billing]}`;
+  // A flat price drops "from", and its notes follow (automation care: one price for up to three, first 3 months required).
+  const price = (p: Plan) =>
+    `- ${p.name}: ${p.flat ? "" : "from "}$${p.price} ${billingLabel[p.billing]}` +
+    (p.billingNote ? `, ${p.billingNote}` : "") +
+    (p.priceNote ? `. ${p.priceNote}` : "");
   const prices = [
     ...[...buildPlans, ...monthlyPlans, ...automationPlans].map(price),
     ...bundles.map((b) => `- ${b.name} bundle (a build and a monthly plan together): from $${b.price} CAD`),

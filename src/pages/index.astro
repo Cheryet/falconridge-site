@@ -5,7 +5,7 @@ import FAQ from "@/components/sections/FAQ.astro";
 import CTABand from "@/components/sections/CTABand.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
 import ServicesOverview from "@/components/home/ServicesOverview.astro";
-import FeaturedWork from "@/components/home/FeaturedWork.astro";
+import AutomationStrip from "@/components/home/AutomationStrip.astro";
 import HowItWorks from "@/components/home/HowItWorks.astro";
 import AuditStrip from "@/components/home/AuditStrip.astro";
 import MeetCorbin from "@/components/home/MeetCorbin.astro";
@@ -15,7 +15,7 @@ import { meta, faq, cta } from "@/content/home";
 
 <BaseLayout title={meta.title} description={meta.description} schema={[faqPage(faq.items)]}>
   <HomeHero />
-  <FeaturedWork />
+  <AutomationStrip />
   <ServicesOverview />
   <AuditStrip />
   <MeetCorbin />
