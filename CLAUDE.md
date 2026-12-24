@@ -47,7 +47,7 @@ Decided 2026-12-15:
 - Minimal client JS. React islands only where interaction is needed (the two forms). The mobile menu and Services menu are native `<dialog>` and `popover`, with tiny inline scripts.
 - Images through Astro's `<Image>` (AVIF/WebP, explicit width and height).
 - Forms: Vercel Functions in `api/` (`/api/audit`, `/api/contact`) that email the inbox through Resend, with honeypot and Cloudflare Turnstile spam protection. Decided 2026-12-16; setup and env vars in `docs/launch.md`.
-- Analytics: privacy-friendly and cookieless (Cloudflare Web Analytics or Plausible). No cookie banner needed if cookieless.
+- Analytics: Vercel Web Analytics via `@vercel/analytics` (Corbin, 2026-12-24), cookieless, so no cookie banner. Loaded on every page from `src/scripts/analytics.ts`; custom events: Phone tap, Email click (with placement header/footer/page), Contact form sent, Free audit sent. Never send names, emails, phone numbers or message text in events. Named on /privacy under Analytics.
 - Booking: no booking link for now (Corbin, 2026-12-16: no calendar access). Secondary CTAs read "Ask a question" and go to /contact; setting `bookingUrl` in `src/config/site.ts` brings "Book a call" back everywhere.
 
 ## Hosting

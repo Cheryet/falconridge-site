@@ -1,5 +1,5 @@
 /**
- * Privacy policy copy. Final (Corbin, 2026-12-21); change lastUpdated whenever the wording changes.
+ * Privacy policy copy. Final (Corbin, 2026-12-21; Analytics updated for Vercel Web Analytics 2026-12-24); change lastUpdated whenever the wording changes.
  * Written to be aware of Canada’s PIPEDA and Alberta’s PIPA. Open decisions use { tbd }.
  */
 import type { LegalDocument } from "@/components/legal/types";
@@ -10,7 +10,7 @@ export const privacy: LegalDocument = {
   description:
     "How Falcon Ridge Media in Lethbridge, Alberta collects, uses and protects the details you send through our contact and free audit forms.",
   lead: "What we collect when you contact us, why we collect it, who else handles it, and how to see or change it. In short: we only ask for what we need to reply to you, and we don’t sell it or use it for advertising.",
-  lastUpdated: "December 21, 2026",
+  lastUpdated: "December 24, 2026",
   path: "/privacy",
   sections: [
     {
@@ -130,12 +130,17 @@ export const privacy: LegalDocument = {
       blocks: [
         {
           p: [
-            "This website doesn’t use analytics at the moment. If we add it, we’ll use a privacy-friendly, cookieless service that counts things like page views without identifying you, and we’ll name it on this page first.",
+            "We use Vercel Web Analytics, from our website host, to see how the site is used. It’s cookieless and counts page views and a few actions, such as tapping the phone number, clicking the email address, and sending the contact or free audit form, without identifying you. It records which page you were on, the website that sent you, and general details such as your country, browser and type of device.",
+          ],
+        },
+        {
+          p: [
+            "What you type into a form is never sent to analytics. Your name, email address, phone number and message only go to us, as described under “Where your information goes” above.",
           ],
         },
         {
           ul: [
-            ["No cookies are set for analytics."],
+            ["No cookies are set for analytics, so there’s no cookie banner."],
             ["No advertising trackers, retargeting pixels or social media trackers are used."],
             ["We don’t build profiles of individual visitors or follow you across other websites."],
           ],

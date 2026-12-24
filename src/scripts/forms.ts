@@ -11,7 +11,9 @@
  *   timeout): a note in the live region with the phone number and email; the failed note has "Try again".
  * - Success (and ?sent=1 after the no-JS fallback): the form is replaced by the success panel and its heading takes focus.
  * - Cloudflare Turnstile loads only when the form has a site key; the token is single-use, so it resets after each send.
+ * - A confirmed send records one analytics event (src/scripts/analytics.ts): the form's name only, never what was typed.
  */
+import { track } from "@vercel/analytics";
 
 type Errors = Record<string, string>;
 type Turnstile = {
@@ -166,6 +168,8 @@ const contact: Spec = {
 };
 
 const specs: Record<string, Spec> = { audit, contact };
+/** Analytics event names for a confirmed send. No properties: nothing the visitor typed goes with them. */
+const sentEvent: Record<string, string> = { audit: "Free audit sent", contact: "Contact form sent" };
 
 function enhance(form: HTMLFormElement) {
   const spec = specs[form.dataset.form ?? ""];
@@ -385,6 +389,7 @@ function enhance(form: HTMLFormElement) {
     delete submit.dataset.sending;
     form.removeAttribute("aria-busy");
     if (result === "sent") {
+      track(sentEvent[form.dataset.form ?? ""] ?? "Form sent");
       note(null);
       showSuccess();
     } else note(result === "refused" ? "check-failed" : "failed");
